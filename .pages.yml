@@ -1,108 +1,166 @@
 content:
   - name: about
-    label: About Me & Element Art
+    label: "About Me & Element Art"
     type: file
     path: src/data/about.json
     fields:
       - name: artistName
-        label: Artist Name
+        label: "Artist Name"
         type: string
         required: true
+      - name: tagline
+        label: "Hero Tagline"
+        type: string
+      - name: commissionOpen
+        label: "Commissions Open?"
+        type: boolean
+        default: true
+      - name: slotsLabel
+        label: "Slots Status Badge"
+        type: string
       - name: greeting
-        label: Greeting Heading
+        label: "Greeting Heading"
         type: string
         required: true
       - name: moodBubble
-        label: Mood Bubble Text
+        label: "Mood Bubble Text"
         type: string
       - name: bio
-        label: Bio
+        label: "Bio"
         type: text
       - name: avatarUrl
-        label: Avatar Image URL (Cloudinary)
+        label: "Avatar Image URL (Cloudinary)"
         type: string
       - name: welcomeGifUrl
-        label: Welcome GIF / Element Art URL (Cloudinary)
+        label: "Welcome GIF / Element Art URL (Cloudinary)"
         type: string
       - name: quickStats
-        label: Quick Stats
+        label: "Quick Stats"
         type: object
         list: true
         fields:
-          - { name: icon, label: Icon/Emoji, type: string }
-          - { name: label, label: Label, type: string }
-          - { name: value, label: Value, type: string }
-          - { name: tagline, label: Hero Tagline, type: string }
-          - { name: commissionOpen, label: Commissions Open?, type: boolean, default: true }
-          - { name: slotsLabel, label: Slots Status Badge, type: string }
+          - name: icon
+            label: "Icon / Emoji"
+            type: string
+          - name: label
+            label: "Label"
+            type: string
+          - name: value
+            label: "Value"
+            type: string
       - name: loves
-        label: Things I Adore
+        label: "Things I Adore"
         type: string
         list: true
       - name: funFacts
-        label: Fun Facts
+        label: "Fun Facts"
         type: string
         list: true
       - name: socials
-        label: Social Links
+        label: "Social Links"
         type: object
         list: true
         fields:
-          - { name: name, label: Platform Name, type: string }
-          - { name: url, label: Profile URL, type: string }
+          - name: name
+            label: "Platform Name"
+            type: string
+          - name: url
+            label: "Profile URL"
+            type: string
 
   - name: artworks
-    label: Art Showcase
+    label: "Art Showcase"
     type: file
     path: src/data/artworks.json
     fields:
       - name: items
-        label: Artworks
+        label: "Artworks"
         type: object
         list: true
         fields:
-          - { name: title, label: Title, type: string, required: true }
-          - { name: category, label: Category (type any new category name), type: string, required: true }
-          - { name: mediaUrl, label: Cloudinary Media URL, type: string, required: true }
+          - name: title
+            label: "Title"
+            type: string
+            required: true
+          - name: category
+            label: "Category"
+            type: string
+            required: true
+          - name: mediaUrl
+            label: "Cloudinary Media URL"
+            type: string
+            required: true
           - name: mediaType
-            label: Media Type
+            label: "Media Type"
             type: select
             options:
               values:
-                - { value: image, label: Image (PNG/JPG/WebP) }
-                - { value: gif, label: GIF }
-                - { value: video, label: Video (MP4/WebM) }
-          - { name: note, label: Short Note, type: string }
+                - value: image
+                  label: "Image (PNG/JPG/WebP)"
+                - value: gif
+                  label: "GIF"
+                - value: video
+                  label: "Video (MP4/WebM)"
+          - name: note
+            label: "Short Note"
+            type: string
 
   - name: commissions
-    label: Commissions
+    label: "Commissions"
     type: file
     path: src/data/commissions.json
     fields:
       - name: items
-        label: Commission Tiers
+        label: "Commission Tiers"
         type: object
         list: true
         fields:
-          - { name: title, label: Tier Title, type: string, required: true }
-          - { name: price, label: Price, type: string, required: true }
-          - { name: description, label: Description, type: text }
-          - { name: sampleImage, label: Sample Image URL (Cloudinary), type: string, required: true }
-          - { name: sampleFilter, label: Matching Gallery Category, type: string }
-          - { name: isOpen, label: Slot Open?, type: boolean, default: true }
-          - { name: eta, label: Estimated Turnaround (ETA), type: string }
+          - name: title
+            label: "Tier Title"
+            type: string
+            required: true
+          - name: price
+            label: "Price"
+            type: string
+            required: true
+          - name: eta
+            label: "Estimated Turnaround (ETA)"
+            type: string
           - name: status
-          - label: Order Button Status
-          - type: select
-          - options:
-          - values:
-          - { value: OPEN, label: Open }
-          - { value: WAITLIST, label: Waitlist }
-          - { value: CLOSED, label: Closed }
-          - { name: vgenUrl, label: VGen / Order Link, type: string }
+            label: "Order Button Status"
+            type: select
+            options:
+              values:
+                - value: OPEN
+                  label: "Open"
+                - value: WAITLIST
+                  label: "Waitlist"
+                - value: CLOSED
+                  label: "Closed"
+          - name: vgenUrl
+            label: "VGen / Order Link"
+            type: string
+          - name: description
+            label: "Description"
+            type: text
+          - name: sampleImage
+            label: "Sample Image URL (Cloudinary)"
+            type: string
+            required: true
+          - name: sampleFilter
+            label: "Matching Gallery Category"
+            type: string
+          - name: isOpen
+            label: "Slot Open?"
+            type: boolean
+            default: true
           - name: review
-          - label: Client Review (Optional)
-          - type: object
-          - fields:
-          - { name: quote, label: Quote, type: string }
-          - { name: client, label: Client Name, type: string }
+            label: "Client Review (Optional)"
+            type: object
+            fields:
+              - name: quote
+                label: "Quote"
+                type: string
+              - name: client
+                label: "Client Name"
+                type: string
