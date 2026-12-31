@@ -8,7 +8,7 @@
       "vgenUrl": "https://vgen.co/milkzukiii/service/-skeb-surprise-me-animated-furry-illustration/8998afd1-1c95-4b09-9184-9af81d684a08",
       "sampleImage": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798753460/Final.gif",
       "sampleFilter": "Animated Illustration",
-      "isOpen": false
+      "isOpen": true
     },
     {
       "title": "[ Skeb / Surprise Me ] Furry Illustration (static/non animated)",
@@ -18,7 +18,7 @@
       "vgenUrl": "https://vgen.co/milkzukiii/service/-skeb-surprise-me-furry-illustration-static-non-animated-/48e0dd90-b07f-48be-8be1-f3dfee49b813",
       "sampleImage": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798753262/Illustration269.png",
       "sampleFilter": "Illustration",
-      "isOpen": false
+      "isOpen": true
     }
   ]
 }
