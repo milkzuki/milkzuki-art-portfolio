@@ -7,6 +7,13 @@
       "sampleImage": "https://res.cloudinary.com/YOUR_CLOUD_NAME/image/upload/f_auto,q_auto/v1/chibi-sample.png",
       "sampleFilter": "Chibi",
       "isOpen": true
+    },
+    {
+      "title": "Chibi Fullbodyaaa",
+      "price": "$35",
+      "sampleImage": "https://res.cloudinary.com/YOUR_CLOUD_NAME/image/upload/f_auto,q_auto/v1/chibi-sample.png",
+      "sampleFilter": "Chibi",
+      "isOpen": true
     }
   ]
 }
