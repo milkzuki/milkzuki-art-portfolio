@@ -353,7 +353,7 @@ const tracks = musicData.tracks || [];
 
         let player: any = null;
         let playerReady = false;
-        let currentIdx = 0;
+        let currentIdx = tracks.length > 0 ? Math.floor(Math.random() * tracks.length) : 0;
         let isPlaying = false;
         let isShuffle = false;
         let isMuted = false;
@@ -543,7 +543,7 @@ const tracks = musicData.tracks || [];
         }
 
         function initYouTubePlayer() {
-            const firstId = extractVideoId(tracks[0]?.youtubeUrl || "");
+            const firstId = extractVideoId(tracks[currentIdx]?.youtubeUrl || "");
             player = new window.YT.Player("yt-music-player", {
                 height: "200",
                 width: "200",
