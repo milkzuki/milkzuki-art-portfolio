@@ -8,6 +8,12 @@ content:
         label: "Artist Name"
         type: string
         required: true
+      - name: siteTitle
+        label: "Browser Tab Title"
+        type: string
+      - name: faviconUrl
+        label: "Browser Tab Icon / Favicon URL (Cloudinary)"
+        type: string
       - name: tagline
         label: "Hero Tagline"
         type: string

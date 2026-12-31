@@ -20,7 +20,14 @@ import MusicCloud from "../components/MusicCloud.astro";
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{about.artistName} — Art Portfolio & Commissions</title>
+    <title>{about.siteTitle || `${about.artistName} — Art Portfolio & Commissions`}</title>
+    {(about.faviconUrl || about.avatarUrl) && (
+            <link
+                    rel="icon"
+                    type="image/png"
+                    href={about.faviconUrl || about.avatarUrl}
+            />
+    )}
 
     <!-- Handwritten fonts for Hand-Drawn Theme -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
