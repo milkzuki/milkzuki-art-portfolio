@@ -144,9 +144,23 @@ content:
             label: "Description"
             type: text
           - name: sampleImage
-            label: "Sample Image URL (Cloudinary)"
+            label: "Fallback Sample Image URL (Optional)"
             type: string
-            required: true
+          - name: samples
+            label: "Commission Samples"
+            type: object
+            list: true
+            fields:
+              - name: artworkTitle
+                label: "Link to Art Sample (Exact Title from Art Showcase)"
+                type: string
+              - name: customUrl
+                label: "Or Custom Cloudinary URL (if not in Art Showcase)"
+                type: string
+              - name: linkToGallery
+                label: "Show 'View in Samples' Link?"
+                type: boolean
+                default: true
           - name: sampleFilter
             label: "Matching Gallery Category"
             type: string

@@ -1,7 +1,59 @@
 ---
 import commissionsData from "../data/commissions.json";
+import artworksData from "../data/artworks.json";
 
-const commissions = commissionsData.items.filter((c) => c.isOpen !== false);
+const artworks = artworksData.items || [];
+const rawCommissions = commissionsData.items || [];
+
+interface ResolvedSample {
+    url: string;
+    isVideo: boolean;
+    title: string;
+    note: string;
+    linkedCategory?: string;
+}
+
+const commissions = rawCommissions.map((tier: any) => {
+    const sampleList: ResolvedSample[] = [];
+
+    if (Array.isArray(tier.samples) && tier.samples.length > 0) {
+        for (const s of tier.samples) {
+            // 1. Try matching an artwork from artworks.json by title (case-insensitive)
+            const matchedArt = s.artworkTitle
+                ? artworks.find(
+                    (a) => a.title.trim().toLowerCase() === s.artworkTitle.trim().toLowerCase()
+                )
+                : null;
+
+            const url = matchedArt?.mediaUrl || s.customUrl || "";
+            if (!url) continue;
+
+            const isVideo =
+                matchedArt?.mediaType === "video" || /\.(mp4|webm|mov)(\?|$)/i.test(url);
+
+            sampleList.push({
+                url,
+                isVideo,
+                title: matchedArt?.title || `${tier.title} — Sample`,
+                note: matchedArt?.note || `${tier.price}${tier.eta ? ` • Est. ${tier.eta}` : ""}`,
+                linkedCategory:
+                    matchedArt && s.linkToGallery !== false ? matchedArt.category : undefined,
+            });
+        }
+    }
+
+    // Fallback to legacy single sampleImage if samples[] is empty
+    if (sampleList.length === 0 && tier.sampleImage) {
+        sampleList.push({
+            url: tier.sampleImage,
+            isVideo: /\.(mp4|webm|mov)(\?|$)/i.test(tier.sampleImage),
+            title: `${tier.title} — Sample`,
+            note: `${tier.price}${tier.eta ? ` • Est. ${tier.eta}` : ""}`,
+        });
+    }
+
+    return { ...tier, resolvedSamples: sampleList };
+});
 ---
 
 <section id="commissions" class="border-[#6A30D2]/15 py-6">
@@ -21,93 +73,176 @@ const commissions = commissionsData.items.filter((c) => c.isOpen !== false);
 
     <!-- Stacked Horizontal Commission Boxes -->
     <div class="mt-10 flex flex-col gap-6">
-        {commissions.map((tier) => (
-                <article class="group flex flex-col overflow-hidden rounded-2xl border border-white/85 bg-white/75 shadow-lg shadow-[#6A30D2]/10 backdrop-blur-md transition hover:border-rose-400/80 sm:flex-row">
-                    <!-- Left: Sample Preview -->
-                    <button
-                            type="button"
-                            data-lightbox-trigger
-                            data-src={tier.sampleImage}
-                            data-title={`${tier.title} — Sample`}
-                            data-note={`${tier.price} • Est. ${tier.eta}`}
-                            class="relative aspect-[4/3] w-full shrink-0 cursor-pointer overflow-hidden bg-gradient-to-br from-[#FFF0EB] via-[#EAC7C3]/40 to-[#9996FF]/35 sm:aspect-auto sm:w-64 md:w-72"
-                    >
-                        <img
-                                src={tier.sampleImage}
-                                alt={`${tier.title} sample artwork`}
-                                loading="lazy"
-                                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                        />
-                        <span class="absolute bottom-3 left-3 rounded-full border border-white/80 bg-white/85 px-2.5 py-1 text-[11px] font-semibold text-[#2A143B] shadow-sm backdrop-blur-sm">
-            Click to zoom
-          </span>
-                    </button>
+        {commissions.map((tier) => {
+            const first = tier.resolvedSamples[0];
 
-                    <!-- Right: Details, Review & Buttons -->
-                    <div class="flex flex-1 flex-col justify-between p-6">
-                        <div>
-                            <div class="flex flex-wrap items-baseline justify-between gap-2">
-                                <h3 class="text-xl font-bold text-[#2A143B]">{tier.title}</h3>
-                                <div class="flex items-baseline gap-2">
-                                    <span class="text-2xl font-extrabold text-rose-600">{tier.price}</span>
-                                    <span class="rounded-full border border-[#6A30D2]/20 bg-[#6A30D2]/10 px-2.5 py-0.5 text-xs font-semibold text-[#5A24BC]">
-                  {tier.eta}
-                </span>
+            return (
+                    <article class="comm-card group flex flex-col overflow-hidden rounded-2xl border border-white/85 bg-white/75 shadow-lg shadow-[#6A30D2]/10 backdrop-blur-md transition hover:border-rose-400/80 sm:flex-row">
+                        <!-- Left: Multi-Sample Preview + Thumbnails -->
+                        {first && (
+                                <div class="flex w-full shrink-0 flex-col bg-gradient-to-br from-[#FFF0EB] via-[#EAC7C3]/40 to-[#9996FF]/35 sm:w-64 md:w-72">
+                                    <div class="relative aspect-[4/3] w-full flex-1 overflow-hidden">
+                                        <button
+                                                type="button"
+                                                data-lightbox-trigger
+                                                data-src={first.url}
+                                                data-media-type={first.isVideo ? "video" : "image"}
+                                                data-title={first.title}
+                                                data-note={first.note}
+                                                class="comm-main-trigger relative block h-full w-full cursor-pointer"
+                                        >
+                                            <img
+                                                    src={first.isVideo ? "" : first.url}
+                                                    alt={first.title}
+                                                    loading="lazy"
+                                                    class={`comm-main-img h-full w-full object-cover transition duration-500 group-hover:scale-105 ${first.isVideo ? "hidden" : ""}`}
+                                            />
+                                            <video
+                                                    src={first.isVideo ? first.url : ""}
+                                                    autoplay
+                                                    loop
+                                                    muted
+                                                    playsinline
+                                                    class={`comm-main-video h-full w-full object-cover ${first.isVideo ? "" : "hidden"}`}
+                                            ></video>
+
+                                            <span class="absolute bottom-3 left-3 rounded-full border border-white/80 bg-white/85 px-2.5 py-1 text-[11px] font-semibold text-[#2A143B] shadow-sm backdrop-blur-sm">
+                    Click to zoom
+                  </span>
+                                        </button>
+
+                                        <!-- Link to Art Samples (shown when sample is linked to an artwork) -->
+                                        <button
+                                                type="button"
+                                                data-popup-section="samples"
+                                                data-popup-filter={first.linkedCategory || "All"}
+                                                data-popup-title={`${first.linkedCategory || "Art"} — Art Samples`}
+                                                class={`comm-gallery-link absolute top-3 right-3 cursor-pointer rounded-full border border-white/80 bg-[#6A30D2]/85 px-2.5 py-1 text-[10px] font-bold text-white shadow-sm backdrop-blur-sm transition hover:bg-rose-500 ${
+                                                    first.linkedCategory ? "" : "hidden"
+                                                }`}
+                                        >
+                                            View in Samples ↗
+                                        </button>
+                                    </div>
+
+                                    <!-- Thumbnail Strip (only shown if tier has 2+ samples) -->
+                                    {tier.resolvedSamples.length > 1 && (
+                                            <div class="flex gap-1.5 overflow-x-auto border-t border-white/70 bg-white/70 p-2 backdrop-blur-sm">
+                                                {tier.resolvedSamples.map((sample: ResolvedSample, idx: number) => (
+                                                        <button
+                                                                type="button"
+                                                                data-sample-url={sample.url}
+                                                                data-sample-video={String(sample.isVideo)}
+                                                                data-sample-title={sample.title}
+                                                                data-sample-note={sample.note}
+                                                                data-sample-category={sample.linkedCategory || ""}
+                                                                aria-label={`Preview ${sample.title}`}
+                                                                class={`comm-thumb relative h-12 w-12 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2 transition ${
+                                                                    idx === 0
+                                                                        ? "border-rose-500 ring-2 ring-rose-300/60"
+                                                                        : "border-white/80 opacity-75 hover:opacity-100"
+                                                                }`}
+                                                        >
+                                                            {sample.isVideo ? (
+                                                                    <video
+                                                                            src={sample.url}
+                                                                            muted
+                                                                            playsinline
+                                                                            preload="metadata"
+                                                                            class="h-full w-full object-cover"
+                                                                    />
+                                                            ) : (
+                                                                    <img
+                                                                            src={sample.url}
+                                                                            alt={sample.title}
+                                                                            loading="lazy"
+                                                                            class="h-full w-full object-cover"
+                                                                    />
+                                                            )}
+                                                            {sample.isVideo && (
+                                                                    <span class="absolute right-0.5 bottom-0.5 rounded bg-black/70 px-1 text-[8px] font-bold text-white">
+                          ▶
+                        </span>
+                                                            )}
+                                                        </button>
+                                                ))}
+                                            </div>
+                                    )}
                                 </div>
+                        )}
+
+                        <!-- Right: Details, Review & Buttons -->
+                        <div class="flex flex-1 flex-col justify-between p-6">
+                            <div>
+                                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                                    <h3 class="text-xl font-bold text-[#2A143B]">{tier.title}</h3>
+                                    <div class="flex items-baseline gap-2">
+                                        <span class="text-2xl font-extrabold text-rose-600">{tier.price}</span>
+                                        {tier.eta && (
+                                                <span class="rounded-full border border-[#6A30D2]/20 bg-[#6A30D2]/10 px-2.5 py-0.5 text-xs font-semibold text-[#5A24BC]">
+                      {tier.eta}
+                    </span>
+                                        )}
+                                    </div>
+                                </div>
+
+                                {tier.description && (
+                                        <p class="mt-3 text-sm leading-relaxed text-[#4C3064]">
+                                            {tier.description}
+                                        </p>
+                                )}
+
+                                {tier.review?.quote?.trim() && (
+                                        <blockquote class="mt-4 rounded-xl border border-rose-200/80 bg-[#FFF5F2]/85 px-4 py-2.5 text-xs text-[#4C3064]">
+                                            <span class="text-rose-500">★★★★★</span>{" "}
+                                            <span class="italic">"{tier.review.quote}"</span>{" "}
+                                            {tier.review.client && (
+                                                    <span class="font-bold text-[#6A30D2]">— {tier.review.client}</span>
+                                            )}
+                                        </blockquote>
+                                )}
                             </div>
 
-                            <p class="mt-3 text-sm leading-relaxed text-[#4C3064]">
-                                {tier.description}
-                            </p>
+                            <!-- Functionality Buttons -->
+                            <div class="mt-5 flex flex-wrap items-center gap-3 border-t border-rose-200/70 pt-4">
+                                <a
+                                        href={tier.status === "CLOSED" ? undefined : tier.vgenUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class={`rounded-full px-5 py-2 text-xs font-semibold transition ${
+                                            tier.status === "CLOSED"
+                                                ? "pointer-events-none bg-slate-200 text-slate-500"
+                                                : "bg-rose-500 text-white shadow-md shadow-rose-500/25 hover:bg-rose-600"
+                                        }`}
+                                >
+                                    {tier.status === "OPEN" && "Order on VGen ↗"}
+                                    {tier.status === "WAITLIST" && "Join VGen Waitlist ↗"}
+                                    {tier.status === "CLOSED" && "Currently Closed"}
+                                </a>
 
-                            {tier.review?.quote && (
-                                    <blockquote class="mt-4 rounded-xl border border-rose-200/80 bg-[#FFF5F2]/85 px-4 py-2.5 text-xs text-[#4C3064]">
-                                        <span class="text-rose-500">★★★★★</span>{" "}
-                                        <span class="italic">"{tier.review.quote}"</span>{" "}
-                                        <span class="font-bold text-[#6A30D2]">— {tier.review.client}</span>
-                                    </blockquote>
-                            )}
+                                <button
+                                        type="button"
+                                        data-popup-section="samples"
+                                        data-popup-filter={tier.sampleFilter || "All"}
+                                        data-popup-title={`${tier.sampleFilter || "All"} — Art Samples`}
+                                        class="cursor-pointer rounded-full border border-[#6A30D2]/30 bg-[#6A30D2]/10 px-4 py-2 text-xs font-semibold text-[#5A24BC] transition hover:bg-[#6A30D2] hover:text-white"
+                                >
+                                    More Samples
+                                </button>
+
+                                <button
+                                        type="button"
+                                        data-copy-tier={tier.title}
+                                        data-copy-price={tier.price}
+                                        class="copy-form-btn cursor-pointer rounded-full border border-rose-300 bg-rose-50 px-4 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-500 hover:text-white"
+                                >
+                                    Copy Order Form
+                                </button>
+                            </div>
                         </div>
-
-                        <!-- Functionality Buttons -->
-                        <div class="mt-5 flex flex-wrap items-center gap-3 border-t border-rose-200/70 pt-4">
-                            <a
-                                    href={tier.status === "CLOSED" ? undefined : tier.vgenUrl}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    class={`rounded-full px-5 py-2 text-xs font-semibold transition ${
-                                        tier.status === "CLOSED"
-                                            ? "pointer-events-none bg-slate-200 text-slate-500"
-                                            : "bg-rose-500 text-white shadow-md shadow-rose-500/25 hover:bg-rose-600"
-                                    }`}
-                            >
-                                {tier.status === "OPEN" && "Order on VGen ↗"}
-                                {tier.status === "WAITLIST" && "Join VGen Waitlist ↗"}
-                                {tier.status === "CLOSED" && "Currently Closed"}
-                            </a>
-
-                            <button
-                                    type="button"
-                                    data-popup-section="samples"
-                                    data-popup-filter={tier.sampleFilter}
-                                    data-popup-title={`${tier.sampleFilter} — Art Samples`}
-                                    class="cursor-pointer rounded-full border border-[#6A30D2]/30 bg-[#6A30D2]/10 px-4 py-2 text-xs font-semibold text-[#5A24BC] transition hover:bg-[#6A30D2] hover:text-white"
-                            >
-                                More Samples
-                            </button>
-
-                            <button
-                                    type="button"
-                                    data-copy-tier={tier.title}
-                                    data-copy-price={tier.price}
-                                    class="copy-form-btn cursor-pointer rounded-full border border-rose-300 bg-rose-50 px-4 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-500 hover:text-white"
-                            >
-                                Copy Order Form
-                            </button>
-                        </div>
-                    </div>
-                </article>
-        ))}
+                    </article>
+            );
+        })}
     </div>
 
     <!-- Will Draw / Won't Draw -->
@@ -128,6 +263,7 @@ const commissions = commissionsData.items.filter((c) => c.isOpen !== false);
 </section>
 
 <script>
+    // 1. Copy Order Form button
     document.addEventListener("click", async (e) => {
         const btn = (e.target as HTMLElement)?.closest<HTMLButtonElement>(".copy-form-btn");
         if (!btn) return;
@@ -142,5 +278,70 @@ const commissions = commissionsData.items.filter((c) => c.isOpen !== false);
         setTimeout(() => {
             btn.textContent = originalText;
         }, 1800);
+    });
+
+    // 2. Multi-sample thumbnail switcher
+    document.addEventListener("click", (e) => {
+        const thumb = (e.target as HTMLElement)?.closest<HTMLButtonElement>(".comm-thumb");
+        if (!thumb) return;
+
+        const card = thumb.closest(".comm-card");
+        if (!card) return;
+
+        const url = thumb.getAttribute("data-sample-url") || "";
+        const isVideo = thumb.getAttribute("data-sample-video") === "true";
+        const title = thumb.getAttribute("data-sample-title") || "";
+        const note = thumb.getAttribute("data-sample-note") || "";
+        const category = thumb.getAttribute("data-sample-category") || "";
+
+        const trigger = card.querySelector<HTMLButtonElement>(".comm-main-trigger");
+        const mainImg = card.querySelector<HTMLImageElement>(".comm-main-img");
+        const mainVideo = card.querySelector<HTMLVideoElement>(".comm-main-video");
+        const galleryLink = card.querySelector<HTMLButtonElement>(".comm-gallery-link");
+
+        // Update Lightbox trigger attributes
+        if (trigger) {
+            trigger.setAttribute("data-src", url);
+            trigger.setAttribute("data-media-type", isVideo ? "video" : "image");
+            trigger.setAttribute("data-title", title);
+            trigger.setAttribute("data-note", note);
+        }
+
+        // Swap main preview between <img> and <video>
+        if (mainImg && mainVideo) {
+            if (isVideo) {
+                mainImg.classList.add("hidden");
+                mainVideo.classList.remove("hidden");
+                mainVideo.src = url;
+                mainVideo.play().catch(() => {});
+            } else {
+                mainVideo.pause();
+                mainVideo.classList.add("hidden");
+                mainImg.classList.remove("hidden");
+                mainImg.src = url;
+                mainImg.alt = title;
+            }
+        }
+
+        // Toggle "View in Samples ↗" badge
+        if (galleryLink) {
+            if (category) {
+                galleryLink.classList.remove("hidden");
+                galleryLink.setAttribute("data-popup-filter", category);
+                galleryLink.setAttribute("data-popup-title", `${category} — Art Samples`);
+            } else {
+                galleryLink.classList.add("hidden");
+            }
+        }
+
+        // Highlight active thumbnail
+        card.querySelectorAll<HTMLButtonElement>(".comm-thumb").forEach((t) => {
+            const active = t === thumb;
+            t.className = `comm-thumb relative h-12 w-12 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2 transition ${
+                active
+                    ? "border-rose-500 ring-2 ring-rose-300/60"
+                    : "border-white/80 opacity-75 hover:opacity-100"
+            }`;
+        });
     });
 </script>
