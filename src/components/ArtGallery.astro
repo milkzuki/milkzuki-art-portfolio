@@ -101,27 +101,24 @@ const categories = ["All", ...new Set(artworks.map((art) => art.category))];
 </section>
 
 <script>
-    const gallerySection = document.getElementById("samples");
-    if (gallerySection) {
-        const filterBtns = gallerySection.querySelectorAll<HTMLButtonElement>(".filter-btn");
-        const artCards = gallerySection.querySelectorAll<HTMLElement>(".art-card");
+    document.addEventListener("click", (e) => {
+        const btn = (e.target as HTMLElement)?.closest<HTMLButtonElement>(".filter-btn");
+        if (!btn) return;
 
-        filterBtns.forEach((btn) => {
-            btn.addEventListener("click", () => {
-                const selected = btn.getAttribute("data-filter") || "All";
+        const scope = btn.closest("#samples") || document;
+        const selected = (btn.getAttribute("data-filter") || "All").trim();
 
-                filterBtns.forEach((b) => {
-                    const isActive = b.getAttribute("data-filter") === selected;
-                    b.className = isActive
-                        ? "filter-btn cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition bg-rose-500 text-white shadow-md shadow-rose-500/25"
-                        : "filter-btn cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition border border-rose-300/70 bg-white/70 text-[#4B2C66] backdrop-blur-sm hover:border-rose-500 hover:bg-white";
-                });
-
-                artCards.forEach((card) => {
-                    const matches = selected === "All" || card.getAttribute("data-category") === selected;
-                    card.classList.toggle("hidden", !matches);
-                });
-            });
+        scope.querySelectorAll<HTMLButtonElement>(".filter-btn").forEach((b) => {
+            const isActive = (b.getAttribute("data-filter") || "").trim() === selected;
+            b.className = isActive
+                ? "filter-btn cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition bg-rose-500 text-white shadow-md shadow-rose-500/25"
+                : "filter-btn cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition border border-rose-300/70 bg-white/70 text-[#4B2C66] backdrop-blur-sm hover:border-rose-500 hover:bg-white";
         });
-    }
+
+        scope.querySelectorAll<HTMLElement>(".art-card").forEach((card) => {
+            const cardCat = (card.getAttribute("data-category") || "").trim();
+            const matches = selected === "All" || cardCat === selected;
+            card.style.display = matches ? "" : "none";
+        });
+    });
 </script>
