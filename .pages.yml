@@ -178,3 +178,24 @@ content:
               - name: client
                 label: "Client Name"
                 type: string
+  - name: music
+    label: "Music Player"
+    type: file
+    path: src/data/music.json
+    fields:
+      - name: tracks
+        label: "Playlist Tracks"
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: "Song Title"
+            type: string
+            required: true
+          - name: artist
+            label: "Artist"
+            type: string
+          - name: youtubeUrl
+            label: "YouTube / YouTube Music URL"
+            type: string
+            required: true

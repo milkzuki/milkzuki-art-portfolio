@@ -242,6 +242,61 @@
     }
 }
 
+/* MUSIC CLOUD (SKETCH MODE — MATCHES HEADER) */
+html[data-theme="handdrawn"] .music-cloud-shell {
+    background: rgba(255, 250, 245, 0.88) !important; /* Match your Navbar's sketch bg */
+    border-color: #2A143B !important;
+    box-shadow: 0 -2px 0 #2A143B;
+}
+
+html[data-theme="handdrawn"] .music-cloud-shell:hover,
+html[data-theme="handdrawn"] .music-cloud-shell:focus-within,
+html[data-theme="handdrawn"] .music-cloud-shell.is-expanded {
+    background: #FFFAF5 !important;
+    border-color: #2A143B !important;
+    box-shadow: 5px 5px 0px #6A30D2;
+}
+
+html[data-theme="handdrawn"] .cloud-puff {
+    background: inherit !important;
+    border-top-color: #2A143B !important;
+}
+
+html[data-theme="handdrawn"] #music-expand-btn {
+    background: #FFFAF5 !important;
+    border-color: #2A143B !important;
+    box-shadow: 3px 3px 0px #6A30D2;
+}
+
+/* Sketch Mode: crisp black icons for Shuffle & all player controls */
+html[data-theme="handdrawn"] .music-ctrl-btn {
+    color: #1a1a1a !important;
+}
+
+html[data-theme="handdrawn"] .music-ctrl-btn:hover {
+    background: rgba(42, 20, 59, 0.1) !important;
+    color: #1a1a1a !important;
+}
+
+html[data-theme="handdrawn"] #music-shuffle-btn.is-active {
+    background: #1a1a1a !important;
+    color: #FFFAF5 !important;
+    box-shadow: 2px 2px 0px #6A30D2;
+}
+
+html[data-theme="handdrawn"] .music-play-btn {
+    background: #1a1a1a !important;
+    color: #FFFAF5 !important;
+    box-shadow: 3px 3px 0px #6A30D2 !important;
+}
+
+/* Floating Music Notes (Sketch Mode) */
+html[data-theme="handdrawn"] .floating-music-note {
+    color: #1a1a1a !important;
+    text-shadow: 1px 1px 0px #FFFAF5;
+    animation-timing-function: steps(18, end);
+}
+
 @media (prefers-reduced-motion: reduce) {
     [data-theme="handdrawn"] .floating-sparkle,
     [data-theme="handdrawn"] * {
