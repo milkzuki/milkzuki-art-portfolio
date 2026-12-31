@@ -1,5 +1,7 @@
 ---
-import { commissionTiers } from "../data/portfolio";
+import commissionsData from "../data/commissions.json";
+
+const commissions = commissionsData.items.filter((c) => c.isOpen !== false);
 ---
 
 <section id="commissions" class="border-[#6A30D2]/15 py-6">
@@ -19,7 +21,7 @@ import { commissionTiers } from "../data/portfolio";
 
     <!-- Stacked Horizontal Commission Boxes -->
     <div class="mt-10 flex flex-col gap-6">
-        {commissionTiers.map((tier) => (
+        {commissions.map((tier) => (
                 <article class="group flex flex-col overflow-hidden rounded-2xl border border-white/85 bg-white/75 shadow-lg shadow-[#6A30D2]/10 backdrop-blur-md transition hover:border-rose-400/80 sm:flex-row">
                     <!-- Left: Sample Preview -->
                     <button
@@ -58,11 +60,13 @@ import { commissionTiers } from "../data/portfolio";
                                 {tier.description}
                             </p>
 
-                            <blockquote class="mt-4 rounded-xl border border-rose-200/80 bg-[#FFF5F2]/85 px-4 py-2.5 text-xs text-[#4C3064]">
-                                <span class="text-rose-500">★★★★★</span>{" "}
-                                <span class="italic">"{tier.review.quote}"</span>{" "}
-                                <span class="font-bold text-[#6A30D2]">— {tier.review.client}</span>
-                            </blockquote>
+                            {tier.review?.quote && (
+                                    <blockquote class="mt-4 rounded-xl border border-rose-200/80 bg-[#FFF5F2]/85 px-4 py-2.5 text-xs text-[#4C3064]">
+                                        <span class="text-rose-500">★★★★★</span>{" "}
+                                        <span class="italic">"{tier.review.quote}"</span>{" "}
+                                        <span class="font-bold text-[#6A30D2]">— {tier.review.client}</span>
+                                    </blockquote>
+                            )}
                         </div>
 
                         <!-- Functionality Buttons -->

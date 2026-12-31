@@ -1,6 +1,7 @@
 ---
-import { artworks } from "../data/portfolio";
+import artworksData from "../data/artworks.json";
 
+const artworks = artworksData.items;
 const categories = ["All", ...new Set(artworks.map((art) => art.category))];
 ---
 
@@ -33,40 +34,69 @@ const categories = ["All", ...new Set(artworks.map((art) => art.category))];
         </div>
     </div>
 
-    <!-- Masonry Gallery (cards scale naturally to each artwork's dimensions) -->
-    <div class="columns-1 gap-6 sm:columns-2 lg:columns-3">
-        {artworks.map((art) => (
-                <button
-                        type="button"
-                        data-category={art.category}
-                        data-lightbox-trigger
-                        data-src={art.image}
-                        data-title={art.title}
-                        data-note={art.note || art.category}
-                        class="art-card group mb-6 inline-block w-full break-inside-avoid cursor-pointer overflow-hidden rounded-2xl border border-white/90 bg-white/80 text-left shadow-lg shadow-[#6A30D2]/10 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-rose-500/15"
-                >
-                    <div class="w-full overflow-hidden bg-[#FFF5F2]">
-                        <img
-                                src={art.image}
-                                alt={art.title}
-                                loading="lazy"
-                                class="block h-auto w-full transition duration-500 group-hover:scale-[1.03]"
-                        />
-                    </div>
+    <!-- Masonry Gallery -->
+    <div class="columns-1 gap-6 px-1 pb-2 sm:columns-2 lg:columns-3">
+        {artworks.map((art) => {
+            const isVideo =
+                art.mediaType === "video" || /\.(mp4|webm|mov)(\?|$)/i.test(art.mediaUrl);
 
-                    <div class="flex items-center justify-between gap-2 px-4 py-3">
-                        <div>
-                            <h3 class="text-sm font-bold text-[#2A143B]">{art.title}</h3>
-                            {art.note && (
-                                    <p class="mt-0.5 text-xs text-[#5C3D75]">{art.note}</p>
+            return (
+                    <button
+                            type="button"
+                            data-category={art.category}
+                            data-lightbox-trigger
+                            data-src={art.mediaUrl}
+                            data-media-type={isVideo ? "video" : "image"}
+                            data-title={art.title}
+                            data-note={art.note || art.category}
+                            class="art-card group mb-6 inline-block w-full break-inside-avoid cursor-pointer overflow-hidden rounded-2xl border border-white/90 bg-white/80 text-left shadow-lg shadow-[#6A30D2]/10 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-rose-500/15"
+                    >
+                        <div class="relative w-full overflow-hidden bg-[#FFF5F2]">
+                            {isVideo ? (
+                                    <video
+                                            src={art.mediaUrl}
+                                            autoplay
+                                            loop
+                                            muted
+                                            playsinline
+                                            preload="metadata"
+                                            class="block h-auto w-full"
+                                    />
+                            ) : (
+                                    <img
+                                            src={art.mediaUrl}
+                                            alt={art.title}
+                                            loading="lazy"
+                                            class="block h-auto w-full transition duration-500 group-hover:scale-[1.03]"
+                                    />
+                            )}
+
+                            {isVideo && (
+                                    <span class="absolute top-2.5 right-2.5 rounded-full bg-[#2A143B]/75 px-2 py-0.5 text-[10px] font-bold text-white backdrop-blur-sm">
+                ▶ Video
+              </span>
+                            )}
+                            {!isVideo && art.mediaType === "gif" && (
+                                    <span class="absolute top-2.5 right-2.5 rounded-full bg-rose-500/85 px-2 py-0.5 text-[10px] font-bold text-white">
+                GIF
+              </span>
                             )}
                         </div>
-                        <span class="shrink-0 rounded-full bg-rose-100/90 px-2.5 py-0.5 text-[11px] font-bold text-rose-600">
-            {art.category}
-          </span>
-                    </div>
-                </button>
-        ))}
+
+                        <div class="flex items-center justify-between gap-2 px-4 py-3">
+                            <div>
+                                <h3 class="text-sm font-bold text-[#2A143B]">{art.title}</h3>
+                                {art.note && (
+                                        <p class="mt-0.5 text-xs text-[#5C3D75]">{art.note}</p>
+                                )}
+                            </div>
+                            <span class="shrink-0 rounded-full bg-rose-100/90 px-2.5 py-0.5 text-[11px] font-bold text-rose-600">
+              {art.category}
+            </span>
+                        </div>
+                    </button>
+            );
+        })}
     </div>
 </section>
 

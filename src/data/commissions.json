@@ -3,10 +3,17 @@
     {
       "title": "Chibi Fullbody",
       "price": "$35",
+      "eta": "1–2 weeks",
+      "status": "OPEN",
+      "vgenUrl": "https://vgen.co/yourusername",
       "description": "Cute stylized chibi with simple pastel background.",
       "sampleImage": "https://res.cloudinary.com/YOUR_CLOUD_NAME/image/upload/f_auto,q_auto/v1/chibi-sample.png",
       "sampleFilter": "Chibi",
-      "isOpen": true
+      "isOpen": true,
+      "review": {
+        "quote": "Super adorable art and fast communication!",
+        "client": "@happyclient"
+      }
     }
   ]
 }

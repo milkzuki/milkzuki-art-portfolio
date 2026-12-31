@@ -1,5 +1,5 @@
 ---
-import { aboutMe } from "../data/portfolio";
+import aboutMe from "../data/about.json";
 ---
 
 <section id="about" class="py-4">
@@ -22,7 +22,7 @@ import { aboutMe } from "../data/portfolio";
                     <div class="rounded-[2.2rem] bg-gradient-to-tr from-rose-400 via-pink-300 to-[#6A30D2] p-1.5 shadow-lg shadow-rose-400/25 transition duration-300 group-hover:rotate-1">
                         <div class="h-56 w-56 overflow-hidden rounded-[1.9rem] border-4 border-white bg-gradient-to-br from-[#FFF0EB] via-[#EAC7C3]/50 to-[#9996FF]/35">
                             <img
-                                    src={aboutMe.avatar}
+                                    src={aboutMe.avatarUrl}
                                     alt="Artist persona avatar"
                                     class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                             />

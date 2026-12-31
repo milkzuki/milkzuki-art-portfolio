@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import "../styles/dreamy.css";
 import "../styles/sketch.css";
-import { artist } from "../data/portfolio";
+import about from "../data/about.json";
 import Background from "../components/Background.astro";
 import Navbar from "../components/Navbar.astro";
 import Hero from "../components/Hero.astro";
@@ -19,7 +19,7 @@ import Lightbox from "../components/Lightbox.astro";
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{artist.name} — Art Portfolio & Commissions</title>
+    <title>{about.artistName} — Art Portfolio & Commissions</title>
 
     <!-- Handwritten fonts for Hand-Drawn Theme -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />

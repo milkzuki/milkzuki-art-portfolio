@@ -32,6 +32,9 @@ content:
           - { name: icon, label: Icon/Emoji, type: string }
           - { name: label, label: Label, type: string }
           - { name: value, label: Value, type: string }
+          - { name: tagline, label: Hero Tagline, type: string }
+          - { name: commissionOpen, label: Commissions Open?, type: boolean, default: true }
+          - { name: slotsLabel, label: Slots Status Badge, type: string }
       - name: loves
         label: Things I Adore
         type: string
@@ -87,3 +90,19 @@ content:
           - { name: sampleImage, label: Sample Image URL (Cloudinary), type: string, required: true }
           - { name: sampleFilter, label: Matching Gallery Category, type: string }
           - { name: isOpen, label: Slot Open?, type: boolean, default: true }
+          - { name: eta, label: Estimated Turnaround (ETA), type: string }
+          - name: status
+          - label: Order Button Status
+          - type: select
+          - options:
+          - values:
+          - { value: OPEN, label: Open }
+          - { value: WAITLIST, label: Waitlist }
+          - { value: CLOSED, label: Closed }
+          - { name: vgenUrl, label: VGen / Order Link, type: string }
+          - name: review
+          - label: Client Review (Optional)
+          - type: object
+          - fields:
+          - { name: quote, label: Quote, type: string }
+          - { name: client, label: Client Name, type: string }
