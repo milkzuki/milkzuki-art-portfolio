@@ -2,12 +2,12 @@
   "artistName": "Milkzuki",
   "tagline": "Digital illustrator crafting dreamy rose & cosmic character art.",
   "commissionOpen": true,
-  "slotsLabel": "Commissions Open — 3/5 Slots Available",
+  "slotsLabel": "Commissions is closed right now :(",
   "greeting": "Hiii, I'm Milkzuki!",
   "moodBubble": "Sipping strawberry milk & sketching ✨",
   "bio": "I'm a digital illustrator who loves turning dreamy ideas, soft rose palettes, and starry skies into cute character art.",
-  "avatarUrl": "https://res.cloudinary.com/YOUR_CLOUD_NAME/image/upload/v1/avatar.png",
-  "welcomeGifUrl": "https://res.cloudinary.com/vyvtthdz/video/upload/f_auto,q_auto:best/v1798752988/Main_1.mp4",
+  "avatarUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798755469/Aurora.png",
+  "welcomeGifUrl": "https://res.cloudinary.com/vyvtthdz/video/upload/f_auto,q_auto:best/v1798758738/Main-50000kb.mov",
   "quickStats": [
     {
       "icon": "🎀",
@@ -17,17 +17,22 @@
     {
       "icon": "🎨",
       "label": "Tools",
-      "value": "Clip Studio Paint"
+      "value": "Clip Studio Paint, Live2D, Adobe After Effect"
     }
   ],
   "loves": [
-    "Sparkly Brushes",
+    "Cosmic, Galaxy",
     "Pastel Skies",
-    "My beloved friends"
+    "My beloved friends",
+    "Espeon",
+    "Mimikyu"
   ],
   "funFacts": [
     "My .clip file is always a hell of layers, don't ever try to look at it :)",
-    "I love milk tea :3"
+    "I love milk tea :3",
+    "I'm currently developing my very cool game *winks winks*",
+    "I love u UwU",
+    "My favorite producer is ああああ OwO"
   ],
   "socials": [
     {
