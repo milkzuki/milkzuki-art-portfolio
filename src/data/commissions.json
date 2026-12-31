@@ -50,6 +50,19 @@
       ],
       "sampleFilter": "Illustration",
       "isOpen": true
+    },
+    {
+      "title": "Custom Discord Banner",
+      "price": "Coming Soon ❤️",
+      "status": "CLOSED",
+      "samples": [
+        {
+          "artworkTitle": "Aurora & Zolts Dreamy",
+          "linkToGallery": true
+        }
+      ],
+      "sampleFilter": "Discord Banner",
+      "isOpen": true
     }
   ]
 }
