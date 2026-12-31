@@ -1,0 +1,344 @@
+---
+const sparkles = [
+    { left: "6%", top: "22%", size: "18px", duration: "10s", delay: "0s", char: "✦", color: "#E11D48" },
+    { left: "14%", top: "68%", size: "14px", duration: "12s", delay: "-3s", char: "✧", color: "#6A30D2" },
+    { left: "22%", top: "38%", size: "22px", duration: "14s", delay: "-6s", char: "✦", color: "#F43F5E" },
+    { left: "30%", top: "82%", size: "12px", duration: "9s", delay: "-1s", char: "⋆", color: "#6A30D2" },
+    { left: "39%", top: "16%", size: "16px", duration: "13s", delay: "-5s", char: "✧", color: "#FB7185" },
+    { left: "48%", top: "55%", size: "13px", duration: "11s", delay: "-2s", char: "✦", color: "#7C3AED" },
+    { left: "56%", top: "88%", size: "20px", duration: "15s", delay: "-8s", char: "✦", color: "#E11D48" },
+    { left: "65%", top: "28%", size: "15px", duration: "10s", delay: "-4s", char: "✧", color: "#6A30D2" },
+    { left: "74%", top: "64%", size: "22px", duration: "13s", delay: "-7s", char: "✦", color: "#F43F5E" },
+    { left: "82%", top: "19%", size: "14px", duration: "11s", delay: "-2s", char: "⋆", color: "#6A30D2" },
+    { left: "89%", top: "48%", size: "19px", duration: "12s", delay: "-9s", char: "✦", color: "#FB7185" },
+    { left: "94%", top: "78%", size: "15px", duration: "10s", delay: "-5s", char: "✧", color: "#6A30D2" },
+    { left: "11%", top: "90%", size: "16px", duration: "14s", delay: "-4s", char: "✦", color: "#F43F5E" },
+    { left: "51%", top: "10%", size: "12px", duration: "9s", delay: "-6s", char: "⋆", color: "#6A30D2" },
+    { left: "77%", top: "92%", size: "16px", duration: "12s", delay: "-1s", char: "✧", color: "#E11D48" },
+];
+---
+
+<!-- Shared SVG Gradients for Dreamy Mode Clouds -->
+<svg width="0" height="0" class="absolute" aria-hidden="true">
+    <defs>
+        <linearGradient id="cloud-rose-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
+            <stop offset="65%" stop-color="#FFF0EB" stop-opacity="0.88" />
+            <stop offset="100%" stop-color="#EAC7C3" stop-opacity="0.72" />
+        </linearGradient>
+
+        <linearGradient id="cloud-cosmic-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.92" />
+            <stop offset="60%" stop-color="#F3ECFF" stop-opacity="0.82" />
+            <stop offset="100%" stop-color="#C9C4FF" stop-opacity="0.65" />
+        </linearGradient>
+
+        <linearGradient id="cloud-fg-left" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
+            <stop offset="55%" stop-color="#FFE6E1" stop-opacity="0.9" />
+            <stop offset="100%" stop-color="#E7C2D9" stop-opacity="0.82" />
+        </linearGradient>
+
+        <linearGradient id="cloud-fg-right" x1="100%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.96" />
+            <stop offset="55%" stop-color="#F2EBFF" stop-opacity="0.88" />
+            <stop offset="100%" stop-color="#C7BFFF" stop-opacity="0.82" />
+        </linearGradient>
+    </defs>
+</svg>
+
+<!-- BACKGROUND LAYER (Glows + Clouds + Starfield + Sparkles) -->
+<div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <!-- Rose Pink + Purple Cosmic Ambient Glows -->
+    <div class="absolute -top-40 left-1/2 h-[48rem] w-[72rem] -translate-x-1/2 rounded-full bg-[#FFF0EB] opacity-95 blur-[130px]"></div>
+    <div class="absolute top-[38%] -left-28 h-[46rem] w-[46rem] rounded-full bg-[#EAC7C3]/85 blur-[125px]"></div>
+    <div class="absolute top-[42%] -right-28 h-[34rem] w-[34rem] rounded-full bg-[#6A30D2]/35 blur-[135px]"></div>
+    <div class="absolute -bottom-36 left-1/3 h-[30rem] w-[38rem] rounded-full bg-[#9996FF]/55 blur-[130px]"></div>
+    <div class="absolute top-12 right-10 h-[22rem] w-[22rem] rounded-full bg-[#9996FF]/30 blur-[110px]"></div>
+
+    <!-- DREAMY MODE: Background Drifting Clouds -->
+    <div class="dreamy-only absolute inset-0">
+        <svg
+                viewBox="0 0 360 150"
+                class="cloud-drift-slow absolute top-[9%] -left-16 w-72 opacity-80 drop-shadow-[0_12px_28px_rgba(234,199,195,0.45)] sm:w-96"
+        >
+            <path
+                    fill="url(#cloud-rose-grad)"
+                    d="M58 122 C28 122 12 104 16 83 C20 65 37 54 55 56 C63 32 90 18 118 24 C135 12 162 10 181 24 C205 14 237 22 250 45 C268 41 289 51 296 69 C316 70 332 85 330 103 C328 116 314 122 296 122 Z"
+            />
+            <path
+                    fill="#FFFFFF"
+                    fill-opacity="0.55"
+                    d="M78 72 C88 52 114 44 134 52 C148 38 176 38 190 52 C206 46 226 54 234 70 C206 66 116 68 78 72 Z"
+            />
+        </svg>
+
+        <svg
+                viewBox="0 0 380 155"
+                class="cloud-drift-reverse absolute top-[34%] -right-20 w-80 opacity-75 drop-shadow-[0_14px_30px_rgba(153,150,255,0.35)] sm:w-[27rem]"
+        >
+            <path
+                    fill="url(#cloud-cosmic-grad)"
+                    d="M62 128 C30 128 14 108 20 86 C25 68 44 58 62 61 C74 34 106 20 136 28 C158 10 194 12 214 32 C238 22 268 34 278 58 C298 54 320 65 326 84 C346 86 358 101 354 116 C350 124 336 128 318 128 Z"
+            />
+            <path
+                    fill="#FFFFFF"
+                    fill-opacity="0.5"
+                    d="M92 78 C104 54 132 46 154 56 C172 40 202 42 216 58 C236 52 256 62 262 78 Z"
+            />
+        </svg>
+
+        <svg
+                viewBox="0 0 340 140"
+                class="cloud-drift-gentle absolute top-[64%] left-[8%] w-64 opacity-65 drop-shadow-[0_10px_24px_rgba(234,199,195,0.35)] sm:w-80"
+        >
+            <path
+                    fill="url(#cloud-rose-grad)"
+                    d="M50 116 C24 116 12 100 18 82 C23 66 40 58 56 62 C68 38 96 28 122 36 C142 22 172 24 188 42 C210 34 236 44 246 64 C266 64 282 78 282 94 C282 108 268 116 250 116 Z"
+            />
+        </svg>
+    </div>
+
+    <!-- SKETCH MODE: Background Hand-Drawn Clouds (Ink Outline + Hatching) -->
+    <div class="sketch-only absolute inset-0">
+        <!-- Upper-Left Sketch Rose Cloud -->
+        <svg
+                viewBox="0 0 360 160"
+                class="sketch-cloud-drift-a absolute top-[8%] -left-10 w-64 opacity-85 sm:w-88"
+        >
+            <!-- Offset comic shadow -->
+            <path
+                    fill="#EAC7C3"
+                    transform="translate(6, 7)"
+                    d="M58 122 C28 124 14 102 18 82 C22 65 39 54 56 57 C66 32 92 20 118 27 C136 13 164 13 182 28 C206 16 236 26 248 48 C267 44 288 54 294 72 C314 73 328 88 326 104 C324 118 310 123 292 122 Z"
+            />
+            <!-- Main paper cloud -->
+            <path
+                    fill="#FFF5F2"
+                    stroke="#2A143B"
+                    stroke-width="3.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M58 122 C28 124 14 102 18 82 C22 65 39 54 56 57 C66 32 92 20 118 27 C136 13 164 13 182 28 C206 16 236 26 248 48 C267 44 288 54 294 72 C314 73 328 88 326 104 C324 118 310 123 292 122 Z"
+            />
+            <!-- Sketchy inner crease & pencil hatching -->
+            <path
+                    fill="none"
+                    stroke="#E11D48"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    d="M72 64 C84 54 102 52 114 58 M218 54 C230 50 242 56 246 66"
+            />
+            <path
+                    fill="none"
+                    stroke="#6A30D2"
+                    stroke-opacity="0.45"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    d="M52 112 L62 102 M66 113 L76 103 M80 113 L90 103 M258 112 L268 102 M272 112 L282 102"
+            />
+        </svg>
+
+        <!-- Mid-Right Sketch Cosmic Lavender Cloud -->
+        <svg
+                viewBox="0 0 380 165"
+                class="sketch-cloud-drift-b absolute top-[33%] -right-12 w-72 opacity-80 sm:w-96"
+        >
+            <path
+                    fill="#C9C4FF"
+                    transform="translate(-6, 7)"
+                    d="M62 128 C32 130 16 108 22 86 C27 68 46 58 64 61 C76 34 108 22 136 30 C158 12 192 14 212 34 C236 24 266 36 276 60 C296 56 318 66 324 85 C344 88 356 102 352 116 C348 125 334 128 316 128 Z"
+            />
+            <path
+                    fill="#F8F5FF"
+                    stroke="#2A143B"
+                    stroke-width="3.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M62 128 C32 130 16 108 22 86 C27 68 46 58 64 61 C76 34 108 22 136 30 C158 12 192 14 212 34 C236 24 266 36 276 60 C296 56 318 66 324 85 C344 88 356 102 352 116 C348 125 334 128 316 128 Z"
+            />
+            <path
+                    fill="none"
+                    stroke="#6A30D2"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    d="M96 56 C110 44 128 42 142 48 M252 68 C266 64 280 70 284 82"
+            />
+            <path
+                    fill="none"
+                    stroke="#E11D48"
+                    stroke-opacity="0.45"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    d="M68 118 L78 108 M82 118 L92 108 M96 118 L106 108 M288 118 L298 108 M302 118 L312 108"
+            />
+        </svg>
+
+        <!-- Lower-Left Small Doodle Cloud -->
+        <svg
+                viewBox="0 0 300 140"
+                class="sketch-cloud-drift-c absolute top-[63%] left-[6%] w-52 opacity-75 sm:w-68"
+        >
+            <path
+                    fill="#EAC7C3"
+                    transform="translate(5, 6)"
+                    d="M48 112 C24 112 14 96 19 80 C24 65 40 58 54 62 C66 39 92 30 116 38 C134 25 162 27 176 44 C196 36 220 46 228 65 C246 66 260 79 258 94 C256 106 244 112 226 112 Z"
+            />
+            <path
+                    fill="#FFF5F2"
+                    stroke="#2A143B"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M48 112 C24 112 14 96 19 80 C24 65 40 58 54 62 C66 39 92 30 116 38 C134 25 162 27 176 44 C196 36 220 46 228 65 C246 66 260 79 258 94 C256 106 244 112 226 112 Z"
+            />
+            <path
+                    fill="none"
+                    stroke="#6A30D2"
+                    stroke-opacity="0.45"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    d="M52 103 L60 95 M64 103 L72 95 M194 103 L202 95 M206 103 L214 95"
+            />
+        </svg>
+    </div>
+
+    <!-- Starfield -->
+    <div class="starfield absolute inset-0 opacity-60"></div>
+
+    <!-- Floating Animated Sparkles -->
+    <div class="absolute inset-0">
+        {sparkles.map((s) => (
+                <span
+                        class="floating-sparkle absolute select-none"
+                        style={`left:${s.left}; top:${s.top}; font-size:${s.size}; color:${s.color}; animation-duration:${s.duration}; animation-delay:${s.delay};`}
+                >
+        {s.char}
+      </span>
+        ))}
+    </div>
+</div>
+
+<!-- FOREGROUND LAYER: DREAMY MODE (Tucked into Bottom Corners so UI stays clear) -->
+<div class="dreamy-only pointer-events-none fixed inset-0 z-[35] overflow-hidden" aria-hidden="true">
+    <svg
+            viewBox="0 0 420 190"
+            class="cloud-fg-bob-left absolute -bottom-8 -left-14 w-56 opacity-90 drop-shadow-[0_-8px_24px_rgba(234,199,195,0.5)] sm:-bottom-7 sm:-left-10 sm:w-72 lg:w-[22rem]"
+    >
+        <path
+                fill="url(#cloud-cosmic-grad)"
+                fill-opacity="0.7"
+                d="M0 190 L0 86 C26 70 62 72 86 92 C110 64 158 60 190 84 C222 72 262 84 278 114 C308 110 338 128 344 156 C364 160 378 174 380 190 Z"
+        />
+        <path
+                fill="url(#cloud-fg-left)"
+                d="M0 190 L0 108 C22 94 56 96 76 114 C96 86 142 82 172 106 C198 94 234 106 248 134 C278 130 306 146 312 172 C328 174 340 182 342 190 Z"
+        />
+        <path
+                fill="#FFFFFF"
+                fill-opacity="0.65"
+                d="M16 122 C36 108 62 110 78 124 C98 100 138 96 164 114 C138 108 104 112 86 130 C64 118 38 118 16 122 Z"
+        />
+    </svg>
+
+    <svg
+            viewBox="0 0 420 190"
+            class="cloud-fg-bob-right absolute -right-14 -bottom-8 w-56 opacity-90 drop-shadow-[0_-8px_24px_rgba(153,150,255,0.45)] sm:-right-10 sm:-bottom-7 sm:w-72 lg:w-[22rem]"
+    >
+        <path
+                fill="url(#cloud-rose-grad)"
+                fill-opacity="0.7"
+                d="M420 190 L420 82 C392 66 356 70 332 90 C306 60 258 58 228 84 C194 72 156 86 142 116 C112 112 82 128 76 156 C56 160 42 174 40 190 Z"
+        />
+        <path
+                fill="url(#cloud-fg-right)"
+                d="M420 190 L420 106 C394 92 362 96 342 114 C320 86 274 84 246 108 C218 96 184 108 170 134 C140 132 112 148 106 172 C90 174 78 182 76 190 Z"
+        />
+        <path
+                fill="#FFFFFF"
+                fill-opacity="0.65"
+                d="M402 120 C382 106 356 108 340 124 C318 100 278 98 254 116 C280 110 314 114 332 130 C354 118 380 118 402 120 Z"
+        />
+    </svg>
+</div>
+
+<!-- FOREGROUND LAYER: SKETCH MODE (Hand-Drawn Corner Cloud Banks, UI-Safe) -->
+<div class="sketch-only pointer-events-none fixed inset-0 z-[35] overflow-hidden" aria-hidden="true">
+    <!-- Bottom-Left Hand-Drawn Rose Cloud Bank -->
+    <svg
+            viewBox="0 0 420 195"
+            class="sketch-fg-bob-left absolute -bottom-8 -left-14 w-56 sm:-bottom-7 sm:-left-10 sm:w-72 lg:w-[22rem]"
+    >
+        <!-- Back lavender ink cloud -->
+        <path
+                fill="#E9E3FF"
+                stroke="#2A143B"
+                stroke-width="3.2"
+                stroke-linejoin="round"
+                d="M-6 195 L-6 90 C22 72 60 76 84 96 C108 66 156 62 188 86 C220 74 260 88 276 118 C306 114 336 132 342 160 C362 164 374 178 376 195 Z"
+        />
+        <!-- Front rose paper cloud -->
+        <path
+                fill="#FFF5F2"
+                stroke="#2A143B"
+                stroke-width="3.5"
+                stroke-linejoin="round"
+                d="M-6 195 L-6 112 C20 96 54 98 76 116 C96 88 142 84 172 108 C198 96 234 108 248 136 C278 132 304 148 310 174 C326 176 338 184 340 195 Z"
+        />
+        <!-- Sketchy shading lines & little star doodle -->
+        <path
+                fill="none"
+                stroke="#E11D48"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                d="M28 130 C44 120 62 122 74 132 M112 108 C128 100 146 102 158 112"
+        />
+        <path
+                fill="none"
+                stroke="#6A30D2"
+                stroke-opacity="0.55"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                d="M170 172 L184 158 M188 174 L202 160 M206 174 L220 160 M224 174 L238 160"
+        />
+    </svg>
+
+    <!-- Bottom-Right Hand-Drawn Cosmic Cloud Bank -->
+    <svg
+            viewBox="0 0 420 195"
+            class="sketch-fg-bob-right absolute -right-14 -bottom-8 w-56 sm:-right-10 sm:-bottom-7 sm:w-72 lg:w-[22rem]"
+    >
+        <!-- Back rose ink cloud -->
+        <path
+                fill="#FBE2DF"
+                stroke="#2A143B"
+                stroke-width="3.2"
+                stroke-linejoin="round"
+                d="M426 195 L426 86 C396 68 358 74 334 94 C308 64 260 62 230 88 C196 76 158 90 144 120 C114 116 84 132 78 160 C58 164 46 178 44 195 Z"
+        />
+        <!-- Front cosmic paper cloud -->
+        <path
+                fill="#F6F2FF"
+                stroke="#2A143B"
+                stroke-width="3.5"
+                stroke-linejoin="round"
+                d="M426 195 L426 110 C398 94 364 98 344 116 C322 88 276 86 248 110 C220 98 186 110 172 136 C142 134 114 150 108 174 C92 176 80 184 78 195 Z"
+        />
+        <!-- Sketchy shading lines -->
+        <path
+                fill="none"
+                stroke="#6A30D2"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                d="M390 128 C374 118 356 120 344 130 M308 110 C292 102 274 104 262 114"
+        />
+        <path
+                fill="none"
+                stroke="#E11D48"
+                stroke-opacity="0.55"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                d="M250 172 L236 158 M232 174 L218 160 M214 174 L200 160 M196 174 L182 160"
+        />
+    </svg>
+</div>

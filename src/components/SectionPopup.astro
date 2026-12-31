@@ -1,0 +1,112 @@
+<div
+        id="section-popup"
+        class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1c0c2b]/80 p-4 backdrop-blur-md"
+>
+    <div class="relative flex max-h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-rose-200/80 bg-[#FBF2F6] shadow-2xl">
+        <!-- Popup Header -->
+        <div class="flex items-center justify-between border-b border-rose-200/80 bg-white/90 px-6 py-4 backdrop-blur-md">
+            <div class="flex items-center gap-2">
+                <span class="text-rose-500">✦</span>
+                <h3 id="section-popup-title" class="text-base font-bold text-[#2A143B]">
+                    Preview
+                </h3>
+            </div>
+            <button
+                    id="section-popup-close"
+                    type="button"
+                    aria-label="Close popup"
+                    class="cursor-pointer rounded-full bg-rose-100 px-3 py-1 text-sm font-bold text-[#2A143B] transition hover:bg-rose-500 hover:text-white"
+            >
+                ✕
+            </button>
+        </div>
+
+        <!-- Scrollable Cloned Section Content -->
+        <div id="section-popup-body" class="overflow-y-auto px-6 py-6"></div>
+    </div>
+</div>
+
+<script>
+    const popup = document.getElementById("section-popup");
+    const popupTitle = document.getElementById("section-popup-title");
+    const popupBody = document.getElementById("section-popup-body");
+    const popupClose = document.getElementById("section-popup-close");
+
+    function closePopup() {
+        popup?.classList.add("hidden");
+        popup?.classList.remove("flex");
+        document.body.style.overflow = "";
+        if (popupBody) popupBody.innerHTML = "";
+    }
+
+    function applyGalleryFilter(container: HTMLElement, category: string) {
+        const btns = container.querySelectorAll<HTMLButtonElement>(".filter-btn");
+        const cards = container.querySelectorAll<HTMLElement>(".art-card");
+
+        btns.forEach((b) => {
+            const isActive = b.getAttribute("data-filter") === category;
+            b.className = isActive
+                ? "filter-btn cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition bg-rose-500 text-white shadow-md shadow-rose-500/25"
+                : "filter-btn cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition border border-rose-300/70 bg-white/70 text-[#4B2C66] backdrop-blur-sm hover:border-rose-500 hover:bg-white";
+        });
+
+        cards.forEach((card) => {
+            const matches = category === "All" || card.getAttribute("data-category") === category;
+            card.classList.toggle("hidden", !matches);
+        });
+    }
+
+    // Listen for any cross-group popup button
+    document.addEventListener("click", (e) => {
+        const trigger = (e.target as HTMLElement)?.closest<HTMLElement>("[data-popup-section]");
+        if (!trigger || !popup || !popupBody || !popupTitle) return;
+
+        const targetId = trigger.getAttribute("data-popup-section");
+        const filter = trigger.getAttribute("data-popup-filter");
+        const customTitle = trigger.getAttribute("data-popup-title");
+
+        const sourcePanel = document.querySelector<HTMLElement>(`[data-tab-panel="${targetId}"]`);
+        if (!sourcePanel) return;
+
+        // Clone the target section without modifying or switching the active tab
+        const clone = sourcePanel.cloneNode(true) as HTMLElement;
+        clone.classList.remove("hidden");
+        clone.removeAttribute("data-tab-panel");
+        clone.querySelector(".next-tab-sentinel")?.remove();
+
+        // Strip duplicate IDs inside the popup clone
+        clone.querySelectorAll("[id]").forEach((el) => el.removeAttribute("id"));
+
+        popupBody.innerHTML = "";
+        popupBody.appendChild(clone);
+        popupTitle.textContent = customTitle || "Section Preview";
+
+        // Wire up interactive category filter buttons inside the popup
+        clone.querySelectorAll<HTMLButtonElement>(".filter-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const selected = btn.getAttribute("data-filter") || "All";
+                applyGalleryFilter(clone, selected);
+            });
+        });
+
+        if (filter) {
+            applyGalleryFilter(clone, filter);
+        }
+
+        popup.classList.remove("hidden");
+        popup.classList.add("flex");
+        document.body.style.overflow = "hidden";
+    });
+
+    popupClose?.addEventListener("click", closePopup);
+    popup?.addEventListener("click", (e) => {
+        if (e.target === popup) closePopup();
+    });
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !popup?.classList.contains("hidden")) {
+            // Only close popup if Lightbox isn't open on top of it
+            const lightboxOpen = !document.getElementById("lightbox")?.classList.contains("hidden");
+            if (!lightboxOpen) closePopup();
+        }
+    });
+</script>

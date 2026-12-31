@@ -1,0 +1,250 @@
+/* =========================================================
+   SKETCH MODE (HAND-DRAWN UI/UX + FRAME-BY-FRAME)
+   ========================================================= */
+.sketch-only {
+    display: none;
+}
+
+[data-theme="handdrawn"] .sketch-only {
+    display: block;
+}
+
+/* Typography & Sketchbook Dot Paper */
+[data-theme="handdrawn"] body {
+    font-family: "Patrick Hand", cursive, sans-serif;
+    letter-spacing: 0.015em;
+    background-image: radial-gradient(rgba(106, 48, 210, 0.14) 1px, transparent 1px);
+    background-size: 22px 22px;
+}
+
+[data-theme="handdrawn"] h1,
+[data-theme="handdrawn"] h2,
+[data-theme="handdrawn"] h3,
+[data-theme="handdrawn"] h4,
+[data-theme="handdrawn"] button,
+[data-theme="handdrawn"] header a {
+    font-family: "Shantell Sans", cursive, sans-serif;
+}
+
+/* Cloud Header (transparent so SVG ink cloud shows cleanly) */
+[data-theme="handdrawn"] header {
+    background-color: transparent;
+    border-bottom: none;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+
+/* Wobbly Hand-Drawn Cards & Containers */
+[data-theme="handdrawn"] .art-card,
+[data-theme="handdrawn"] article,
+[data-theme="handdrawn"] #about > div,
+[data-theme="handdrawn"] #section-popup > div,
+[data-theme="handdrawn"] #lightbox > div,
+[data-theme="handdrawn"] footer {
+    background-color: rgba(255, 250, 248, 0.94);
+    border: 2.5px solid #2A143B !important;
+    border-radius: 24px 14px 26px 16px / 16px 26px 14px 24px !important;
+    box-shadow: 6px 6px 0px #6A30D2;
+    backdrop-filter: none;
+    transition: transform 0.18s steps(3, end), box-shadow 0.18s steps(3, end);
+}
+
+/* Hero Welcome GIF Sketchbook Frame */
+[data-theme="handdrawn"] main > section:first-child > div:first-child {
+    background: #FFF5F2 !important;
+    padding: 8px !important;
+    border: 3px solid #2A143B;
+    border-radius: 28px 16px 26px 18px / 18px 24px 16px 28px !important;
+    box-shadow: 8px 8px 0px #E11D48, 12px 12px 0px rgba(106, 48, 210, 0.3);
+}
+
+[data-theme="handdrawn"] main > section:first-child > div:first-child > div {
+    border: 2px dashed #6A30D2;
+    border-radius: 20px 12px 18px 14px / 14px 18px 12px 20px !important;
+}
+
+/* Tab Bar Container */
+[data-theme="handdrawn"] [role="tablist"] {
+    background-color: #FFF5F2;
+    border: 2.5px solid #2A143B;
+    border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+    box-shadow: 5px 5px 0px #6A30D2;
+    backdrop-filter: none;
+}
+
+/* Hand-Drawn Buttons & Pills */
+[data-theme="handdrawn"] button:not(.art-card):not([data-lightbox-trigger]),
+[data-theme="handdrawn"] main a,
+[data-theme="handdrawn"] footer a,
+[data-theme="handdrawn"] header a[href="#order"] {
+    border: 2px solid #2A143B !important;
+    border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px !important;
+    box-shadow: 3px 3px 0px #2A143B;
+    transition: transform 0.14s steps(2, end), box-shadow 0.14s steps(2, end);
+}
+
+[data-theme="handdrawn"] button:not(.art-card):not([data-lightbox-trigger]):hover,
+[data-theme="handdrawn"] main a:hover,
+[data-theme="handdrawn"] footer a:hover,
+[data-theme="handdrawn"] header a[href="#order"]:hover {
+    transform: translate(-1px, -2px) rotate(-1deg);
+    box-shadow: 4px 5px 0px #6A30D2;
+    animation: frame-boil 0.45s steps(1, end) infinite;
+}
+
+[data-theme="handdrawn"] button:not(.art-card):not([data-lightbox-trigger]):active,
+[data-theme="handdrawn"] main a:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px #2A143B;
+}
+
+/* Sketchy Hover on Art Cards & Commission Boxes */
+[data-theme="handdrawn"] .art-card:hover,
+[data-theme="handdrawn"] article:hover {
+    transform: translate(-2px, -3px) rotate(-0.6deg);
+    box-shadow: 8px 9px 0px #E11D48;
+}
+
+/* Dashed Dividers & Quotes */
+[data-theme="handdrawn"] #section-tabs {
+    border-top: 2.5px dashed rgba(106, 48, 210, 0.45);
+}
+
+[data-theme="handdrawn"] blockquote {
+    border: 2px dashed #E11D48;
+    border-radius: 16px 8px 18px 10px / 10px 18px 8px 16px;
+    box-shadow: 3px 3px 0px rgba(225, 29, 72, 0.25);
+}
+
+/* Frame-by-Frame Sparkles & Line Boil */
+[data-theme="handdrawn"] .floating-sparkle {
+    animation-name: frame-sparkle;
+    animation-timing-function: steps(6, end);
+    text-shadow: 2px 2px 0px #FFFFFF;
+}
+
+[data-theme="handdrawn"] .animate-pulse,
+[data-theme="handdrawn"] #about span.-rotate-3,
+[data-theme="handdrawn"] main > section:first-child span.absolute {
+    animation: frame-boil 0.6s steps(1, end) infinite;
+}
+
+@keyframes frame-sparkle {
+    0% {
+        transform: translate3d(0, 16px, 0) scale(0.8) rotate(-8deg);
+        opacity: 0;
+    }
+    18% {
+        transform: translate3d(4px, 4px, 0) scale(1.05) rotate(6deg);
+        opacity: 0.9;
+    }
+    42% {
+        transform: translate3d(-4px, -16px, 0) scale(1.25) rotate(-10deg);
+        opacity: 1;
+    }
+    68% {
+        transform: translate3d(6px, -36px, 0) scale(0.95) rotate(12deg);
+        opacity: 0.85;
+    }
+    88% {
+        transform: translate3d(-3px, -50px, 0) scale(1.1) rotate(-6deg);
+        opacity: 0.5;
+    }
+    100% {
+        transform: translate3d(0, -64px, 0) scale(0.75) rotate(0deg);
+        opacity: 0;
+    }
+}
+
+@keyframes frame-boil {
+    0% {
+        transform: translate(0px, 0px) rotate(-1deg);
+    }
+    33% {
+        transform: translate(1px, -1px) rotate(1.2deg);
+    }
+    66% {
+        transform: translate(-1px, 1px) rotate(-0.5deg);
+    }
+    100% {
+        transform: translate(0px, 0px) rotate(-1deg);
+    }
+}
+
+/* Hand-Drawn Cloud Animations */
+[data-theme="handdrawn"] .sketch-cloud-drift-a {
+    animation: sketch-drift-right 14s steps(8, end) infinite alternate;
+    will-change: transform;
+}
+
+[data-theme="handdrawn"] .sketch-cloud-drift-b {
+    animation: sketch-drift-left 16s steps(8, end) infinite alternate;
+    will-change: transform;
+}
+
+[data-theme="handdrawn"] .sketch-cloud-drift-c {
+    animation: sketch-drift-right 12s steps(6, end) infinite alternate;
+    animation-delay: -4s;
+    will-change: transform;
+}
+
+[data-theme="handdrawn"] .sketch-fg-bob-left {
+    animation: sketch-fg-left 2.4s steps(4, end) infinite;
+    will-change: transform;
+}
+
+[data-theme="handdrawn"] .sketch-fg-bob-right {
+    animation: sketch-fg-right 2.8s steps(4, end) infinite;
+    will-change: transform;
+}
+
+@keyframes sketch-drift-right {
+    0% {
+        transform: translate3d(0px, 0px, 0) rotate(-1deg);
+    }
+    50% {
+        transform: translate3d(28px, -8px, 0) rotate(1.2deg);
+    }
+    100% {
+        transform: translate3d(56px, 4px, 0) rotate(-0.8deg);
+    }
+}
+
+@keyframes sketch-drift-left {
+    0% {
+        transform: translate3d(0px, 0px, 0) rotate(1deg);
+    }
+    50% {
+        transform: translate3d(-30px, 6px, 0) rotate(-1.2deg);
+    }
+    100% {
+        transform: translate3d(-60px, -6px, 0) rotate(0.8deg);
+    }
+}
+
+@keyframes sketch-fg-left {
+    0%,
+    100% {
+        transform: translate3d(0px, 0px, 0) rotate(0deg);
+    }
+    50% {
+        transform: translate3d(6px, -6px, 0) rotate(1.2deg);
+    }
+}
+
+@keyframes sketch-fg-right {
+    0%,
+    100% {
+        transform: translate3d(0px, 0px, 0) rotate(0deg);
+    }
+    50% {
+        transform: translate3d(-6px, -7px, 0) rotate(-1.2deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-theme="handdrawn"] .floating-sparkle,
+    [data-theme="handdrawn"] * {
+        animation: none !important;
+    }
+}

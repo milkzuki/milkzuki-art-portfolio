@@ -1,0 +1,18 @@
+{
+  "items": [
+    {
+      "title": "Starry Night Chibi",
+      "category": "Chibi",
+      "mediaUrl": "https://res.cloudinary.com/YOUR_CLOUD_NAME/image/upload/f_auto,q_auto/v1/sample1.png",
+      "mediaType": "image",
+      "note": "Personal piece"
+    },
+    {
+      "title": "Tail Wag Animation",
+      "category": "Animation",
+      "mediaUrl": "https://res.cloudinary.com/YOUR_CLOUD_NAME/video/upload/f_auto,q_auto/v1/tailwag.mp4",
+      "mediaType": "video",
+      "note": "Looping animation"
+    }
+  ]
+}

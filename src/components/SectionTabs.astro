@@ -1,0 +1,96 @@
+---
+const tabs = [
+    { id: "about", label: "♡ About Me" },
+    { id: "samples", label: "Art Samples" },
+    { id: "commissions", label: "Commissions" },
+    { id: "order", label: "Contact & Order" },
+];
+---
+
+<section id="section-tabs" class="scroll-mt-20 border-t border-[#6A30D2]/15 pt-10 pb-16">
+    <!-- Clickable Tab Bar -->
+    <div class="sticky top-[68px] z-20 mb-8 flex justify-center">
+        <div
+                role="tablist"
+                aria-label="Portfolio sections"
+                class="inline-flex flex-wrap justify-center gap-1.5 rounded-full border border-white/85 bg-white/80 p-1.5 shadow-lg shadow-[#6A30D2]/10 backdrop-blur-md"
+        >
+            {tabs.map((tab, idx) => (
+                    <button
+                            type="button"
+                            role="tab"
+                            aria-selected={idx === 0 ? "true" : "false"}
+                            data-tab-btn={tab.id}
+                            class={`tab-btn cursor-pointer rounded-full px-5 py-2 text-xs font-bold transition sm:text-sm ${
+                                idx === 0
+                                    ? "bg-gradient-to-r from-rose-500 to-[#6A30D2] text-white shadow-md shadow-rose-500/25"
+                                    : "text-[#4B2C66] hover:bg-rose-50 hover:text-rose-600"
+                            }`}
+                    >
+                        {tab.label}
+                    </button>
+            ))}
+        </div>
+    </div>
+
+    <!-- Tab Panels -->
+    <div data-tab-panel="about" class="tab-panel">
+        <slot name="about" />
+    </div>
+
+    <div data-tab-panel="samples" class="tab-panel hidden">
+        <slot name="samples" />
+    </div>
+
+    <div data-tab-panel="commissions" class="tab-panel hidden">
+        <slot name="commissions" />
+    </div>
+
+    <div data-tab-panel="order" class="tab-panel hidden">
+        <slot name="order" />
+    </div>
+</section>
+
+<script>
+    const tabBtns = document.querySelectorAll<HTMLButtonElement>("[data-tab-btn]");
+    const tabPanels = document.querySelectorAll<HTMLElement>("[data-tab-panel]");
+    const tabContainer = document.getElementById("section-tabs");
+
+    const activeBtnClasses =
+        "tab-btn cursor-pointer rounded-full px-5 py-2 text-xs font-bold transition sm:text-sm bg-gradient-to-r from-rose-500 to-[#6A30D2] text-white shadow-md shadow-rose-500/25";
+    const inactiveBtnClasses =
+        "tab-btn cursor-pointer rounded-full px-5 py-2 text-xs font-bold transition sm:text-sm text-[#4B2C66] hover:bg-rose-50 hover:text-rose-600";
+
+    function switchTab(targetId: string, scrollToTop = false) {
+        tabBtns.forEach((btn) => {
+            const isActive = btn.getAttribute("data-tab-btn") === targetId;
+            btn.className = isActive ? activeBtnClasses : inactiveBtnClasses;
+            btn.setAttribute("aria-selected", String(isActive));
+        });
+
+        tabPanels.forEach((panel) => {
+            const isMatch = panel.getAttribute("data-tab-panel") === targetId;
+            panel.classList.toggle("hidden", !isMatch);
+        });
+
+        if (scrollToTop) {
+            tabContainer?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+    }
+
+    tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const targetId = btn.getAttribute("data-tab-btn");
+            if (targetId) switchTab(targetId, false);
+        });
+    });
+
+    document.querySelectorAll<HTMLElement>("[data-tab-link]").forEach((link) => {
+        link.addEventListener("click", (e) => {
+            const targetId = link.getAttribute("data-tab-link");
+            if (!targetId) return;
+            e.preventDefault();
+            switchTab(targetId, true);
+        });
+    });
+</script>

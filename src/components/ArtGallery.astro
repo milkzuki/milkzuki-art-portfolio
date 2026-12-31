@@ -1,0 +1,97 @@
+---
+import { artworks } from "../data/portfolio";
+
+const categories = ["All", ...new Set(artworks.map((art) => art.category))];
+---
+
+<section id="samples" class="py-6">
+    <div class="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+            <p class="text-xs font-bold tracking-widest text-rose-500 uppercase">
+                Portfolio ✦
+            </p>
+            <h2 class="mt-1 text-3xl font-extrabold tracking-tight text-[#2A143B]">
+                Art Samples
+            </h2>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="flex flex-wrap gap-2">
+            {categories.map((cat, idx) => (
+                    <button
+                            type="button"
+                            data-filter={cat}
+                            class={`filter-btn cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition ${
+                                idx === 0
+                                    ? "bg-rose-500 text-white shadow-md shadow-rose-500/25"
+                                    : "border border-rose-300/70 bg-white/70 text-[#4B2C66] backdrop-blur-sm hover:border-rose-500 hover:bg-white"
+                            }`}
+                    >
+                        {cat}
+                    </button>
+            ))}
+        </div>
+    </div>
+
+    <!-- Masonry Gallery (cards scale naturally to each artwork's dimensions) -->
+    <div class="columns-1 gap-6 sm:columns-2 lg:columns-3">
+        {artworks.map((art) => (
+                <button
+                        type="button"
+                        data-category={art.category}
+                        data-lightbox-trigger
+                        data-src={art.image}
+                        data-title={art.title}
+                        data-note={art.note || art.category}
+                        class="art-card group mb-6 inline-block w-full break-inside-avoid cursor-pointer overflow-hidden rounded-2xl border border-white/90 bg-white/80 text-left shadow-lg shadow-[#6A30D2]/10 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-rose-500/15"
+                >
+                    <div class="w-full overflow-hidden bg-[#FFF5F2]">
+                        <img
+                                src={art.image}
+                                alt={art.title}
+                                loading="lazy"
+                                class="block h-auto w-full transition duration-500 group-hover:scale-[1.03]"
+                        />
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 px-4 py-3">
+                        <div>
+                            <h3 class="text-sm font-bold text-[#2A143B]">{art.title}</h3>
+                            {art.note && (
+                                    <p class="mt-0.5 text-xs text-[#5C3D75]">{art.note}</p>
+                            )}
+                        </div>
+                        <span class="shrink-0 rounded-full bg-rose-100/90 px-2.5 py-0.5 text-[11px] font-bold text-rose-600">
+            {art.category}
+          </span>
+                    </div>
+                </button>
+        ))}
+    </div>
+</section>
+
+<script>
+    const gallerySection = document.getElementById("samples");
+    if (gallerySection) {
+        const filterBtns = gallerySection.querySelectorAll<HTMLButtonElement>(".filter-btn");
+        const artCards = gallerySection.querySelectorAll<HTMLElement>(".art-card");
+
+        filterBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const selected = btn.getAttribute("data-filter") || "All";
+
+                filterBtns.forEach((b) => {
+                    const isActive = b.getAttribute("data-filter") === selected;
+                    b.className = isActive
+                        ? "filter-btn cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition bg-rose-500 text-white shadow-md shadow-rose-500/25"
+                        : "filter-btn cursor-pointer rounded-full px-4 py-1.5 text-xs font-semibold transition border border-rose-300/70 bg-white/70 text-[#4B2C66] backdrop-blur-sm hover:border-rose-500 hover:bg-white";
+                });
+
+                artCards.forEach((card) => {
+                    const matches = selected === "All" || card.getAttribute("data-category") === selected;
+                    card.classList.toggle("hidden", !matches);
+                });
+            });
+        });
+    }
+</script>

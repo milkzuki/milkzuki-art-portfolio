@@ -1,0 +1,12 @@
+{
+  "items": [
+    {
+      "title": "Chibi Fullbody",
+      "price": "$35",
+      "description": "Cute stylized chibi with simple pastel background.",
+      "sampleImage": "https://res.cloudinary.com/YOUR_CLOUD_NAME/image/upload/f_auto,q_auto/v1/chibi-sample.png",
+      "sampleFilter": "Chibi",
+      "isOpen": true
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+---
+import { artist } from "../data/portfolio";
+---
+
+<header class="site-header sticky top-0 z-30">
+    <!-- DREAMY MODE: Soft Rose-to-Lavender Cloud Header -->
+    <div
+            class="dreamy-only pointer-events-none absolute inset-x-0 top-0 -z-10 h-[calc(100%+26px)] overflow-visible"
+            aria-hidden="true"
+    >
+        <svg
+                viewBox="0 0 1440 120"
+                preserveAspectRatio="none"
+                class="h-full w-full drop-shadow-[0_10px_22px_rgba(106,48,210,0.14)]"
+        >
+            <defs>
+                <linearGradient id="header-cloud-dreamy" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FFF7F5" stop-opacity="0.96" />
+                    <stop offset="55%" stop-color="#FFF0EB" stop-opacity="0.94" />
+                    <stop offset="100%" stop-color="#F1EBFF" stop-opacity="0.95" />
+                </linearGradient>
+            </defs>
+            <!-- Soft back mist layer -->
+            <path
+                    fill="#EAC7C3"
+                    fill-opacity="0.35"
+                    d="M-10,-10 L1450,-10 L1450,82 C1405,108 1345,104 1305,84 C1260,112 1190,112 1152,86 C1108,110 1045,108 1012,84 C965,114 892,112 852,86 C810,108 750,108 718,84 C672,114 598,114 558,86 C515,108 455,104 426,82 C382,112 310,112 268,86 C228,110 165,106 135,84 C90,112 35,108 -10,82 Z"
+            />
+            <!-- Main glossy cloud body -->
+            <path
+                    fill="url(#header-cloud-dreamy)"
+                    d="M-10,-10 L1450,-10 L1450,74 C1410,96 1355,96 1318,76 C1285,102 1215,106 1175,80 C1135,104 1070,100 1038,76 C995,104 920,106 878,78 C840,100 778,98 745,76 C702,106 628,106 588,78 C548,100 488,96 458,74 C414,104 340,106 298,78 C260,102 195,98 164,76 C120,104 50,102 -10,74 Z"
+            />
+            <!-- Subtle white rim highlight -->
+            <path
+                    fill="none"
+                    stroke="#FFFFFF"
+                    stroke-opacity="0.85"
+                    stroke-width="2"
+                    vector-effect="non-scaling-stroke"
+                    d="M-10,72 C50,100 120,102 164,74 C195,96 260,100 298,76 C340,104 414,102 458,72 C488,94 548,98 588,76 C628,104 702,104 745,74 C778,96 840,98 878,76 C920,104 995,102 1038,74 C1070,98 1135,102 1175,78 C1215,104 1285,100 1318,74 C1355,94 1410,94 1450,72"
+            />
+        </svg>
+    </div>
+
+    <!-- SKETCH MODE: Hand-Drawn Ink Cloud Header -->
+    <div
+            class="sketch-only pointer-events-none absolute inset-x-0 top-0 -z-10 h-[calc(100%+26px)] overflow-visible"
+            aria-hidden="true"
+    >
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none" class="h-full w-full">
+            <!-- Offset comic shadow -->
+            <path
+                    fill="#EAC7C3"
+                    transform="translate(0, 6)"
+                    d="M-10,-10 L1450,-10 L1450,74 C1410,96 1355,96 1318,76 C1285,102 1215,106 1175,80 C1135,104 1070,100 1038,76 C995,104 920,106 878,78 C840,100 778,98 745,76 C702,106 628,106 588,78 C548,100 488,96 458,74 C414,104 340,106 298,78 C260,102 195,98 164,76 C120,104 50,102 -10,74 Z"
+            />
+            <!-- Main paper cloud fill -->
+            <path
+                    fill="#FFF5F2"
+                    d="M-10,-10 L1450,-10 L1450,74 C1410,96 1355,96 1318,76 C1285,102 1215,106 1175,80 C1135,104 1070,100 1038,76 C995,104 920,106 878,78 C840,100 778,98 745,76 C702,106 628,106 588,78 C548,100 488,96 458,74 C414,104 340,106 298,78 C260,102 195,98 164,76 C120,104 50,102 -10,74 Z"
+            />
+            <!-- Crisp hand-drawn ink outline along bottom scallops -->
+            <path
+                    fill="none"
+                    stroke="#2A143B"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    vector-effect="non-scaling-stroke"
+                    d="M-10,74 C50,102 120,104 164,76 C195,98 260,102 298,78 C340,106 414,104 458,74 C488,96 548,100 588,78 C628,106 702,106 745,76 C778,98 840,100 878,78 C920,106 995,104 1038,76 C1070,100 1135,104 1175,80 C1215,106 1285,102 1318,76 C1355,96 1410,96 1450,74"
+            />
+        </svg>
+    </div>
+
+    <!-- Navigation Content -->
+    <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 pt-3.5 pb-4">
+        <a href="#" class="flex items-center gap-2 text-lg font-bold tracking-tight text-[#2A143B]">
+            <span class="text-rose-500">✦</span>
+            <span>{artist.name}</span>
+        </a>
+
+        <div class="flex flex-wrap items-center gap-4 text-sm font-semibold text-[#4B2C66] sm:gap-6">
+            <a href="#about" data-tab-link="about" class="transition hover:text-rose-600">About Me</a>
+            <a href="#samples" data-tab-link="samples" class="transition hover:text-rose-600">Art Samples</a>
+            <a href="#commissions" data-tab-link="commissions" class="transition hover:text-rose-600">Commissions</a>
+
+            <!-- Theme Switcher Button -->
+            <button
+                    id="theme-toggle"
+                    type="button"
+                    aria-label="Switch between Dreamy and Hand-Drawn themes"
+                    class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#6A30D2]/30 bg-white/85 px-3.5 py-1.5 text-xs font-bold text-[#4B2C66] shadow-sm transition hover:border-rose-400 hover:text-rose-600"
+            >
+                <span id="theme-toggle-icon">✏️</span>
+                <span id="theme-toggle-label">Sketch Mode</span>
+            </button>
+
+            <a
+                    href="#order"
+                    data-tab-link="order"
+                    class="rounded-full bg-gradient-to-r from-rose-500 to-[#6A30D2] px-4 py-1.5 text-white shadow-md shadow-rose-500/25 transition hover:brightness-110"
+            >
+                Order Slot
+            </a>
+        </div>
+    </nav>
+</header>
+
+<script>
+    const toggleBtn = document.getElementById("theme-toggle");
+    const iconEl = document.getElementById("theme-toggle-icon");
+    const labelEl = document.getElementById("theme-toggle-label");
+
+    function syncToggleUI() {
+        const isHanddrawn = document.documentElement.getAttribute("data-theme") === "handdrawn";
+        if (iconEl) iconEl.textContent = isHanddrawn ? "✨" : "✏️";
+        if (labelEl) labelEl.textContent = isHanddrawn ? "Dreamy Mode" : "Sketch Mode";
+    }
+
+    syncToggleUI();
+
+    toggleBtn?.addEventListener("click", () => {
+        const isHanddrawn = document.documentElement.getAttribute("data-theme") === "handdrawn";
+        if (isHanddrawn) {
+            document.documentElement.removeAttribute("data-theme");
+            localStorage.setItem("portfolio-theme", "dreamy");
+        } else {
+            document.documentElement.setAttribute("data-theme", "handdrawn");
+            localStorage.setItem("portfolio-theme", "handdrawn");
+        }
+        syncToggleUI();
+    });
+</script>

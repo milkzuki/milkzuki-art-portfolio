@@ -1,0 +1,147 @@
+---
+import { aboutMe } from "../data/portfolio";
+---
+
+<section id="about" class="py-4">
+    <div class="relative overflow-hidden rounded-3xl border border-white/90 bg-white/75 p-6 shadow-xl shadow-[#6A30D2]/10 backdrop-blur-md sm:p-10">
+        <!-- Decorative corner sparkles -->
+        <span class="pointer-events-none absolute top-5 right-6 text-2xl text-rose-300/80 select-none">✦</span>
+        <span class="pointer-events-none absolute bottom-5 left-6 text-xl text-[#9996FF]/80 select-none">✧</span>
+
+        <div class="grid items-center gap-10 lg:grid-cols-[280px_1fr]">
+            <!-- Left Column: Cute Avatar + Mood Bubble + Sticker Badge -->
+            <div class="flex flex-col items-center text-center">
+                <!-- Floating Speech / Mood Bubble -->
+                <div class="relative mb-4 rounded-2xl border border-rose-200 bg-[#FFF5F2] px-4 py-2 text-xs font-semibold text-[#5C3D75] shadow-sm">
+                    <span>{aboutMe.moodBubble}</span>
+                    <span class="absolute -bottom-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-r border-b border-rose-200 bg-[#FFF5F2]"></span>
+                </div>
+
+                <!-- Avatar with Rose-to-Cosmic Ring -->
+                <div class="group relative">
+                    <div class="rounded-[2.2rem] bg-gradient-to-tr from-rose-400 via-pink-300 to-[#6A30D2] p-1.5 shadow-lg shadow-rose-400/25 transition duration-300 group-hover:rotate-1">
+                        <div class="h-56 w-56 overflow-hidden rounded-[1.9rem] border-4 border-white bg-gradient-to-br from-[#FFF0EB] via-[#EAC7C3]/50 to-[#9996FF]/35">
+                            <img
+                                    src={aboutMe.avatar}
+                                    alt="Artist persona avatar"
+                                    class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                            />
+                        </div>
+                    </div>
+
+                    <!-- Cute Floating Sticker Tag -->
+                    <span class="absolute -right-2 -bottom-2 -rotate-3 rounded-full border-2 border-white bg-gradient-to-r from-rose-500 to-pink-500 px-3.5 py-1 text-xs font-bold text-white shadow-md">
+            ♡ The Artist
+          </span>
+                </div>
+
+                <!-- Interactive Fun Fact Box -->
+                <div class="mt-7 w-full rounded-2xl border border-dashed border-rose-300/90 bg-[#FFF5F2]/80 p-4 text-left">
+                    <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold tracking-wider text-rose-600 uppercase">
+              ✦ Little Fun Fact
+            </span>
+                        <button
+                                type="button"
+                                data-facts={JSON.stringify(aboutMe.funFacts)}
+                                class="shuffle-fact-btn cursor-pointer rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-[#6A30D2] shadow-sm transition hover:bg-[#6A30D2] hover:text-white active:scale-95"
+                        >
+                            Shuffle ↻
+                        </button>
+                    </div>
+                    <p class="fun-fact-text mt-2 text-xs leading-relaxed text-[#4C3064]">
+                        {aboutMe.funFacts[0]}
+                    </p>
+                </div>
+            </div>
+
+            <!-- Right Column: Bio, Stats, Loves & Socials -->
+            <div class="space-y-6">
+                <div>
+                    <p class="text-xs font-bold tracking-widest text-rose-500 uppercase">
+                        Nice to meet you ♡
+                    </p>
+                    <h2 class="mt-1 text-3xl font-extrabold tracking-tight text-[#2A143B] sm:text-4xl">
+                        {aboutMe.greeting}
+                    </h2>
+                    <p class="mt-3 text-sm leading-relaxed text-[#4C3064] sm:text-base">
+                        {aboutMe.bio}
+                    </p>
+                </div>
+
+                <!-- Cute 2x2 Profile Stats -->
+                <div class="grid gap-3 sm:grid-cols-2">
+                    {aboutMe.quickStats.map((stat) => (
+                            <div class="flex items-center gap-3 rounded-2xl border border-rose-200/70 bg-white/80 px-4 py-3 shadow-sm transition hover:-translate-y-0.5 hover:border-rose-300">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#FFF0EB] text-lg">
+                {stat.icon}
+              </span>
+                                <div>
+                                    <p class="text-[11px] font-bold tracking-wide text-rose-500 uppercase">
+                                        {stat.label}
+                                    </p>
+                                    <p class="text-sm font-semibold text-[#2A143B]">{stat.value}</p>
+                                </div>
+                            </div>
+                    ))}
+                </div>
+
+                <!-- Things I Adore Tag Cloud -->
+                <div>
+                    <p class="text-xs font-bold tracking-wider text-[#6A30D2] uppercase">
+                        Things I Adore ♡
+                    </p>
+                    <div class="mt-2.5 flex flex-wrap gap-2">
+                        {aboutMe.loves.map((item) => (
+                                <span class="rounded-full border border-rose-200/90 bg-gradient-to-r from-[#FFF5F2] to-white px-3.5 py-1 text-xs font-semibold text-[#4B2C66] shadow-xs transition hover:-rotate-2 hover:border-rose-400 hover:text-rose-600">
+                ✦ {item}
+              </span>
+                        ))}
+                    </div>
+                </div>
+
+                <!-- Social Links + Quick Commission Peek -->
+                <div class="flex flex-wrap items-center justify-between gap-4 border-t border-rose-200/70 pt-5">
+                    <div class="flex flex-wrap gap-2">
+                        {aboutMe.socials.map((social) => (
+                                <a
+                                        href={social.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="rounded-full border border-[#6A30D2]/25 bg-[#6A30D2]/8 px-3.5 py-1.5 text-xs font-bold text-[#5A24BC] transition hover:bg-[#6A30D2] hover:text-white"
+                                >
+                                    {social.name} ↗
+                                </a>
+                        ))}
+                    </div>
+
+                    <button
+                            type="button"
+                            data-popup-section="commissions"
+                            data-popup-title="Commissions & Pricing"
+                            class="cursor-pointer rounded-full bg-gradient-to-r from-rose-500 to-pink-500 px-5 py-2 text-xs font-bold text-white shadow-md shadow-rose-500/25 transition hover:brightness-110"
+                    >
+                        Peek at Commissions ✦
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    document.addEventListener("click", (e) => {
+        const btn = (e.target as HTMLElement)?.closest<HTMLButtonElement>(".shuffle-fact-btn");
+        if (!btn) return;
+
+        const facts: string[] = JSON.parse(btn.getAttribute("data-facts") || "[]");
+        const container = btn.closest("div")?.parentElement;
+        const textEl = container?.querySelector(".fun-fact-text");
+        if (!facts.length || !textEl) return;
+
+        const current = textEl.textContent?.trim();
+        const others = facts.filter((f) => f !== current);
+        const next = others[Math.floor(Math.random() * others.length)] || facts[0];
+        textEl.textContent = next;
+    });
+</script>
