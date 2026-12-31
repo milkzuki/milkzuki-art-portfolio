@@ -1,18 +1,60 @@
 {
   "items": [
     {
-      "title": "Starry Night Chibi",
-      "category": "Chibi",
-      "mediaUrl": "https://res.cloudinary.com/YOUR_CLOUD_NAME/image/upload/f_auto,q_auto/v1/sample1.png",
-      "mediaType": "image",
+      "title": "Aurora & Zolts",
+      "category": "Discord Banner",
+      "mediaUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798749231/Main-10000kb.gif",
+      "mediaType": "gif",
       "note": "Personal piece"
     },
     {
-      "title": "Tail Wag Animation",
-      "category": "Animation",
-      "mediaUrl": "https://res.cloudinary.com/YOUR_CLOUD_NAME/video/upload/f_auto,q_auto/v1/tailwag.mp4",
-      "mediaType": "video",
-      "note": "Looping animation"
+      "title": "(C) Zolts's Illustration",
+      "category": "Illustration",
+      "mediaUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798753262/Illustration269.png",
+      "mediaType": "image",
+      "note": "Commission"
+    },
+    {
+      "title": "Aurora's Bird Form",
+      "category": "Illustration",
+      "mediaUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798753291/Illustration248.png",
+      "mediaType": "image",
+      "note": "My beloved form <3"
+    },
+    {
+      "title": "(C) Sami",
+      "category": "Illustration",
+      "mediaUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798753282/Illustration261.png",
+      "mediaType": "image",
+      "note": "Commission"
+    },
+    {
+      "title": "(C) Sami",
+      "category": "Illustration",
+      "mediaUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798753278/Illustration263.png",
+      "mediaType": "image",
+      "note": "Commission"
+    },
+    {
+      "title": "(C) PJ",
+      "category": "Illustration",
+      "mediaUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798753273/Illustration280.png",
+      "mediaType": "image",
+      "note": "Commission"
+    },
+    {
+      "title": "(C) witheringdepths",
+      "category": "Animated Illustration",
+      "mediaUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798753500/Final-under8mb.gif",
+      "mediaType": "gif",
+      "note": "Commission"
+    },
+    {
+      "title": "(Gift) Chucky",
+      "category": "Animated Illustration",
+      "mediaUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798753460/Final.gif",
+      "mediaType": "gif",
+      "note": "My first animation <3"
     }
   ]
 }
