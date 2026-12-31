@@ -1,5 +1,5 @@
 ---
-import { artist } from "../data/portfolio";
+import aboutMe from "../data/about.json";
 ---
 
 <footer id="order" class="border-[#6A30D2]/15 bg-white/55 py-6 text-center backdrop-blur-md">
@@ -11,7 +11,7 @@ import { artist } from "../data/portfolio";
         </p>
         <div class="mt-6 flex flex-wrap justify-center gap-3">
             <a
-                    href={artist.vgenProfile}
+                    href={aboutMe.officialVgen}
                     target="_blank"
                     rel="noopener noreferrer"
                     class="rounded-full bg-rose-500 px-6 py-2.5 text-sm font-semibold text-white shadow-lg shadow-rose-500/25 transition hover:bg-rose-600"
@@ -19,14 +19,14 @@ import { artist } from "../data/portfolio";
                 Order on VGen ↗
             </a>
             <a
-                    href={`mailto:${artist.email}?subject=Commission%20Inquiry`}
+                    href={`mailto:${aboutMe.officialGmail}?subject=Commission%20Inquiry`}
                     class="rounded-full border border-[#6A30D2]/35 bg-white/80 px-6 py-2.5 text-sm font-semibold text-[#4B2C66] transition hover:border-[#6A30D2] hover:bg-white"
             >
                 Email Me
             </a>
         </div>
         <p class="mt-10 text-xs text-[#6E4F87]">
-            © 2027 {artist.name} • All artwork reserved
+            © 2027 {aboutMe.artistName} • All artwork reserved
         </p>
     </div>
 </footer>
