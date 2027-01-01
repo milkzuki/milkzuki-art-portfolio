@@ -7,11 +7,9 @@
       "title": "Cosmic Creature",
       "species": "Siasmese Cat",
       "pronouns": "She / Her",
-      "cardMediaUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798818190/Illustration237.png",
+      "cardMediaUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798805033/Mizu.png",
       "cardBackQuote": "“Living alone in a crystal mountain and admire all the shiny gems she created”",
       "toyhouseUrl": "https://toyhou.se/32413499.aurora",
-      "lore": "",
-      "designNotes": "",
       "traits": [
         "Cosmic Tail",
         "Shiny and Glowing Gems",
@@ -42,7 +40,7 @@
       "forms": [
         {
           "formName": "Siamese Form",
-          "formIcon": "\uD83C\uDF19",
+          "formIcon": "🌙",
           "title": "Cosmic Cat",
           "variants": [
             {
@@ -54,7 +52,7 @@
         },
         {
           "formName": "Bird Form",
-          "formIcon": "\uD83D\uDD4A\uFE0F",
+          "formIcon": "🕊️",
           "title": "Cosmic Bird",
           "variants": [
             {
@@ -66,7 +64,7 @@
         },
         {
           "formName": "Slugcat Form",
-          "formIcon": "\uD83D\uDE3A",
+          "formIcon": "😺",
           "title": "Cosmic Slugcat",
           "variants": [
             {
@@ -78,7 +76,7 @@
         },
         {
           "formName": "Espeon Form",
-          "formIcon": "\uD83D\uDC08\u200D⬛",
+          "formIcon": "🐈‍⬛",
           "title": "Cosmic Espeon",
           "variants": [
             {
