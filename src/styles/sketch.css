@@ -9,6 +9,29 @@
     display: block;
 }
 
+/* STYLIZED MEDIA LOADER (SKETCH MODE) */
+html[data-theme="handdrawn"] .media-loader-overlay {
+    background: repeating-linear-gradient(
+            -45deg,
+            #fffaf5,
+            #fffaf5 12px,
+            #f6efe8 12px,
+            #f6efe8 24px
+    ) !important;
+    animation: none !important;
+}
+
+html[data-theme="handdrawn"] .media-loader-spinner {
+    border: 3px dashed #2a143b !important;
+    border-top-color: #6a30d2 !important;
+    animation: media-spin 1.1s steps(12, end) infinite !important;
+}
+
+html[data-theme="handdrawn"] .media-loader-icon,
+html[data-theme="handdrawn"] .media-loader-text {
+    color: #1a1a1a !important;
+}
+
 /* Typography & Sketchbook Dot Paper */
 [data-theme="handdrawn"] body {
     font-family: "Patrick Hand", cursive, sans-serif;

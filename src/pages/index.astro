@@ -77,3 +77,77 @@ import MusicCloud from "../components/MusicCloud.astro";
 <BirthdayCountdown />
 </body>
 </html>
+
+<script>
+    function attachStylizedMediaLoaders() {
+        const mediaEls = document.querySelectorAll<HTMLImageElement | HTMLVideoElement>(
+            "img:not(.slide-main-img):not([data-no-loader]), video:not(.slide-main-video):not([data-no-loader])"
+        );
+
+        mediaEls.forEach((el) => {
+            // Skip tiny icons or hidden off-screen elements
+            if (el.closest("#yt-music-player")) return;
+
+            // Keep initial page load fast: lazy-load images that don't have high priority
+            if (el instanceof HTMLImageElement) {
+                if (el.getAttribute("fetchpriority") !== "high" && !el.hasAttribute("loading")) {
+                    el.loading = "lazy";
+                }
+                el.decoding = "async";
+            }
+
+            const isAlreadyReady =
+                el instanceof HTMLImageElement
+                    ? el.complete && el.naturalWidth > 0
+                    : el.readyState >= 2;
+
+            if (isAlreadyReady) return;
+
+            const parent = el.parentElement;
+            if (!parent) return;
+
+            // Ensure parent can anchor the overlay
+            if (window.getComputedStyle(parent).position === "static") {
+                parent.style.position = "relative";
+            }
+
+            // Avoid duplicate overlays
+            if (parent.querySelector(":scope > .global-media-loader")) return;
+
+            el.classList.add("media-fade-target", "is-loading");
+
+            const overlay = document.createElement("div");
+            overlay.className = "global-media-loader media-loader-overlay";
+            overlay.setAttribute("aria-hidden", "true");
+            overlay.innerHTML = `
+        <div class="relative flex items-center justify-center">
+          <div class="media-loader-spinner"></div>
+          <span class="media-loader-icon">✦</span>
+        </div>
+      `;
+            parent.appendChild(overlay);
+
+            const reveal = () => {
+                el.classList.remove("is-loading");
+                overlay.classList.add("is-hidden");
+                window.setTimeout(() => overlay.remove(), 300);
+            };
+
+            if (el instanceof HTMLImageElement) {
+                el.addEventListener("load", reveal, { once: true });
+                el.addEventListener("error", reveal, { once: true });
+            } else {
+                el.addEventListener("loadeddata", reveal, { once: true });
+                el.addEventListener("canplay", reveal, { once: true });
+                el.addEventListener("error", reveal, { once: true });
+            }
+        });
+    }
+
+    // Run immediately after DOM is parsed without blocking paint
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", attachStylizedMediaLoaders, { once: true });
+    } else {
+        attachStylizedMediaLoaders();
+    }
+</script>
