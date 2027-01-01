@@ -107,6 +107,17 @@ import about from "../data/about.json";
                 <span id="cursor-trail-icon">✨</span>
             </button>
 
+            <!-- UI Sound Effects Toggle -->
+            <button
+                    id="sfx-toggle"
+                    type="button"
+                    title="Toggle UI sound effects"
+                    aria-label="Toggle UI sound effects"
+                    class="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#6A30D2]/30 bg-white/85 px-2.5 py-1.5 text-xs font-bold text-[#4B2C66] shadow-sm transition hover:border-rose-400 hover:text-rose-600"
+            >
+                <span id="sfx-icon">🔊</span>
+            </button>
+
             <a
                     href="#order"
                     data-tab-link="order"
@@ -170,5 +181,25 @@ import about from "../data/about.json";
         const nextOn = localStorage.getItem("portfolio-cursor-trail") === "off";
         window.dispatchEvent(new CustomEvent("cursor-trail:set", {detail: {enabled: nextOn}}));
         syncTrailUI();
+    });
+
+    const sfxBtn = document.getElementById("sfx-toggle");
+    const sfxIcon = document.getElementById("sfx-icon");
+
+    function syncSfxUI() {
+        const isOn = localStorage.getItem("portfolio-sfx") !== "off";
+        if (sfxIcon) sfxIcon.textContent = isOn ? "🔊" : "🔇";
+        if (sfxBtn) {
+            sfxBtn.classList.toggle("opacity-55", !isOn);
+            sfxBtn.title = isOn ? "Sound effects: ON (click to mute)" : "Sound effects: OFF (click to enable)";
+        }
+    }
+
+    syncSfxUI();
+
+    sfxBtn?.addEventListener("click", () => {
+        const nextOn = localStorage.getItem("portfolio-sfx") === "off";
+        window.dispatchEvent(new CustomEvent("sfx:set", {detail: {enabled: nextOn}}));
+        syncSfxUI();
     });
 </script>

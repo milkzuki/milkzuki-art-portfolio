@@ -1,0 +1,486 @@
+---
+---
+
+<script>
+    (() => {
+        type PopupState = {
+            timers: number[];
+            closing: boolean;
+        };
+
+        const states = new WeakMap<HTMLElement, PopupState>();
+
+        function getState(overlay: HTMLElement): PopupState {
+            let st = states.get(overlay);
+            if (!st) {
+                st = {timers: [], closing: false};
+                states.set(overlay, st);
+            }
+            return st;
+        }
+
+        function clearTimers(overlay: HTMLElement) {
+            const st = getState(overlay);
+            st.timers.forEach((id) => window.clearTimeout(id));
+            st.timers = [];
+        }
+
+        function schedule(overlay: HTMLElement, fn: () => void, ms: number) {
+            const st = getState(overlay);
+            const id = window.setTimeout(fn, ms);
+            st.timers.push(id);
+        }
+
+        function createBackFace(radiusClass: string): HTMLDivElement {
+            const back = document.createElement("div");
+            back.className = `popup-flip-back ${radiusClass}`;
+            back.setAttribute("aria-hidden", "true");
+            back.innerHTML = `
+        <div class="popup-flip-back-inner">
+          <span class="popup-back-corner popup-back-tl">✦</span>
+          <span class="popup-back-corner popup-back-tr">✧</span>
+          <span class="popup-back-corner popup-back-bl">✧</span>
+          <span class="popup-back-corner popup-back-br">✦</span>
+          <div class="popup-back-emblem">
+            <span class="popup-back-star">✦</span>
+            <span class="popup-back-label">STUDIO FILE</span>
+          </div>
+        </div>
+      `;
+            return back;
+        }
+
+        function ensureFlipStructure(overlay: HTMLElement): boolean {
+            overlay.classList.add("popup-flip-overlay");
+
+            if (overlay.querySelector(":scope > .popup-flip-stage")) {
+                return true;
+            }
+
+            const dialog =
+                overlay.querySelector<HTMLElement>("[data-flip-dialog]") ||
+                (overlay.firstElementChild as HTMLElement | null);
+
+            if (!dialog) return false;
+
+            const stage = document.createElement("div");
+            stage.className = "popup-flip-stage";
+
+            const rotor = document.createElement("div");
+            rotor.className = "popup-flip-rotor";
+
+            // Mirror width & max-width utilities so full-width modals stay wide
+            // while auto-sized modals (like Lightbox) hug their content
+            const sizingClasses = Array.from(dialog.classList).filter(
+                (c) => c === "w-full" || c.startsWith("max-w-")
+            );
+            if (sizingClasses.length > 0) {
+                rotor.classList.add(...sizingClasses);
+            }
+
+            // Match the dialog's corner rounding on the card back
+            const radiusClass =
+                Array.from(dialog.classList).find((c) => c.startsWith("rounded-")) ||
+                "rounded-3xl";
+
+            dialog.classList.add("popup-flip-front");
+
+            const backFace = createBackFace(radiusClass);
+
+            overlay.insertBefore(stage, dialog);
+            stage.appendChild(rotor);
+            rotor.appendChild(dialog);
+            rotor.appendChild(backFace);
+
+            return true;
+        }
+
+        const prefersReducedMotion = () =>
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function openFlipPopup(overlay: HTMLElement | null, onOpened?: () => void) {
+            if (!overlay) return;
+            clearTimers(overlay);
+            const st = getState(overlay);
+            st.closing = false;
+
+            const ready = ensureFlipStructure(overlay);
+            overlay.classList.remove("hidden");
+            overlay.classList.add("flex");
+
+            if (!ready || prefersReducedMotion()) {
+                overlay.setAttribute("data-flip-phase", "open");
+                onOpened?.();
+                return;
+            }
+
+            // Start below screen, already flipped to the stylized back
+            overlay.setAttribute("data-flip-phase", "enter-start");
+            void overlay.offsetWidth;
+
+            // Step 1: Rise from bottom and settle in center (back visible)
+            overlay.setAttribute("data-flip-phase", "rising");
+
+            // Step 2: Once settled, flip 180deg to reveal the front
+            schedule(
+                overlay,
+                () => {
+                    overlay.setAttribute("data-flip-phase", "flipping-in");
+                    (window as any).playSiteSfx?.("cardFlip");
+                },
+                360
+            );
+
+            // Done: Clear 3D transforms for crisp text & smooth scrolling
+            schedule(
+                overlay,
+                () => {
+                    overlay.setAttribute("data-flip-phase", "open");
+                    onOpened?.();
+                },
+                840
+            );
+        }
+
+        function closeFlipPopup(overlay: HTMLElement | null, onClosed?: () => void) {
+            if (!overlay || overlay.classList.contains("hidden")) {
+                onClosed?.();
+                return;
+            }
+
+            const st = getState(overlay);
+            if (st.closing) return;
+            st.closing = true;
+            clearTimers(overlay);
+
+            if (prefersReducedMotion() || !overlay.querySelector(":scope > .popup-flip-stage")) {
+                overlay.classList.add("hidden");
+                overlay.classList.remove("flex");
+                overlay.removeAttribute("data-flip-phase");
+                st.closing = false;
+                onClosed?.();
+                return;
+            }
+
+            // Prime 0deg transform before animating to 180deg (prevents Safari snap)
+            overlay.setAttribute("data-flip-phase", "flip-out-prep");
+            void overlay.offsetWidth;
+
+            // Step 1 (Reverse): Flip popup to its stylized back
+            overlay.setAttribute("data-flip-phase", "flipping-out");
+            (window as any).playSiteSfx?.("cardFlip");
+
+            // Step 2 (Reverse): Move down off the bottom of the screen
+            schedule(
+                overlay,
+                () => {
+                    overlay.setAttribute("data-flip-phase", "dropping");
+                },
+                360
+            );
+
+            // Finish hiding
+            schedule(
+                overlay,
+                () => {
+                    overlay.classList.add("hidden");
+                    overlay.classList.remove("flex");
+                    overlay.removeAttribute("data-flip-phase");
+                    st.closing = false;
+                    onClosed?.();
+                },
+                710
+            );
+        }
+
+        (window as any).openFlipPopup = openFlipPopup;
+        (window as any).closeFlipPopup = closeFlipPopup;
+    })();
+</script>
+
+<style is:global>
+    /* =========================================================
+       UNIVERSAL 2-STAGE POPUP FLIP ANIMATION
+       ========================================================= */
+    .popup-flip-overlay {
+        perspective: 1600px;
+        transition: opacity 260ms ease;
+    }
+
+    .popup-flip-stage {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none;
+        transform-style: preserve-3d;
+        will-change: transform;
+    }
+
+    .popup-flip-rotor {
+        position: relative;
+        pointer-events: auto;
+        transform-style: preserve-3d;
+        will-change: transform;
+    }
+
+    .popup-flip-front {
+        position: relative;
+        z-index: 2;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        transform: rotateY(0deg) translateZ(1px);
+    }
+
+    .popup-flip-back {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        overflow: hidden;
+        pointer-events: none;
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+        transform: rotateY(180deg) translateZ(1px);
+        border: 2px solid #ffffff;
+        background: radial-gradient(circle at 20% 20%, rgba(244, 63, 94, 0.14), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(106, 48, 210, 0.16), transparent 45%),
+        linear-gradient(135deg, #fff2f7 0%, #ffffff 50%, #f1ebff 100%);
+        box-shadow: 0 24px 50px rgba(106, 48, 210, 0.22);
+    }
+
+    /* Hide back face when fully settled open so it never peeks behind translucent edges */
+    .popup-flip-overlay[data-flip-phase="open"] .popup-flip-back {
+        visibility: hidden;
+    }
+
+    .popup-flip-back-inner {
+        position: relative;
+        display: flex;
+        height: 100%;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+    }
+
+    .popup-flip-back-inner::before {
+        content: "";
+        position: absolute;
+        inset: 14px;
+        border-radius: inherit;
+        border: 2px dashed rgba(244, 63, 94, 0.35);
+        pointer-events: none;
+    }
+
+    .popup-back-corner {
+        position: absolute;
+        font-size: 1rem;
+        font-weight: 800;
+        color: rgba(244, 63, 94, 0.55);
+    }
+
+    .popup-back-tl {
+        top: 24px;
+        left: 26px;
+    }
+
+    .popup-back-tr {
+        top: 24px;
+        right: 26px;
+        color: rgba(106, 48, 210, 0.5);
+    }
+
+    .popup-back-bl {
+        bottom: 24px;
+        left: 26px;
+        color: rgba(106, 48, 210, 0.5);
+    }
+
+    .popup-back-br {
+        bottom: 24px;
+        right: 26px;
+    }
+
+    .popup-back-emblem {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .popup-back-star {
+        display: flex;
+        height: 4.5rem;
+        width: 4.5rem;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9999px;
+        border: 2px solid #ffffff;
+        background: linear-gradient(135deg, #f43f5e, #6a30d2);
+        color: #ffffff;
+        font-size: 2rem;
+        box-shadow: 0 10px 25px rgba(244, 63, 94, 0.3);
+    }
+
+    .popup-back-label {
+        border-radius: 9999px;
+        border: 1.5px solid rgba(106, 48, 210, 0.2);
+        background: rgba(255, 255, 255, 0.9);
+        padding: 0.25rem 0.9rem;
+        font-size: 0.7rem;
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        color: #5a24bc;
+    }
+
+    /* =========================================================
+       ANIMATION PHASES
+       ========================================================= */
+
+    /* 1. Initial off-screen bottom position (back facing user) */
+    .popup-flip-overlay[data-flip-phase="enter-start"] {
+        opacity: 0;
+    }
+
+    .popup-flip-overlay[data-flip-phase="enter-start"] .popup-flip-stage {
+        transition: none;
+        transform: translate3d(0, 100vh, 0) scale(0.94);
+    }
+
+    .popup-flip-overlay[data-flip-phase="enter-start"] .popup-flip-rotor {
+        transition: none;
+        transform: rotateY(180deg);
+    }
+
+    /* 2. Rising from bottom & settling in center (still flipped to back) */
+    .popup-flip-overlay[data-flip-phase="rising"] {
+        opacity: 1;
+    }
+
+    .popup-flip-overlay[data-flip-phase="rising"] .popup-flip-stage {
+        transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .popup-flip-overlay[data-flip-phase="rising"] .popup-flip-rotor {
+        transition: none;
+        transform: rotateY(180deg);
+    }
+
+    /* 3. Flip from back to front */
+    .popup-flip-overlay[data-flip-phase="flipping-in"] {
+        opacity: 1;
+    }
+
+    .popup-flip-overlay[data-flip-phase="flipping-in"] .popup-flip-stage {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    .popup-flip-overlay[data-flip-phase="flipping-in"] .popup-flip-rotor {
+        transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+        transform: rotateY(0deg);
+    }
+
+    /* 4. Fully Open (clear transforms for razor-sharp scrolling) */
+    .popup-flip-overlay[data-flip-phase="open"] {
+        opacity: 1;
+    }
+
+    .popup-flip-overlay[data-flip-phase="open"] .popup-flip-stage,
+    .popup-flip-overlay[data-flip-phase="open"] .popup-flip-rotor,
+    .popup-flip-overlay[data-flip-phase="open"] .popup-flip-front {
+        transition: none;
+        transform: none;
+    }
+
+    /* 5. Close Prep */
+    .popup-flip-overlay[data-flip-phase="flip-out-prep"] .popup-flip-rotor {
+        transition: none;
+        transform: rotateY(0deg);
+    }
+
+    /* 6. Close Step 1: Flip to back */
+    .popup-flip-overlay[data-flip-phase="flipping-out"] {
+        opacity: 1;
+    }
+
+    .popup-flip-overlay[data-flip-phase="flipping-out"] .popup-flip-rotor {
+        transition: transform 360ms cubic-bezier(0.4, 0, 0.2, 1);
+        transform: rotateY(180deg);
+    }
+
+    /* 7. Close Step 2: Drop down off bottom of screen */
+    .popup-flip-overlay[data-flip-phase="dropping"] {
+        opacity: 0;
+        transition: opacity 300ms ease 40ms;
+    }
+
+    .popup-flip-overlay[data-flip-phase="dropping"] .popup-flip-stage {
+        transition: transform 340ms cubic-bezier(0.55, 0.06, 0.68, 0.19);
+        transform: translate3d(0, 105vh, 0) scale(0.94);
+    }
+
+    .popup-flip-overlay[data-flip-phase="dropping"] .popup-flip-rotor {
+        transition: none;
+        transform: rotateY(180deg);
+    }
+
+    /* =========================================================
+     SKETCH MODE BACK-CARD DESIGN (Smooth, No-Flash)
+     ========================================================= */
+    /* Force smooth GPU-accelerated curves & block any global steps()/wobble filters */
+    html[data-theme="handdrawn"] .popup-flip-overlay,
+    html[data-theme="handdrawn"] .popup-flip-stage,
+    html[data-theme="handdrawn"] .popup-flip-rotor,
+    html[data-theme="handdrawn"] .popup-flip-front,
+    html[data-theme="handdrawn"] .popup-flip-back {
+        filter: none !important;
+        animation: none !important;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    html[data-theme="handdrawn"] .popup-flip-overlay[data-flip-phase="rising"] .popup-flip-stage {
+        transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    html[data-theme="handdrawn"] .popup-flip-overlay[data-flip-phase="flipping-in"] .popup-flip-rotor {
+        transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    html[data-theme="handdrawn"] .popup-flip-overlay[data-flip-phase="flipping-out"] .popup-flip-rotor {
+        transition: transform 360ms cubic-bezier(0.4, 0, 0.2, 1) !important;
+    }
+
+    html[data-theme="handdrawn"] .popup-flip-overlay[data-flip-phase="dropping"] .popup-flip-stage {
+        transition: transform 340ms cubic-bezier(0.55, 0.06, 0.68, 0.19) !important;
+    }
+
+    /* Solid warm paper fill (no diagonal stripes that flicker during 3D rotation) */
+    html[data-theme="handdrawn"] .popup-flip-back {
+        background: #fffaf5 !important;
+        border: 2.5px solid #2a143b !important;
+        box-shadow: 0 18px 36px rgba(42, 20, 59, 0.22) !important;
+    }
+
+    html[data-theme="handdrawn"] .popup-flip-back-inner::before {
+        border: 2px dashed rgba(42, 20, 59, 0.45) !important;
+    }
+
+    html[data-theme="handdrawn"] .popup-back-corner {
+        color: #2a143b !important;
+    }
+
+    html[data-theme="handdrawn"] .popup-back-star {
+        background: #2a143b !important;
+        color: #fffaf5 !important;
+        border: 2px solid #2a143b !important;
+        box-shadow: 3px 3px 0px #6a30d2 !important;
+    }
+
+    html[data-theme="handdrawn"] .popup-back-label {
+        background: #fffaf5 !important;
+        color: #2a143b !important;
+        border: 2px solid #2a143b !important;
+        box-shadow: 2px 2px 0px #eac7c3 !important;
+    }
+</style>

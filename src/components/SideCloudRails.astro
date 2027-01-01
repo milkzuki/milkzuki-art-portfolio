@@ -223,6 +223,9 @@ const getMessagesJson = (char: SideCharacter) => {
         btn.addEventListener("click", (e) => {
             e.stopPropagation();
 
+            // Play the theme-matched pat sound (Dreamy squish-pop / Sketch doodle boing)
+            (window as any).playSiteSfx?.("pat");
+
             // 1. Happy squish-and-pop bounce (bottom-center pivot)
             if (squashEl) {
                 squashEl.classList.remove("is-patted");

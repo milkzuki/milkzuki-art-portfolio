@@ -2,9 +2,13 @@
         id="lightbox"
         class="fixed inset-0 z-[90] hidden items-center justify-center bg-[#1c0c2b]/85 p-4 backdrop-blur-md"
 >
-    <div class="relative max-h-[90vh] max-w-4xl overflow-hidden rounded-2xl border border-rose-200/70 bg-white shadow-2xl">
+    <div
+            data-flip-dialog
+            class="relative max-h-[90vh] max-w-4xl overflow-hidden rounded-2xl border border-rose-200/70 bg-white shadow-2xl"
+    >
         <button
                 id="lightbox-close"
+                data-lightbox-close
                 type="button"
                 aria-label="Close preview"
                 class="absolute top-3 right-3 z-10 cursor-pointer rounded-full bg-white/90 px-3 py-1 text-sm font-bold text-[#2A143B] shadow-md transition hover:bg-rose-500 hover:text-white"
@@ -63,14 +67,13 @@
 
         lightboxTitle.textContent = trigger.getAttribute("data-title") || "";
         lightboxNote.textContent = trigger.getAttribute("data-note") || "";
-        lightbox.classList.remove("hidden");
-        lightbox.classList.add("flex");
+        (window as any).openFlipPopup?.(lightbox);
     });
 
     const closeLightbox = () => {
+        if (!lightbox || lightbox.classList.contains("hidden")) return;
         lightboxVideo?.pause();
-        lightbox?.classList.add("hidden");
-        lightbox?.classList.remove("flex");
+        (window as any).closeFlipPopup?.(lightbox);
     };
 
     closeBtn?.addEventListener("click", closeLightbox);
@@ -81,3 +84,34 @@
         if (e.key === "Escape") closeLightbox();
     });
 </script>
+
+<style is:global>
+    /* Remove unnecessary backgrounds, borders & shadows in Sketch mode for the art sample popup */
+    html[data-theme="handdrawn"] #lightbox .popup-flip-stage,
+    html[data-theme="handdrawn"] #lightbox .popup-flip-rotor,
+    html[data-theme="handdrawn"] #lightbox [data-flip-dialog],
+    html[data-theme="handdrawn"] #lightbox-img,
+    html[data-theme="handdrawn"] #lightbox-video {
+        background: transparent !important;
+        background-image: none !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        outline: 0 !important;
+    }
+
+    html[data-theme="handdrawn"] #lightbox [data-flip-dialog]::before,
+    html[data-theme="handdrawn"] #lightbox [data-flip-dialog]::after {
+        content: none !important;
+        display: none !important;
+        border: 0 !important;
+    }
+
+    /* Keep the caption bar clean and readable */
+    html[data-theme="handdrawn"] #lightbox [data-flip-dialog] > div:last-child {
+        background: #fffaf5 !important;
+        background-image: none !important;
+        border: 2px solid #2a143b !important;
+        border-radius: 1rem !important;
+        margin-top: 0.5rem;
+    }
+</style>

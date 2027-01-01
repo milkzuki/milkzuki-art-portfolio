@@ -369,6 +369,17 @@ const ocs: OcItem[] = Array.isArray(ocsData.items)
                   </span>
                             </button>
 
+                            <!-- Loading State while switching art -->
+                            <div
+                                    id="oc-modal-loading"
+                                    class="pointer-events-none absolute inset-0 z-10 hidden flex-col items-center justify-center gap-2.5 bg-white/75 backdrop-blur-xs"
+                            >
+                                <span class="oc-loader-ring h-9 w-9 animate-spin rounded-full border-3 border-rose-200 border-t-rose-500"></span>
+                                <span class="text-xs font-extrabold tracking-wide text-[#5C3D75]">
+                                    Loading art… ✦
+                                </span>
+                            </div>
+
                             <p
                                     id="oc-modal-no-art"
                                     class="hidden px-4 text-center text-xs font-semibold text-[#5C3D75]"
@@ -741,6 +752,8 @@ const ocs: OcItem[] = Array.isArray(ocsData.items)
             }
 
             renderForm(oc, 0);
+            document.body.style.overflow = "hidden";
+            (window as any).openFlipPopup?.(modal);
 
             modal.classList.remove("hidden");
             modal.classList.add("flex");
@@ -749,10 +762,10 @@ const ocs: OcItem[] = Array.isArray(ocsData.items)
 
         function closeOcModal() {
             if (!modal) return;
-            modal.classList.add("hidden");
-            modal.classList.remove("flex");
-            vidEl?.pause();
-            document.body.style.overflow = "";
+            (window as any).closeFlipPopup?.(modal, () => {
+                vidEl?.pause();
+                document.body.style.overflow = "";
+            });
         }
 
         ocRoot.querySelectorAll<HTMLButtonElement>("[data-oc-open]").forEach((cardBtn) => {

@@ -1,0 +1,488 @@
+---
+---
+
+<script>
+    (() => {
+        const STORAGE_KEY = "portfolio-sfx";
+        // Change !== "off" to === "on" if you prefer SFX muted by default
+        let enabled = localStorage.getItem(STORAGE_KEY) !== "off";
+
+        let ctx: AudioContext | null = null;
+        let noiseBuffer: AudioBuffer | null = null;
+
+        function isSketchMode() {
+            return document.documentElement.getAttribute("data-theme") === "handdrawn";
+        }
+
+        function ensureContext(): AudioContext | null {
+            if (!enabled) return null;
+            if (!ctx) {
+                const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+                if (!AudioCtx) return null;
+                ctx = new AudioCtx();
+            }
+            if (ctx.state === "suspended") {
+                ctx.resume().catch(() => {
+                });
+            }
+            return ctx;
+        }
+
+        function getNoiseBuffer(audio: AudioContext): AudioBuffer {
+            if (noiseBuffer) return noiseBuffer;
+            const length = Math.floor(audio.sampleRate * 0.35);
+            const buffer = audio.createBuffer(1, length, audio.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < length; i++) {
+                data[i] = Math.random() * 2 - 1;
+            }
+            noiseBuffer = buffer;
+            return buffer;
+        }
+
+        // Core tone helper (micro-envelope to prevent audio clicks)
+        function playTone(
+            audio: AudioContext,
+            opts: {
+                type?: OscillatorType;
+                fromFreq: number;
+                toFreq?: number;
+                duration: number;
+                gain: number;
+                delay?: number;
+            }
+        ) {
+            const now = audio.currentTime + (opts.delay || 0);
+            const osc = audio.createOscillator();
+            const g = audio.createGain();
+
+            osc.type = opts.type || "sine";
+            osc.frequency.setValueAtTime(opts.fromFreq, now);
+            if (opts.toFreq && opts.toFreq !== opts.fromFreq) {
+                osc.frequency.exponentialRampToValueAtTime(opts.toFreq, now + opts.duration);
+            }
+
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(opts.gain, now + Math.min(0.012, opts.duration * 0.25));
+            g.gain.exponentialRampToValueAtTime(0.0001, now + opts.duration);
+
+            osc.connect(g);
+            g.connect(audio.destination);
+            osc.start(now);
+            osc.stop(now + opts.duration + 0.02);
+        }
+
+        // Core filtered noise helper (for paper flip, pencil scratch, air whoosh)
+        function playNoise(
+            audio: AudioContext,
+            opts: {
+                duration: number;
+                gain: number;
+                filterFreq: number;
+                filterEndFreq?: number;
+                q?: number;
+                filterType?: BiquadFilterType;
+                delay?: number;
+            }
+        ) {
+            const now = audio.currentTime + (opts.delay || 0);
+            const src = audio.createBufferSource();
+            src.buffer = getNoiseBuffer(audio);
+
+            const filter = audio.createBiquadFilter();
+            filter.type = opts.filterType || "bandpass";
+            filter.frequency.setValueAtTime(opts.filterFreq, now);
+            if (opts.filterEndFreq) {
+                filter.frequency.exponentialRampToValueAtTime(opts.filterEndFreq, now + opts.duration);
+            }
+            filter.Q.value = opts.q ?? 1.4;
+
+            const g = audio.createGain();
+            g.gain.setValueAtTime(0.0001, now);
+            g.gain.linearRampToValueAtTime(opts.gain, now + Math.min(0.015, opts.duration * 0.3));
+            g.gain.exponentialRampToValueAtTime(0.0001, now + opts.duration);
+
+            src.connect(filter);
+            filter.connect(g);
+            g.connect(audio.destination);
+            src.start(now);
+            src.stop(now + opts.duration + 0.02);
+        }
+
+        const sfx = {
+            click() {
+                const a = ensureContext();
+                if (!a) return;
+                if (isSketchMode()) {
+                    playNoise(a, {duration: 0.032, gain: 0.055, filterFreq: 2100, q: 2.2});
+                    playTone(a, {type: "triangle", fromFreq: 420, toFreq: 260, duration: 0.045, gain: 0.055});
+                } else {
+                    playTone(a, {type: "sine", fromFreq: 760, toFreq: 520, duration: 0.065, gain: 0.065});
+                }
+            },
+
+            tab() {
+                const a = ensureContext();
+                if (!a) return;
+                if (isSketchMode()) {
+                    playNoise(a, {duration: 0.04, gain: 0.06, filterFreq: 1700, filterEndFreq: 2600});
+                    playTone(a, {type: "triangle", fromFreq: 340, toFreq: 460, duration: 0.05, gain: 0.05});
+                } else {
+                    playTone(a, {type: "sine", fromFreq: 640, toFreq: 880, duration: 0.075, gain: 0.06});
+                }
+            },
+
+            pat() {
+                const a = ensureContext();
+                if (!a) return;
+                const pitchJitter = 0.94 + Math.random() * 0.14;
+                if (isSketchMode()) {
+                    // Cute doodle boing + pencil squeak
+                    playTone(a, {
+                        type: "triangle",
+                        fromFreq: 270 * pitchJitter,
+                        toFreq: 620 * pitchJitter,
+                        duration: 0.11,
+                        gain: 0.095
+                    });
+                    playTone(a, {
+                        type: "sine",
+                        fromFreq: 740 * pitchJitter,
+                        toFreq: 980 * pitchJitter,
+                        duration: 0.08,
+                        gain: 0.055,
+                        delay: 0.055
+                    });
+                } else {
+                    // Soft magical squish-pop + sparkle chirp
+                    playTone(a, {
+                        type: "sine",
+                        fromFreq: 360 * pitchJitter,
+                        toFreq: 780 * pitchJitter,
+                        duration: 0.11,
+                        gain: 0.09
+                    });
+                    playTone(a, {
+                        type: "triangle",
+                        fromFreq: 960 * pitchJitter,
+                        toFreq: 1320 * pitchJitter,
+                        duration: 0.09,
+                        gain: 0.05,
+                        delay: 0.06
+                    });
+                }
+            },
+
+            cardFlip() {
+                const a = ensureContext();
+                if (!a) return;
+                if (isSketchMode()) {
+                    // Crisp paper card flip
+                    playNoise(a, {duration: 0.11, gain: 0.085, filterFreq: 900, filterEndFreq: 2400, q: 1.1});
+                } else {
+                    // Soft airy sparkle whoosh
+                    playNoise(a, {duration: 0.09, gain: 0.035, filterFreq: 1600, filterEndFreq: 3200, q: 1.5});
+                    playTone(a, {type: "sine", fromFreq: 520, toFreq: 860, duration: 0.09, gain: 0.04});
+                }
+            },
+
+            modalOpen() {
+                const a = ensureContext();
+                if (!a) return;
+                if (isSketchMode()) {
+                    playNoise(a, {duration: 0.12, gain: 0.075, filterFreq: 800, filterEndFreq: 2200});
+                    playTone(a, {
+                        type: "triangle",
+                        fromFreq: 380,
+                        toFreq: 540,
+                        duration: 0.08,
+                        gain: 0.055,
+                        delay: 0.02
+                    });
+                } else {
+                    playTone(a, {type: "sine", fromFreq: 523.25, toFreq: 659.25, duration: 0.11, gain: 0.065});
+                    playTone(a, {
+                        type: "sine",
+                        fromFreq: 783.99,
+                        toFreq: 1046.5,
+                        duration: 0.14,
+                        gain: 0.055,
+                        delay: 0.055
+                    });
+                }
+            },
+
+            modalClose() {
+                const a = ensureContext();
+                if (!a) return;
+                if (isSketchMode()) {
+                    playNoise(a, {duration: 0.09, gain: 0.065, filterFreq: 1900, filterEndFreq: 750});
+                    playTone(a, {type: "triangle", fromFreq: 420, toFreq: 280, duration: 0.07, gain: 0.05});
+                } else {
+                    playTone(a, {type: "sine", fromFreq: 680, toFreq: 420, duration: 0.1, gain: 0.06});
+                }
+            },
+
+            copy() {
+                const a = ensureContext();
+                if (!a) return;
+                if (isSketchMode()) {
+                    playTone(a, {type: "triangle", fromFreq: 587.33, duration: 0.06, gain: 0.07});
+                    playTone(a, {type: "triangle", fromFreq: 880, duration: 0.1, gain: 0.07, delay: 0.065});
+                } else {
+                    playTone(a, {type: "sine", fromFreq: 880, duration: 0.08, gain: 0.065});
+                    playTone(a, {type: "sine", fromFreq: 1318.5, duration: 0.14, gain: 0.065, delay: 0.065});
+                }
+            },
+
+            stepUp() {
+                const a = ensureContext();
+                if (!a) return;
+                playTone(a, {
+                    type: isSketchMode() ? "triangle" : "sine",
+                    fromFreq: isSketchMode() ? 480 : 620,
+                    toFreq: isSketchMode() ? 660 : 840,
+                    duration: 0.065,
+                    gain: 0.065,
+                });
+            },
+
+            stepDown() {
+                const a = ensureContext();
+                if (!a) return;
+                playTone(a, {
+                    type: isSketchMode() ? "triangle" : "sine",
+                    fromFreq: isSketchMode() ? 460 : 600,
+                    toFreq: isSketchMode() ? 310 : 420,
+                    duration: 0.065,
+                    gain: 0.065,
+                });
+            },
+
+            check(checked: boolean) {
+                const a = ensureContext();
+                if (!a) return;
+                if (checked) sfx.stepUp();
+                else sfx.stepDown();
+            },
+
+            shuffle() {
+                const a = ensureContext();
+                if (!a) return;
+                if (isSketchMode()) {
+                    playNoise(a, {duration: 0.05, gain: 0.06, filterFreq: 1400});
+                    playNoise(a, {duration: 0.05, gain: 0.06, filterFreq: 2100, delay: 0.055});
+                } else {
+                    playTone(a, {type: "sine", fromFreq: 520, duration: 0.05, gain: 0.05});
+                    playTone(a, {type: "sine", fromFreq: 660, duration: 0.05, gain: 0.05, delay: 0.045});
+                    playTone(a, {type: "sine", fromFreq: 880, duration: 0.08, gain: 0.055, delay: 0.09});
+                }
+            },
+
+            themeSwitch() {
+                const a = ensureContext();
+                if (!a) return;
+                // Wait a tick so data-theme updates first, then play the target theme's signature sound
+                window.setTimeout(() => {
+                    const audio = ensureContext();
+                    if (!audio) return;
+                    if (isSketchMode()) {
+                        // Switching INTO Sketch Mode: notebook page flip + pencil tap
+                        playNoise(audio, {duration: 0.14, gain: 0.085, filterFreq: 1000, filterEndFreq: 2500});
+                        playTone(audio, {
+                            type: "triangle",
+                            fromFreq: 390,
+                            toFreq: 280,
+                            duration: 0.07,
+                            gain: 0.065,
+                            delay: 0.09
+                        });
+                    } else {
+                        // Switching INTO Dreamy Mode: soft 3-note pastel chime
+                        playTone(audio, {type: "sine", fromFreq: 523.25, duration: 0.1, gain: 0.06});
+                        playTone(audio, {type: "sine", fromFreq: 659.25, duration: 0.1, gain: 0.06, delay: 0.06});
+                        playTone(audio, {type: "sine", fromFreq: 1046.5, duration: 0.16, gain: 0.065, delay: 0.12});
+                    }
+                }, 20);
+            },
+
+            drawTick() {
+                const a = ensureContext();
+                if (!a) return;
+                if (isSketchMode()) {
+                    // Subtle graphite pencil grain
+                    const freq = 1600 + Math.random() * 900;
+                    playNoise(a, {duration: 0.045, gain: 0.032, filterFreq: freq, q: 2.0});
+                } else {
+                    // Faint magical starlight sparkle
+                    const notes = [1046.5, 1174.66, 1318.5, 1567.98, 1760];
+                    const pick = notes[Math.floor(Math.random() * notes.length)];
+                    playTone(a, {type: "sine", fromFreq: pick, toFreq: pick * 1.06, duration: 0.07, gain: 0.022});
+                }
+            },
+        };
+
+        // Expose globally if you want to trigger sounds from any custom script later
+        (window as any).playSiteSfx = (name: keyof typeof sfx, arg?: any) => {
+            const fn = sfx[name];
+            if (typeof fn === "function") (fn as any)(arg);
+        };
+
+        // =========================================================
+        // AUTOMATIC EVENT DELEGATION FOR THE ENTIRE WEBSITE
+        // =========================================================
+
+        // 1. Click Sounds (Priority-ordered so one click plays exactly one sound)
+        document.addEventListener("click", (e) => {
+            if (!enabled) return;
+            const target = e.target as HTMLElement | null;
+            if (!target) return;
+
+            // Ignore the SFX toggle itself (it plays its own confirmation sound)
+            if (target.closest("#sfx-toggle")) return;
+
+            if (target.closest(".chibi-pat-btn")) {
+                sfx.pat();
+                return;
+            }
+
+            if (target.closest("#theme-toggle")) {
+                sfx.themeSwitch();
+                return;
+            }
+
+            if (target.closest(".oc-swatch-btn, #calc-copy-btn")) {
+                sfx.copy();
+                return;
+            }
+
+            if (target.closest("#calc-char-inc, #calc-slot-inc")) {
+                sfx.stepUp();
+                return;
+            }
+
+            if (target.closest("#calc-char-dec, #calc-slot-dec")) {
+                sfx.stepDown();
+                return;
+            }
+
+            if (target.closest(".shuffle-fact-btn")) {
+                sfx.shuffle();
+                return;
+            }
+
+            if (target.closest("[data-oc-open], [data-lightbox-trigger], [data-popup-section]")) {
+                sfx.modalOpen();
+                return;
+            }
+
+            if (target.closest("#oc-modal-close, [data-popup-close], [data-lightbox-close]")) {
+                sfx.modalClose();
+                return;
+            }
+
+            if (
+                target.closest(
+                    ".oc-form-pill, .oc-variant-btn, .queue-filter-btn, .calc-base-btn, #about-avatar-prev, #about-avatar-next, .about-avatar-dot, [role='tab']"
+                )
+            ) {
+                sfx.tab();
+                return;
+            }
+
+            if (target.closest("button, a, [role='button']")) {
+                sfx.click();
+            }
+        });
+
+        // 2. Checkbox Change Sounds (Calculator Add-ons, etc.)
+        document.addEventListener("change", (e) => {
+            if (!enabled) return;
+            const target = e.target as HTMLInputElement | null;
+            if (target?.matches("input[type='checkbox']")) {
+                sfx.check(target.checked);
+            }
+        });
+
+        // 3. OC Card Hover Flip Sound (throttled so fast mouse sweeps stay pleasant)
+        let lastFlipAt = 0;
+        document.addEventListener(
+            "pointerenter",
+            (e) => {
+                if (!enabled || (e as PointerEvent).pointerType !== "mouse") return;
+                const target = e.target as HTMLElement | null;
+                if (!target || !target.classList?.contains("oc-flip-card")) return;
+
+                const now = performance.now();
+                if (now - lastFlipAt < 180) return;
+                lastFlipAt = now;
+                sfx.cardFlip();
+            },
+            true
+        );
+
+        // 4. Drawing Canvas Scratch / Sparkle Sound (matches CursorTrail click-and-drag)
+        let isDrawingSfx = false;
+        let lastDrawX = 0;
+        let lastDrawY = 0;
+        let lastDrawTickAt = 0;
+
+        window.addEventListener(
+            "pointerdown",
+            (e) => {
+                if (!enabled || e.pointerType !== "mouse" || e.button !== 0) return;
+                if (document.documentElement.getAttribute("data-cursor-fx") === "off") return;
+
+                const target = e.target as HTMLElement | null;
+                if (target?.closest("a, button, input, textarea, select, [role='button'], [role='tab']")) {
+                    return;
+                }
+
+                isDrawingSfx = true;
+                lastDrawX = e.clientX;
+                lastDrawY = e.clientY;
+            },
+            {passive: true}
+        );
+
+        window.addEventListener(
+            "pointermove",
+            (e) => {
+                if (!enabled || !isDrawingSfx || e.pointerType !== "mouse") return;
+                const dx = e.clientX - lastDrawX;
+                const dy = e.clientY - lastDrawY;
+                const now = performance.now();
+
+                if (dx * dx + dy * dy >= 225 && now - lastDrawTickAt >= 75) {
+                    lastDrawX = e.clientX;
+                    lastDrawY = e.clientY;
+                    lastDrawTickAt = now;
+                    sfx.drawTick();
+                }
+            },
+            {passive: true}
+        );
+
+        const stopDrawSfx = () => {
+            isDrawingSfx = false;
+        };
+        window.addEventListener("pointerup", stopDrawSfx, {passive: true});
+        window.addEventListener("pointercancel", stopDrawSfx, {passive: true});
+        window.addEventListener("blur", stopDrawSfx, {passive: true});
+
+        // 5. Escape Key Modal Close Sound
+        document.addEventListener("keydown", (e) => {
+            if (!enabled || e.key !== "Escape") return;
+            const openModal = document.querySelector("#oc-detail-modal:not(.hidden)");
+            if (openModal) sfx.modalClose();
+        });
+
+        // 6. Listen for Navbar Mute/Unmute Toggle
+        window.addEventListener("sfx:set", (e: Event) => {
+            const custom = e as CustomEvent<{ enabled: boolean }>;
+            enabled = Boolean(custom.detail?.enabled);
+            localStorage.setItem(STORAGE_KEY, enabled ? "on" : "off");
+            if (enabled) sfx.copy(); // Gentle chime confirming SFX is back on
+        });
+    })();
+</script>

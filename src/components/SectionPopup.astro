@@ -2,7 +2,10 @@
         id="section-popup"
         class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1c0c2b]/80 p-4 backdrop-blur-md"
 >
-    <div class="relative flex max-h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-rose-200/80 bg-[#FBF2F6] shadow-2xl">
+    <div
+            data-flip-dialog
+            class="relative flex max-h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-rose-200/80 bg-[#FBF2F6] shadow-2xl"
+    >
         <!-- Popup Header -->
         <div class="flex items-center justify-between border-b border-rose-200/80 bg-white/90 px-6 py-4 backdrop-blur-md">
             <div class="flex items-center gap-2">
@@ -13,6 +16,7 @@
             </div>
             <button
                     id="section-popup-close"
+                    data-popup-close
                     type="button"
                     aria-label="Close popup"
                     class="cursor-pointer rounded-full bg-rose-100 px-3 py-1 text-sm font-bold text-[#2A143B] transition hover:bg-rose-500 hover:text-white"
@@ -33,10 +37,11 @@
     const popupClose = document.getElementById("section-popup-close");
 
     function closePopup() {
-        popup?.classList.add("hidden");
-        popup?.classList.remove("flex");
-        document.body.style.overflow = "";
-        if (popupBody) popupBody.innerHTML = "";
+        if (!popup) return;
+        (window as any).closeFlipPopup?.(popup, () => {
+            document.body.style.overflow = "";
+            if (popupBody) popupBody.innerHTML = "";
+        });
     }
 
     function applyGalleryFilter(container: HTMLElement, category: string) {
@@ -93,9 +98,8 @@
             applyGalleryFilter(clone, filter);
         }
 
-        popup.classList.remove("hidden");
-        popup.classList.add("flex");
         document.body.style.overflow = "hidden";
+        (window as any).openFlipPopup?.(popup);
     });
 
     popupClose?.addEventListener("click", closePopup);
