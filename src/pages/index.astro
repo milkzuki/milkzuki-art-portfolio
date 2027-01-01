@@ -156,3 +156,48 @@ import MusicCloud from "../components/MusicCloud.astro";
         attachStylizedMediaLoaders();
     }
 </script>
+
+<script>
+    // 1. Block right-click menu on all images, videos, and media stages
+    document.addEventListener("contextmenu", (e) => {
+        const target = e.target as HTMLElement | null;
+        if (!target) return;
+
+        if (
+            target.tagName === "IMG" ||
+            target.tagName === "VIDEO" ||
+            target.closest(".birthday-stage, #lightbox, #about-avatar-carousel")
+        ) {
+            e.preventDefault();
+        }
+    });
+
+    // 2. Block dragging images/videos out of the browser
+    document.addEventListener("dragstart", (e) => {
+        const target = e.target as HTMLElement | null;
+        if (target && (target.tagName === "IMG" || target.tagName === "VIDEO")) {
+            e.preventDefault();
+        }
+    });
+
+    // 3. Block Ctrl+S / Cmd+S (Save Page)
+    document.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+            e.preventDefault();
+        }
+    });
+
+    // 4. Disable native download button on all <video> elements
+    function lockVideos() {
+        document.querySelectorAll<HTMLVideoElement>("video").forEach((vid) => {
+            vid.setAttribute("controlsList", "nodownload noplaybackrate");
+            vid.disablePictureInPicture = true;
+        });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", lockVideos, { once: true });
+    } else {
+        lockVideos();
+    }
+</script>

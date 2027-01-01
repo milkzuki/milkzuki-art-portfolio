@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+/* Prevent dragging, selecting, and mobile long-press saving on all media */
+img,
+video {
+    -webkit-user-drag: none;
+    user-drag: none;
+    -webkit-touch-callout: none; /* Disables iOS/Android long-press "Save Image" */
+    -webkit-user-select: none;
+    user-select: none;
+}
+
 /* Stylized Media Loading Overlay (Dreamy Mode) */
 .media-loader-overlay {
     position: absolute;
