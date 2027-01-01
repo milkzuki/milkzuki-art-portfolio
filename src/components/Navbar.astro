@@ -122,13 +122,22 @@ import about from "../data/about.json";
 
     toggleBtn?.addEventListener("click", () => {
         const isHanddrawn = document.documentElement.getAttribute("data-theme") === "handdrawn";
-        if (isHanddrawn) {
-            document.documentElement.removeAttribute("data-theme");
-            localStorage.setItem("portfolio-theme", "dreamy");
+        const nextTheme: "dreamy" | "handdrawn" = isHanddrawn ? "dreamy" : "handdrawn";
+
+        const applyTheme = () => {
+            if (nextTheme === "handdrawn") {
+                document.documentElement.setAttribute("data-theme", "handdrawn");
+            } else {
+                document.documentElement.removeAttribute("data-theme");
+            }
+            localStorage.setItem("portfolio-theme", nextTheme);
+            syncToggleUI();
+        };
+
+        if (window.transitionThemeWithClouds) {
+            window.transitionThemeWithClouds(nextTheme, applyTheme);
         } else {
-            document.documentElement.setAttribute("data-theme", "handdrawn");
-            localStorage.setItem("portfolio-theme", "handdrawn");
+            applyTheme();
         }
-        syncToggleUI();
     });
 </script>

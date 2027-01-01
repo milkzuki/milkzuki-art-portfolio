@@ -3,6 +3,7 @@ import "../styles/global.css";
 import "../styles/dreamy.css";
 import "../styles/sketch.css";
 import about from "../data/about.json";
+import CloudTransition from "../components/CloudTransition.astro";
 import Background from "../components/Background.astro";
 import Navbar from "../components/Navbar.astro";
 import WelcomeNews from "../components/WelcomeNews.astro";
@@ -48,29 +49,36 @@ import MusicCloud from "../components/MusicCloud.astro";
 </head>
 
 <body class="relative min-h-screen overflow-x-hidden bg-[#FBF2F6] text-[#2A143B] antialiased selection:bg-rose-300/60 selection:text-[#2A143B] pb-10">
+<!-- Full-screen Cloud Curtain (outside #site-stage) -->
+<CloudTransition />
 <Background />
-<Navbar />
 
-<main class="mx-auto max-w-6xl px-6">
-    <WelcomeNews />
-    <!--<Hero />-->
+<!-- Main Stage: Zooms in from 92% -> 100% as clouds part -->
+<div id="site-stage" class="site-stage is-zoomed-out">
+    <Navbar />
 
-    <SectionTabs>
-        <div slot="about">
-            <AboutMe />
-        </div>
-        <div slot="samples">
-            <ArtGallery />
-        </div>
-        <div slot="commissions">
-            <Commissions />
-        </div>
-        <div slot="order">
-            <Footer />
-        </div>
-    </SectionTabs>
-</main>
+    <main class="mx-auto max-w-6xl px-6">
+        <WelcomeNews />
+        <!--<Hero />-->
 
+        <SectionTabs>
+            <div slot="about">
+                <AboutMe />
+            </div>
+            <div slot="samples">
+                <ArtGallery />
+            </div>
+            <div slot="commissions">
+                <Commissions />
+            </div>
+            <div slot="order">
+                <Footer />
+            </div>
+        </SectionTabs>
+    </main>
+</div>
+
+<!-- Fixed UI & Modals stay outside #site-stage -->
 <SectionPopup />
 <Lightbox />
 <MusicCloud />
@@ -85,10 +93,8 @@ import MusicCloud from "../components/MusicCloud.astro";
         );
 
         mediaEls.forEach((el) => {
-            // Skip tiny icons or hidden off-screen elements
             if (el.closest("#yt-music-player")) return;
 
-            // Keep initial page load fast: lazy-load images that don't have high priority
             if (el instanceof HTMLImageElement) {
                 if (el.getAttribute("fetchpriority") !== "high" && !el.hasAttribute("loading")) {
                     el.loading = "lazy";
@@ -106,12 +112,10 @@ import MusicCloud from "../components/MusicCloud.astro";
             const parent = el.parentElement;
             if (!parent) return;
 
-            // Ensure parent can anchor the overlay
             if (window.getComputedStyle(parent).position === "static") {
                 parent.style.position = "relative";
             }
 
-            // Avoid duplicate overlays
             if (parent.querySelector(":scope > .global-media-loader")) return;
 
             el.classList.add("media-fade-target", "is-loading");
@@ -120,11 +124,11 @@ import MusicCloud from "../components/MusicCloud.astro";
             overlay.className = "global-media-loader media-loader-overlay";
             overlay.setAttribute("aria-hidden", "true");
             overlay.innerHTML = `
-        <div class="relative flex items-center justify-center">
-          <div class="media-loader-spinner"></div>
-          <span class="media-loader-icon">✦</span>
-        </div>
-      `;
+                <div class="relative flex items-center justify-center">
+                    <div class="media-loader-spinner"></div>
+                    <span class="media-loader-icon">✦</span>
+                </div>
+            `;
             parent.appendChild(overlay);
 
             const reveal = () => {
@@ -144,7 +148,6 @@ import MusicCloud from "../components/MusicCloud.astro";
         });
     }
 
-    // Run immediately after DOM is parsed without blocking paint
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", attachStylizedMediaLoaders, { once: true });
     } else {

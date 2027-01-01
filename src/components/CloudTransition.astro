@@ -1,0 +1,541 @@
+---
+---
+
+<!-- Full-Screen Multi-Layer Cloud Transition -->
+<div
+        id="cloud-transition-curtain"
+        data-cloud-style="dreamy"
+        aria-hidden="true"
+        class="cloud-curtain is-closed pointer-events-auto fixed inset-0 z-[90] overflow-hidden select-none"
+>
+    <!-- Sky / Paper Backdrop -->
+    <div class="cloud-backdrop absolute inset-0 bg-[#fff2f5]"></div>
+
+    <!-- =========================================================
+         LAYER 1: BACK MIST CLOUDS (Slowest parallax, softest)
+         ========================================================= -->
+    <div class="cloud-mover cloud-l1-left pointer-events-none absolute -top-[12%] -left-[14%] w-[78vw] max-w-[1150px] min-w-[460px]">
+        <div class="cloud-float cloud-float-a">
+            <svg viewBox="0 0 900 620" class="h-auto w-full overflow-visible">
+                <path
+                        class="cloud-fill-back"
+                        fill="#f5d8ea"
+                        d="M60,520 C10,520 -20,450 20,380 C-10,300 40,210 130,200 C150,105 245,50 350,80 C410,15 535,10 610,75 C705,55 805,125 815,220 C885,255 900,365 845,440 C820,495 760,530 690,525 Z"
+                />
+            </svg>
+        </div>
+    </div>
+
+    <div class="cloud-mover cloud-l1-right pointer-events-none absolute -right-[14%] -bottom-[14%] w-[80vw] max-w-[1180px] min-w-[460px]">
+        <div class="cloud-float cloud-float-b">
+            <svg viewBox="0 0 900 620" class="h-auto w-full overflow-visible">
+                <path
+                        class="cloud-fill-back"
+                        fill="#f5d8ea"
+                        d="M90,540 C20,535 -20,455 25,380 C15,285 95,215 190,220 C225,115 335,60 440,95 C515,25 655,30 720,115 C815,110 890,195 875,295 C915,365 885,480 805,525 C765,550 710,550 660,545 Z"
+                />
+            </svg>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         LAYER 2: MID-GROUND BILLOWS (Medium parallax, 4 corners)
+         ========================================================= -->
+    <!-- Top-Right Billow -->
+    <div class="cloud-mover cloud-l2-tr pointer-events-none absolute -top-[10%] -right-[10%] w-[68vw] max-w-[980px] min-w-[400px]">
+        <div class="cloud-float cloud-float-c">
+            <svg viewBox="0 0 820 540" class="h-auto w-full overflow-visible">
+                <path
+                        class="cloud-fill-mid"
+                        fill="#fce9f2"
+                        d="M80,450 C20,450 -10,375 35,310 C25,220 105,150 195,160 C230,70 340,25 435,65 C510,5 645,15 700,100 C785,105 835,195 805,285 C835,355 795,445 715,455 Z"
+                />
+            </svg>
+        </div>
+    </div>
+
+    <!-- Bottom-Left Billow -->
+    <div class="cloud-mover cloud-l2-bl pointer-events-none absolute -bottom-[12%] -left-[10%] w-[70vw] max-w-[1000px] min-w-[400px]">
+        <div class="cloud-float cloud-float-a">
+            <svg viewBox="0 0 820 540" class="h-auto w-full overflow-visible">
+                <path
+                        class="cloud-fill-mid"
+                        fill="#fce9f2"
+                        d="M70,470 C10,465 -15,385 30,320 C20,235 95,170 180,175 C215,85 325,35 425,75 C495,15 625,25 685,105 C770,105 825,190 800,285 C830,355 790,455 710,470 Z"
+                />
+            </svg>
+        </div>
+    </div>
+
+    <!-- Center-Top Soft Cushion -->
+    <div class="cloud-mover cloud-l2-top pointer-events-none absolute -top-[14%] left-1/2 w-[66vw] max-w-[920px] min-w-[380px] -translate-x-1/2">
+        <div class="cloud-float cloud-float-b">
+            <svg viewBox="0 0 820 460" class="h-auto w-full overflow-visible">
+                <path
+                        class="cloud-fill-mid"
+                        fill="#fce9f2"
+                        d="M95,385 C25,385 -10,315 35,255 C30,175 105,115 190,125 C235,45 350,15 440,55 C515,10 635,25 685,105 C765,110 820,190 795,275 C820,335 775,390 705,390 Z"
+                />
+            </svg>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         LAYER 3: FOREGROUND FLUFFY CLOUDS (Fastest, crispest)
+         ========================================================= -->
+    <!-- Foreground Left Puff -->
+    <div class="cloud-mover cloud-l3-left pointer-events-none absolute top-1/2 -left-[10%] w-[64vw] max-w-[900px] min-w-[380px] -translate-y-1/2">
+        <div class="cloud-float cloud-float-c">
+            <svg viewBox="0 0 780 540" class="h-auto w-full overflow-visible">
+                <path
+                        class="cloud-fill-front"
+                        fill="#ffffff"
+                        d="M80,455 C20,455 -15,385 30,320 C10,235 80,155 170,160 C205,70 315,20 415,65 C485,15 605,30 655,115 C740,125 790,210 760,300 C790,370 740,455 660,455 Z"
+                />
+            </svg>
+        </div>
+    </div>
+
+    <!-- Foreground Right Puff -->
+    <div class="cloud-mover cloud-l3-right pointer-events-none absolute top-1/2 -right-[10%] w-[64vw] max-w-[900px] min-w-[380px] -translate-y-1/2">
+        <div class="cloud-float cloud-float-a">
+            <svg viewBox="0 0 780 540" class="h-auto w-full overflow-visible">
+                <path
+                        class="cloud-fill-front"
+                        fill="#ffffff"
+                        d="M95,460 C25,455 -10,380 35,315 C20,230 95,155 185,160 C225,65 340,20 435,70 C505,15 630,35 675,125 C755,135 795,220 760,305 C785,375 735,460 655,460 Z"
+                />
+            </svg>
+        </div>
+    </div>
+
+    <!-- Foreground Center-Bottom Puff (seals center seam cleanly) -->
+    <div class="cloud-mover cloud-l3-bottom pointer-events-none absolute -bottom-[14%] left-1/2 w-[68vw] max-w-[940px] min-w-[400px] -translate-x-1/2">
+        <div class="cloud-float cloud-float-b">
+            <svg viewBox="0 0 820 480" class="h-auto w-full overflow-visible">
+                <path
+                        class="cloud-fill-front"
+                        fill="#ffffff"
+                        d="M85,420 C20,415 -10,340 35,280 C30,195 105,135 195,145 C235,55 345,20 440,65 C515,15 640,35 690,120 C770,125 820,205 795,295 C820,360 770,425 695,425 Z"
+                />
+            </svg>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         LAYER 4: SMALL ACCENT WISPS (Quick playful floaters)
+         ========================================================= -->
+    <div class="cloud-mover cloud-l4-left pointer-events-none absolute top-[22%] left-[18%] w-[24vw] max-w-[320px] min-w-[170px]">
+        <div class="cloud-float cloud-float-fast">
+            <svg viewBox="0 0 360 200" class="h-auto w-full overflow-visible">
+                <path
+                        class="cloud-fill-accent"
+                        fill="#ffffff"
+                        d="M55,165 C18,165 0,132 22,104 C20,66 56,38 96,46 C118,12 174,6 206,36 C244,24 290,48 296,88 C332,96 346,136 320,160 C308,170 290,170 272,168 Z"
+                />
+            </svg>
+        </div>
+    </div>
+
+    <div class="cloud-mover cloud-l4-right pointer-events-none absolute right-[18%] bottom-[22%] w-[26vw] max-w-[340px] min-w-[180px]">
+        <div class="cloud-float cloud-float-fast-alt">
+            <svg viewBox="0 0 360 200" class="h-auto w-full overflow-visible">
+                <path
+                        class="cloud-fill-accent"
+                        fill="#ffffff"
+                        d="M55,165 C18,165 0,132 22,104 C20,66 56,38 96,46 C118,12 174,6 206,36 C244,24 290,48 296,88 C332,96 346,136 320,160 C308,170 290,170 272,168 Z"
+                />
+            </svg>
+        </div>
+    </div>
+
+    <!-- Center Floating Emblem -->
+    <div class="cloud-center-emblem pointer-events-none absolute inset-0 flex items-center justify-center">
+        <div class="cloud-emblem-float">
+            <div class="cloud-emblem-pill flex items-center gap-2.5 rounded-full border-2 border-white bg-white/95 px-6 py-2.5 text-xs font-extrabold tracking-widest text-[#6a30d2] uppercase shadow-lg">
+                <span class="text-base">☁</span>
+                <span id="cloud-transition-label">Welcome</span>
+                <span class="text-base">✦</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style is:global>
+    /* Site Zoom-Out -> Zoom-In Stage */
+    .site-stage {
+        transform: scale(1);
+        opacity: 1;
+        transform-origin: center top;
+        transition:
+                transform 1350ms cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 900ms ease;
+        will-change: transform, opacity;
+    }
+
+    .site-stage.is-zoomed-out {
+        transform: scale(0.9);
+        opacity: 0.3;
+    }
+
+    /* Backdrop Fade */
+    .cloud-backdrop {
+        opacity: 1;
+        transition: opacity 900ms ease;
+    }
+
+    .cloud-curtain.is-parting .cloud-backdrop {
+        opacity: 0;
+    }
+
+    /* Gentle Continuous Floating (runs while waiting & during glide) */
+    .cloud-float {
+        will-change: transform;
+    }
+
+    .cloud-float-a {
+        animation: cloud-bob-a 4.2s ease-in-out infinite;
+    }
+    .cloud-float-b {
+        animation: cloud-bob-b 4.8s ease-in-out infinite;
+    }
+    .cloud-float-c {
+        animation: cloud-bob-c 3.9s ease-in-out infinite;
+    }
+    .cloud-float-fast {
+        animation: cloud-bob-a 3.1s ease-in-out infinite;
+    }
+    .cloud-float-fast-alt {
+        animation: cloud-bob-b 3.4s ease-in-out infinite;
+    }
+    .cloud-emblem-float {
+        animation: cloud-bob-c 2.8s ease-in-out infinite;
+    }
+
+    @keyframes cloud-bob-a {
+        0%, 100% {
+            transform: translate3d(0px, 0px, 0) scale(1);
+        }
+        50% {
+            transform: translate3d(12px, -14px, 0) scale(1.02);
+        }
+    }
+
+    @keyframes cloud-bob-b {
+        0%, 100% {
+            transform: translate3d(0px, 0px, 0) scale(1);
+        }
+        50% {
+            transform: translate3d(-14px, 11px, 0) scale(1.015);
+        }
+    }
+
+    @keyframes cloud-bob-c {
+        0%, 100% {
+            transform: translate3d(0px, 0px, 0);
+        }
+        50% {
+            transform: translate3d(8px, -10px, 0);
+        }
+    }
+
+    /* Parallax Parting Transitions (different speeds per layer) */
+    .cloud-mover {
+        will-change: transform, opacity;
+        opacity: 1;
+    }
+
+    /* Parting speeds */
+    .cloud-curtain.is-parting .cloud-l1-left,
+    .cloud-curtain.is-parting .cloud-l1-right {
+        transition: transform 1350ms cubic-bezier(0.55, 0, 0.25, 1), opacity 1100ms ease 200ms;
+    }
+    .cloud-curtain.is-parting .cloud-l2-tr,
+    .cloud-curtain.is-parting .cloud-l2-bl,
+    .cloud-curtain.is-parting .cloud-l2-top {
+        transition: transform 1200ms cubic-bezier(0.58, 0, 0.25, 1), opacity 1000ms ease 150ms;
+    }
+    .cloud-curtain.is-parting .cloud-l3-left,
+    .cloud-curtain.is-parting .cloud-l3-right,
+    .cloud-curtain.is-parting .cloud-l3-bottom {
+        transition: transform 1050ms cubic-bezier(0.62, 0, 0.28, 1), opacity 900ms ease 100ms;
+    }
+    .cloud-curtain.is-parting .cloud-l4-left,
+    .cloud-curtain.is-parting .cloud-l4-right {
+        transition: transform 900ms cubic-bezier(0.65, 0, 0.3, 1), opacity 750ms ease;
+    }
+
+    /* Closing speeds (when switching modes) */
+    .cloud-curtain.is-closing .cloud-mover {
+        transition: transform 620ms cubic-bezier(0.28, 0, 0.2, 1), opacity 420ms ease;
+    }
+
+    /* CLOSED / COVERING POSITIONS */
+    .cloud-curtain.is-closed .cloud-mover,
+    .cloud-curtain.is-closing .cloud-mover {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* PARTED POSITIONS (radial outward drift like flying through clouds) */
+    .cloud-curtain.is-parting .cloud-l1-left {
+        transform: translate3d(-115%, -35%, 0) scale(1.12);
+        opacity: 0;
+    }
+    .cloud-curtain.is-parting .cloud-l1-right {
+        transform: translate3d(115%, 35%, 0) scale(1.12);
+        opacity: 0;
+    }
+    .cloud-curtain.is-parting .cloud-l2-tr {
+        transform: translate3d(115%, -45%, 0) scale(1.1);
+        opacity: 0;
+    }
+    .cloud-curtain.is-parting .cloud-l2-bl {
+        transform: translate3d(-115%, 45%, 0) scale(1.1);
+        opacity: 0;
+    }
+    .cloud-curtain.is-parting .cloud-l2-top {
+        transform: translate3d(0, -135%, 0) scale(1.08);
+        opacity: 0;
+    }
+    .cloud-curtain.is-parting .cloud-l3-left {
+        transform: translate3d(-125%, -8%, 0) scale(1.15);
+        opacity: 0;
+    }
+    .cloud-curtain.is-parting .cloud-l3-right {
+        transform: translate3d(125%, 8%, 0) scale(1.15);
+        opacity: 0;
+    }
+    .cloud-curtain.is-parting .cloud-l3-bottom {
+        transform: translate3d(0, 140%, 0) scale(1.15);
+        opacity: 0;
+    }
+    .cloud-curtain.is-parting .cloud-l4-left {
+        transform: translate3d(-220%, -70%, 0) scale(1.25);
+        opacity: 0;
+    }
+    .cloud-curtain.is-parting .cloud-l4-right {
+        transform: translate3d(220%, 70%, 0) scale(1.25);
+        opacity: 0;
+    }
+
+    /* Center Emblem Fade */
+    .cloud-center-emblem {
+        opacity: 1;
+        transform: scale(1);
+        transition: opacity 420ms ease, transform 520ms ease;
+    }
+
+    .cloud-curtain.is-parting .cloud-center-emblem {
+        opacity: 0;
+        transform: scale(1.1);
+    }
+
+    /* ============================================
+       DREAMY MODE CLOUDS
+       ============================================ */
+    .cloud-curtain[data-cloud-style="dreamy"] .cloud-backdrop {
+        background: linear-gradient(135deg, #ffeef4 0%, #f5eeff 50%, #fff6f0 100%);
+    }
+
+    .cloud-curtain[data-cloud-style="dreamy"] .cloud-fill-back {
+        fill: #efd9f8;
+        stroke: none;
+        filter: drop-shadow(0 16px 32px rgba(106, 48, 210, 0.14));
+    }
+
+    .cloud-curtain[data-cloud-style="dreamy"] .cloud-fill-mid {
+        fill: #fde6ef;
+        stroke: none;
+        filter: drop-shadow(0 12px 24px rgba(244, 63, 94, 0.12));
+    }
+
+    .cloud-curtain[data-cloud-style="dreamy"] .cloud-fill-front {
+        fill: #ffffff;
+        stroke: none;
+        filter: drop-shadow(0 14px 28px rgba(106, 48, 210, 0.15));
+    }
+
+    .cloud-curtain[data-cloud-style="dreamy"] .cloud-fill-accent {
+        fill: #fffbfd;
+        stroke: none;
+        filter: drop-shadow(0 8px 18px rgba(244, 63, 94, 0.16));
+    }
+
+    .cloud-curtain[data-cloud-style="dreamy"] .cloud-emblem-pill {
+        background: rgba(255, 255, 255, 0.94);
+        border: 2px solid #ffffff;
+        color: #6a30d2;
+        box-shadow: 0 12px 32px rgba(106, 48, 210, 0.2);
+    }
+
+    /* ============================================
+       SKETCH MODE CLOUDS (handdrawn)
+       ============================================ */
+    .cloud-curtain[data-cloud-style="handdrawn"] .cloud-backdrop {
+        background: repeating-linear-gradient(
+                -45deg,
+                #fffaf5,
+                #fffaf5 14px,
+                #f5ede4 14px,
+                #f5ede4 28px
+        );
+    }
+
+    .cloud-curtain[data-cloud-style="handdrawn"] .cloud-fill-back {
+        fill: #efe4ff;
+        stroke: #2a143b;
+        stroke-width: 5;
+        stroke-dasharray: 14 10;
+        stroke-linecap: round;
+    }
+
+    .cloud-curtain[data-cloud-style="handdrawn"] .cloud-fill-mid {
+        fill: #fff1eb;
+        stroke: #2a143b;
+        stroke-width: 5.5;
+        stroke-linejoin: round;
+        filter: drop-shadow(6px 6px 0px rgba(106, 48, 210, 0.18));
+    }
+
+    .cloud-curtain[data-cloud-style="handdrawn"] .cloud-fill-front {
+        fill: #fffaf5;
+        stroke: #2a143b;
+        stroke-width: 6.5;
+        stroke-linejoin: round;
+        filter: drop-shadow(8px 8px 0px rgba(42, 20, 59, 0.22));
+    }
+
+    .cloud-curtain[data-cloud-style="handdrawn"] .cloud-fill-accent {
+        fill: #ffffff;
+        stroke: #2a143b;
+        stroke-width: 5;
+        stroke-linejoin: round;
+        filter: drop-shadow(5px 5px 0px #eac7c3);
+    }
+
+    .cloud-curtain[data-cloud-style="handdrawn"] .cloud-emblem-pill {
+        background: #fffaf5;
+        border: 2.5px solid #2a143b;
+        color: #1a1a1a;
+        box-shadow: 4px 4px 0px #6a30d2;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .cloud-float,
+        .cloud-emblem-float {
+            animation: none !important;
+        }
+        .site-stage,
+        .cloud-mover,
+        .cloud-backdrop,
+        .cloud-center-emblem {
+            transition-duration: 150ms !important;
+        }
+    }
+</style>
+
+<script>
+    declare global {
+        interface Window {
+            transitionThemeWithClouds?: (
+                targetTheme: "dreamy" | "handdrawn",
+                applyThemeFn: () => void
+            ) => void;
+        }
+    }
+
+    const curtain = document.getElementById("cloud-transition-curtain");
+    const labelEl = document.getElementById("cloud-transition-label");
+    const stage = document.getElementById("site-stage");
+
+    let isTransitioning = false;
+
+    // Timing knobs (ms)
+    const INITIAL_FLOAT_HOLD_MS = 950; // Wait & float before parting on page open
+    const PART_DURATION_MS = 1400;     // Time for all 4 layers to clear the screen
+    const CLOSE_DURATION_MS = 640;     // Time for target-mode clouds to roll in
+    const SWITCH_HOLD_MS = 260;        // Brief float while covered during mode switch
+
+    function getCurrentTheme(): "dreamy" | "handdrawn" {
+        return document.documentElement.getAttribute("data-theme") === "handdrawn"
+            ? "handdrawn"
+            : "dreamy";
+    }
+
+    function hideCurtain() {
+        if (!curtain) return;
+        curtain.style.display = "none";
+        curtain.style.pointerEvents = "none";
+    }
+
+    function showCurtain() {
+        if (!curtain) return;
+        curtain.style.display = "block";
+        curtain.style.pointerEvents = "auto";
+    }
+
+    // 1. INITIAL WELCOME ANIMATION (Float gently -> part outward -> site zooms in)
+    function runWelcomeReveal() {
+        if (!curtain) return;
+        curtain.setAttribute("data-cloud-style", getCurrentTheme());
+        if (labelEl) labelEl.textContent = "Welcome";
+
+        requestAnimationFrame(() => {
+            window.setTimeout(() => {
+                curtain.classList.remove("is-closed");
+                curtain.classList.add("is-parting");
+                stage?.classList.remove("is-zoomed-out");
+
+                window.setTimeout(hideCurtain, PART_DURATION_MS);
+            }, INITIAL_FLOAT_HOLD_MS);
+        });
+    }
+
+    // 2. MODE SWITCH TRANSITION (Target clouds roll in -> float briefly -> swap -> part)
+    window.transitionThemeWithClouds = (
+        targetTheme: "dreamy" | "handdrawn",
+        applyThemeFn: () => void
+    ) => {
+        if (!curtain || isTransitioning) {
+            applyThemeFn();
+            return;
+        }
+
+        isTransitioning = true;
+        curtain.setAttribute("data-cloud-style", targetTheme);
+        if (labelEl) {
+            labelEl.textContent = targetTheme === "handdrawn" ? "Sketch Mode" : "Dreamy Mode";
+        }
+
+        showCurtain();
+        curtain.classList.remove("is-closed", "is-closing");
+        curtain.classList.add("is-parting");
+        void curtain.offsetWidth; // force reflow so clouds start off-screen
+
+        curtain.classList.remove("is-parting");
+        curtain.classList.add("is-closing");
+        stage?.classList.add("is-zoomed-out");
+
+        window.setTimeout(() => {
+            applyThemeFn();
+
+            window.setTimeout(() => {
+                curtain.classList.remove("is-closing");
+                curtain.classList.add("is-parting");
+                stage?.classList.remove("is-zoomed-out");
+
+                window.setTimeout(() => {
+                    hideCurtain();
+                    isTransitioning = false;
+                }, PART_DURATION_MS);
+            }, SWITCH_HOLD_MS);
+        }, CLOSE_DURATION_MS);
+    };
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", runWelcomeReveal, { once: true });
+    } else {
+        runWelcomeReveal();
+    }
+</script>
