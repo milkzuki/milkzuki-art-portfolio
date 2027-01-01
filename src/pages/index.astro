@@ -4,6 +4,7 @@ import "../styles/dreamy.css";
 import "../styles/sketch.css";
 import about from "../data/about.json";
 import CloudTransition from "../components/CloudTransition.astro";
+import SideCloudRails from "../components/SideCloudRails.astro";
 import Background from "../components/Background.astro";
 import Navbar from "../components/Navbar.astro";
 import WelcomeNews from "../components/WelcomeNews.astro";
@@ -52,6 +53,7 @@ import MusicCloud from "../components/MusicCloud.astro";
 <!-- Full-screen Cloud Curtain (outside #site-stage) -->
 <CloudTransition />
 <Background />
+<SideCloudRails />
 
 <!-- Main Stage: Zooms in from 92% -> 100% as clouds part -->
 <div id="site-stage" class="site-stage is-zoomed-out">

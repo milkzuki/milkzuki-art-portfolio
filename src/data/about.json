@@ -64,5 +64,87 @@
       "name": "Bluesky",
       "url": "https://bsky.app/profile/milkzuki.bsky.social"
     }
+  ],
+  "sideCharacters": [
+    {
+      "name": "Chibi",
+      "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798798740/loaf87.png",
+      "side": "left",
+      "action": "hop",
+      "size": 78,
+      "flip": false
+    },
+    {
+      "name": "Chibi",
+      "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798798740/loaf87.png",
+      "side": "right",
+      "action": "bounce",
+      "size": 82,
+      "flip": true
+    },
+    {
+      "name": "Chibi",
+      "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798798740/loaf87.png",
+      "side": "left",
+      "action": "hop",
+      "size": 78,
+      "flip": false
+    },
+    {
+      "name": "Chibi",
+      "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798798740/loaf87.png",
+      "side": "right",
+      "action": "bounce",
+      "size": 82,
+      "flip": true
+    },
+    {
+      "name": "Chibi",
+      "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798798740/loaf87.png",
+      "side": "left",
+      "action": "hop",
+      "size": 78,
+      "flip": false
+    },
+    {
+      "name": "Chibi",
+      "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798798740/loaf87.png",
+      "side": "right",
+      "action": "bounce",
+      "size": 82,
+      "flip": true
+    },
+    {
+      "name": "Chibi",
+      "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798798740/loaf87.png",
+      "side": "left",
+      "action": "hop",
+      "size": 78,
+      "flip": false
+    },
+    {
+      "name": "Chibi",
+      "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798798740/loaf87.png",
+      "side": "right",
+      "action": "bounce",
+      "size": 82,
+      "flip": true
+    },
+    {
+      "name": "Chibi",
+      "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798798740/loaf87.png",
+      "side": "left",
+      "action": "hop",
+      "size": 78,
+      "flip": false
+    },
+    {
+      "name": "Chibi",
+      "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798798740/loaf87.png",
+      "side": "right",
+      "action": "bounce",
+      "size": 82,
+      "flip": true
+    }
   ]
 }

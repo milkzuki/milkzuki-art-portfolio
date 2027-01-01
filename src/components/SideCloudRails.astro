@@ -1,0 +1,399 @@
+---
+import about from "../data/about.json";
+
+interface SideCharacter {
+    name?: string;
+    imageUrl: string;
+    side?: "left" | "right";
+    action?: "hop" | "wobble" | "bounce";
+    size?: number;
+    flip?: boolean;
+}
+
+const rawChars: SideCharacter[] = Array.isArray(about.sideCharacters)
+    ? about.sideCharacters.filter((c: any) => c?.imageUrl)
+    : [];
+
+const leftChars = rawChars.filter((c) => (c.side || "left") === "left");
+const rightChars = rawChars.filter((c) => c.side === "right");
+
+// Preset cloud-puff perch coordinates (top % along the 100vh tile, horizontal offset px)
+const LEFT_SLOTS = [
+    { top: 14, offset: 18, delay: "0s" },
+    { top: 47, offset: 34, delay: "-1.4s" },
+    { top: 79, offset: 16, delay: "-2.7s" },
+];
+
+const RIGHT_SLOTS = [
+    { top: 20, offset: 22, delay: "-0.8s" },
+    { top: 54, offset: 32, delay: "-2.1s" },
+    { top: 84, offset: 18, delay: "-3.3s" },
+];
+---
+
+<!-- Desktop-Only Continuous Scrolling Side Cloud Rails -->
+<div
+        class="side-cloud-rails pointer-events-none fixed inset-0 z-[1] hidden overflow-hidden select-none xl:block"
+        aria-hidden="true"
+>
+    <!-- ==================== LEFT CLOUD RAIL ==================== -->
+    <div class="side-rail side-rail-left absolute inset-y-0 left-0 w-[165px] 2xl:w-[215px]">
+        <div class="side-cloud-track side-scroll-up">
+            {[0, 1].map((dup) => (
+                    <div class="side-cloud-tile relative h-screen min-h-[760px] w-full">
+                        <!-- Back Soft Cloud Column -->
+                        <svg
+                                viewBox="0 0 220 900"
+                                preserveAspectRatio="none"
+                                class="absolute inset-0 h-full w-full overflow-visible"
+                        >
+                            <path
+                                    class="rail-cloud-back"
+                                    fill="#f3dff8"
+                                    d="M-20,0 L125,0 C175,45 180,125 135,180 C195,235 200,340 140,405 C195,465 185,575 130,635 C185,695 175,805 125,900 L-20,900 Z"
+                            />
+                            <path
+                                    class="rail-cloud-front"
+                                    fill="#ffffff"
+                                    d="M-20,0 L92,0 C145,55 148,140 104,195 C162,250 165,355 108,415 C162,475 155,585 100,645 C155,705 148,815 92,900 L-20,900 Z"
+                            />
+                        </svg>
+
+                        <!-- Characters Running & Jumping on Left Clouds -->
+                        {leftChars.map((char, idx) => {
+                            const slot = LEFT_SLOTS[idx % LEFT_SLOTS.length];
+                            const size = char.size || 76;
+                            const action = char.action || "hop";
+                            return (
+                                    <div
+                                            class={`char-perch char-patrol-${action}`}
+                                            style={`top: ${slot.top}%; left: ${slot.offset}px; animation-delay: ${slot.delay};`}
+                                    >
+                                        <div class={`char-jump-${action}`} style={`animation-delay: ${slot.delay};`}>
+                                            <div class={`char-wobble-${action}`} style={`animation-delay: ${slot.delay};`}>
+                                                <img
+                                                        src={char.imageUrl}
+                                                        alt={dup === 0 ? char.name || "" : ""}
+                                                        loading="lazy"
+                                                        decoding="async"
+                                                        data-no-loader="true"
+                                                        style={`width: ${size}px; height: auto; ${char.flip ? "transform: scaleX(-1);" : ""}`}
+                                                        class="char-sprite block object-contain"
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
+                            );
+                        })}
+                    </div>
+            ))}
+        </div>
+    </div>
+
+    <!-- ==================== RIGHT CLOUD RAIL ==================== -->
+    <div class="side-rail side-rail-right absolute inset-y-0 right-0 w-[165px] 2xl:w-[215px]">
+        <div class="side-cloud-track side-scroll-down">
+            {[0, 1].map((dup) => (
+                    <div class="side-cloud-tile relative h-screen min-h-[760px] w-full">
+                        <!-- Back Soft Cloud Column -->
+                        <svg
+                                viewBox="0 0 220 900"
+                                preserveAspectRatio="none"
+                                class="absolute inset-0 h-full w-full overflow-visible"
+                        >
+                            <path
+                                    class="rail-cloud-back"
+                                    fill="#f3dff8"
+                                    d="M240,0 L95,0 C45,45 40,125 85,180 C25,235 20,340 80,405 C25,465 35,575 90,635 C35,695 45,805 95,900 L240,900 Z"
+                            />
+                            <path
+                                    class="rail-cloud-front"
+                                    fill="#ffffff"
+                                    d="M240,0 L128,0 C75,55 72,140 116,195 C58,250 55,355 112,415 C58,475 65,585 120,645 C65,705 72,815 128,900 L240,900 Z"
+                            />
+                        </svg>
+
+                        <!-- Characters Running & Jumping on Right Clouds -->
+                        {rightChars.map((char, idx) => {
+                            const slot = RIGHT_SLOTS[idx % RIGHT_SLOTS.length];
+                            const size = char.size || 76;
+                            const action = char.action || "hop";
+                            return (
+                                    <div
+                                            class={`char-perch char-patrol-${action}`}
+                                            style={`top: ${slot.top}%; right: ${slot.offset}px; animation-delay: ${slot.delay};`}
+                                    >
+                                        <div class={`char-jump-${action}`} style={`animation-delay: ${slot.delay};`}>
+                                            <div class={`char-wobble-${action}`} style={`animation-delay: ${slot.delay};`}>
+                                                <img
+                                                        src={char.imageUrl}
+                                                        alt={dup === 0 ? char.name || "" : ""}
+                                                        loading="lazy"
+                                                        decoding="async"
+                                                        data-no-loader="true"
+                                                        style={`width: ${size}px; height: auto; ${char.flip ? "transform: scaleX(-1);" : ""}`}
+                                                        class="char-sprite block object-contain"
+                                                />
+                                            </div>
+                                        </div>
+                                    </div>
+                            );
+                        })}
+                    </div>
+            ))}
+        </div>
+    </div>
+</div>
+
+<style is:global>
+    /* Hard-disable on mobile/tablet screens */
+    @media (max-width: 1279px) {
+        .side-cloud-rails {
+            display: none !important;
+        }
+    }
+
+    /* Continuous Seamless Vertical Scrolling */
+    .side-cloud-track {
+        display: flex;
+        flex-direction: column;
+        will-change: transform;
+    }
+
+    .side-scroll-up {
+        animation: rail-scroll-up 26s linear infinite;
+    }
+
+    .side-scroll-down {
+        animation: rail-scroll-down 30s linear infinite;
+    }
+
+    @keyframes rail-scroll-up {
+        0% {
+            transform: translate3d(0, 0, 0);
+        }
+        100% {
+            transform: translate3d(0, -50%, 0);
+        }
+    }
+
+    @keyframes rail-scroll-down {
+        0% {
+            transform: translate3d(0, -50%, 0);
+        }
+        100% {
+            transform: translate3d(0, 0, 0);
+        }
+    }
+
+    /* =========================================================
+       CHARACTER ANIMATIONS (Bottom-Center Pivot: 50% 100%)
+       ========================================================= */
+    .char-perch {
+        position: absolute;
+        z-index: 2;
+        will-change: transform;
+    }
+
+    .char-wobble-hop,
+    .char-wobble-wobble,
+    .char-wobble-bounce {
+        transform-origin: 50% 100%;
+        will-change: transform;
+    }
+
+    .char-sprite {
+        filter: drop-shadow(0 6px 10px rgba(106, 48, 210, 0.18));
+    }
+
+    /* 1. Running & Jumping ("hop") */
+    .char-patrol-hop {
+        animation: char-scurry 5.6s ease-in-out infinite;
+    }
+    .char-jump-hop {
+        animation: char-hop-y 1.35s ease-in-out infinite;
+    }
+    .char-wobble-hop {
+        animation: char-squash-wobble 1.35s ease-in-out infinite;
+    }
+
+    /* 2. Playful Wobble ("wobble") */
+    .char-patrol-wobble {
+        animation: char-scurry-soft 6.4s ease-in-out infinite;
+    }
+    .char-jump-wobble {
+        animation: char-mini-bob 2s ease-in-out infinite;
+    }
+    .char-wobble-wobble {
+        animation: char-sway-wobble 1.8s ease-in-out infinite;
+    }
+
+    /* 3. High Joyful Bounce ("bounce") */
+    .char-patrol-bounce {
+        animation: char-scurry 6.2s ease-in-out infinite;
+    }
+    .char-jump-bounce {
+        animation: char-big-jump 1.6s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+    }
+    .char-wobble-bounce {
+        animation: char-big-squash 1.6s ease-in-out infinite;
+    }
+
+    @keyframes char-scurry {
+        0%, 100% {
+            transform: translate3d(0px, 0, 0);
+        }
+        50% {
+            transform: translate3d(26px, 0, 0);
+        }
+    }
+
+    @keyframes char-scurry-soft {
+        0%, 100% {
+            transform: translate3d(0px, 0, 0);
+        }
+        50% {
+            transform: translate3d(16px, 0, 0);
+        }
+    }
+
+    @keyframes char-hop-y {
+        0%, 100% {
+            transform: translate3d(0, 0, 0);
+        }
+        22% {
+            transform: translate3d(0, 2px, 0);
+        }
+        50% {
+            transform: translate3d(0, -24px, 0);
+        }
+        78% {
+            transform: translate3d(0, 2px, 0);
+        }
+    }
+
+    @keyframes char-squash-wobble {
+        0%, 100% {
+            transform: scale(1, 1) rotate(-4deg);
+        }
+        20% {
+            transform: scale(1.13, 0.86) rotate(-7deg);
+        }
+        45% {
+            transform: scale(0.92, 1.1) rotate(6deg);
+        }
+        72% {
+            transform: scale(1.1, 0.89) rotate(4deg);
+        }
+    }
+
+    @keyframes char-mini-bob {
+        0%, 100% {
+            transform: translate3d(0, 0, 0);
+        }
+        50% {
+            transform: translate3d(0, -8px, 0);
+        }
+    }
+
+    @keyframes char-sway-wobble {
+        0%, 100% {
+            transform: rotate(-9deg) scale(1.04, 0.96);
+        }
+        25% {
+            transform: rotate(0deg) scale(0.96, 1.05);
+        }
+        50% {
+            transform: rotate(9deg) scale(1.04, 0.96);
+        }
+        75% {
+            transform: rotate(0deg) scale(0.96, 1.05);
+        }
+    }
+
+    @keyframes char-big-jump {
+        0%, 100% {
+            transform: translate3d(0, 0, 0);
+        }
+        18% {
+            transform: translate3d(0, 3px, 0);
+        }
+        50% {
+            transform: translate3d(0, -34px, 0);
+        }
+        82% {
+            transform: translate3d(0, 3px, 0);
+        }
+    }
+
+    @keyframes char-big-squash {
+        0%, 100% {
+            transform: scale(1, 1) rotate(0deg);
+        }
+        18% {
+            transform: scale(1.18, 0.82) rotate(-5deg);
+        }
+        42% {
+            transform: scale(0.88, 1.14) rotate(7deg);
+        }
+        65% {
+            transform: scale(0.95, 1.06) rotate(-6deg);
+        }
+        84% {
+            transform: scale(1.14, 0.86) rotate(3deg);
+        }
+    }
+
+    /* =========================================================
+       THEME STYLES (DREAMY vs SKETCH)
+       ========================================================= */
+    .rail-cloud-back {
+        fill: #f3ddf7;
+        fill-opacity: 0.72;
+        filter: drop-shadow(0 8px 18px rgba(106, 48, 210, 0.1));
+    }
+
+    .rail-cloud-front {
+        fill: #ffffff;
+        fill-opacity: 0.9;
+        filter: drop-shadow(0 6px 14px rgba(244, 63, 94, 0.1));
+    }
+
+    /* Sketch Mode */
+    html[data-theme="handdrawn"] .rail-cloud-back {
+        fill: #efe4ff !important;
+        fill-opacity: 0.9 !important;
+        stroke: #2a143b;
+        stroke-width: 3;
+        stroke-dasharray: 10 8;
+        filter: none !important;
+    }
+
+    html[data-theme="handdrawn"] .rail-cloud-front {
+        fill: #fffaf5 !important;
+        fill-opacity: 1 !important;
+        stroke: #2a143b;
+        stroke-width: 3.5;
+        stroke-linejoin: round;
+        filter: drop-shadow(4px 4px 0px rgba(42, 20, 59, 0.18)) !important;
+    }
+
+    html[data-theme="handdrawn"] .char-sprite {
+        filter: drop-shadow(3px 3px 0px rgba(42, 20, 59, 0.28)) !important;
+    }
+
+    /* Respect Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+        .side-scroll-up,
+        .side-scroll-down,
+        .char-perch,
+        .char-jump-hop,
+        .char-wobble-hop,
+        .char-jump-wobble,
+        .char-wobble-wobble,
+        .char-jump-bounce,
+        .char-wobble-bounce {
+            animation: none !important;
+        }
+    }
+</style>

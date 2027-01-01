@@ -94,6 +94,44 @@ content:
           - name: url
             label: "Profile URL"
             type: string
+      - name: sideCharacters
+        label: "Side Cloud Characters (Desktop Only)"
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: "Character Name (Optional)"
+            type: string
+          - name: imageUrl
+            label: "Transparent PNG or GIF URL (Cloudinary)"
+            type: string
+            required: true
+          - name: side
+            label: "Side"
+            type: select
+            options:
+              values:
+                - value: left
+                  label: "Left Cloud Rail"
+                - value: right
+                  label: "Right Cloud Rail"
+          - name: action
+            label: "Animation Style"
+            type: select
+            options:
+              values:
+                - value: hop
+                  label: "Running & Jumping"
+                - value: wobble
+                  label: "Playful Wobble"
+                - value: bounce
+                  label: "High Joyful Bounce"
+          - name: size
+            label: "Size in px (Default: 76)"
+            type: number
+          - name: flip
+            label: "Flip Horizontally"
+            type: boolean
 
   - name: artworks
     label: "Art Showcase"
