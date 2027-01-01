@@ -1,0 +1,371 @@
+---
+---
+
+<script>
+    (() => {
+        const prefersReducedMotion = () =>
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        let lastDirection: "left" | "right" | "up" = "up";
+        const groupLastIndex = new WeakMap<Element, number>();
+
+        const ANIM_CLASSES = [
+            "tab-fx-enter-up",
+            "tab-fx-enter-left",
+            "tab-fx-enter-right",
+            "tab-fx-card-in",
+            "tab-fx-swap",
+            "tab-fx-pill-pop",
+        ];
+
+        function runAnimation(el: HTMLElement, animClass: string, delayMs = 0) {
+            if (prefersReducedMotion()) return;
+
+            el.classList.remove(...ANIM_CLASSES);
+            el.style.animationDelay = delayMs > 0 ? `${delayMs}ms` : "";
+
+            // Force reflow so rapid switching always replays
+            void el.offsetWidth;
+
+            el.classList.add(animClass);
+
+            const cleanup = () => {
+                el.classList.remove(animClass);
+                el.style.animationDelay = "";
+            };
+
+            el.addEventListener("animationend", cleanup, {once: true});
+            window.setTimeout(cleanup, 750 + delayMs);
+        }
+
+        function computeDirection(clickedBtn: HTMLElement) {
+            const group =
+                clickedBtn.closest("[role='tablist']") ||
+                clickedBtn.closest("nav") ||
+                clickedBtn.parentElement;
+
+            if (!group) {
+                lastDirection = "up";
+                return;
+            }
+
+            const siblings = Array.from(
+                group.querySelectorAll<HTMLElement>(
+                    "[role='tab'], [data-tab-target], [data-tab], [data-section], .filter-btn, .queue-filter-btn, .oc-form-pill, .calc-base-btn"
+                )
+            ).filter((el) => !el.classList.contains("hidden") && !el.hidden);
+
+            const idx = siblings.indexOf(clickedBtn);
+            if (idx === -1) {
+                lastDirection = "up";
+                return;
+            }
+
+            const prevIdx = groupLastIndex.get(group);
+            groupLastIndex.set(group, idx);
+
+            if (prevIdx === undefined || prevIdx === idx) {
+                lastDirection = "up";
+            } else {
+                lastDirection = idx > prevIdx ? "right" : "left";
+            }
+        }
+
+        function isElementHidden(el: HTMLElement): boolean {
+            return (
+                el.hidden ||
+                el.classList.contains("hidden") ||
+                el.style.display === "none"
+            );
+        }
+
+        // Track visibility state of every tab panel so we catch class, hidden-attr, AND style changes
+        const PANEL_SELECTOR = "[data-tab-panel], [role='tabpanel'], [data-tab-animate]";
+        const wasHiddenMap = new WeakMap<HTMLElement, boolean>();
+
+        function syncAllPanels(animateNewlyVisible: boolean) {
+            const panels = document.querySelectorAll<HTMLElement>(PANEL_SELECTOR);
+            const animClass =
+                lastDirection === "right"
+                    ? "tab-fx-enter-right"
+                    : lastDirection === "left"
+                        ? "tab-fx-enter-left"
+                        : "tab-fx-enter-up";
+
+            panels.forEach((panel) => {
+                const nowHidden = isElementHidden(panel);
+                const prevHidden = wasHiddenMap.get(panel);
+                wasHiddenMap.set(panel, nowHidden);
+
+                if (animateNewlyVisible && prevHidden === true && !nowHidden) {
+                    runAnimation(panel, animClass);
+                }
+            });
+        }
+
+        // Record initial visibility
+        syncAllPanels(false);
+
+        // 1. Detect tab clicks
+        document.addEventListener(
+            "click",
+            (e) => {
+                if (prefersReducedMotion()) return;
+                const target = e.target as HTMLElement | null;
+                if (!target) return;
+
+                const tabBtn = target.closest<HTMLElement>(
+                    "[role='tab'], [data-tab-target], [data-tab], [data-section], .filter-btn, .queue-filter-btn, .oc-form-pill, .calc-base-btn, #active-bday-tab-btn"
+                );
+                if (tabBtn) {
+                    computeDirection(tabBtn);
+                    runAnimation(tabBtn, "tab-fx-pill-pop");
+                }
+
+                // Gallery filter buttons
+                const galleryFilterBtn = target.closest<HTMLElement>(".filter-btn");
+                if (galleryFilterBtn) {
+                    const scope =
+                        galleryFilterBtn.closest("#section-popup-body") ||
+                        galleryFilterBtn.closest("[data-tab-panel]") ||
+                        galleryFilterBtn.closest("section") ||
+                        document;
+
+                    window.requestAnimationFrame(() => {
+                        const visibleCards = Array.from(
+                            scope.querySelectorAll<HTMLElement>(".art-card:not(.hidden)")
+                        );
+                        visibleCards.forEach((card, i) => {
+                            runAnimation(card, "tab-fx-card-in", Math.min(i * 35, 280));
+                        });
+                    });
+                    return;
+                }
+
+                // Commission Queue filter tabs
+                const queueFilterBtn = target.closest<HTMLElement>("[data-queue-filter]");
+                if (queueFilterBtn) {
+                    window.requestAnimationFrame(() => {
+                        const cards = Array.from(
+                            document.querySelectorAll<HTMLElement>("#queue-list [data-queue-group]:not(.hidden)")
+                        );
+                        cards.forEach((card, i) => {
+                            runAnimation(card, "tab-fx-card-in", Math.min(i * 40, 260));
+                        });
+                    });
+                    return;
+                }
+
+                // OC Modal Form Switcher
+                const formPill = target.closest<HTMLElement>(".oc-form-pill");
+                if (formPill) {
+                    const scrollBody = document.getElementById("oc-modal-scroll");
+                    if (scrollBody) {
+                        const dirClass =
+                            lastDirection === "right"
+                                ? "tab-fx-enter-right"
+                                : lastDirection === "left"
+                                    ? "tab-fx-enter-left"
+                                    : "tab-fx-swap";
+                        runAnimation(scrollBody, dirClass);
+                    }
+                    return;
+                }
+
+                // Commission Calculator Type Switcher
+                const calcBaseBtn = target.closest<HTMLElement>("[data-calc-base]");
+                if (calcBaseBtn) {
+                    window.requestAnimationFrame(() => {
+                        const addonsList = document.getElementById("calc-addons-list");
+                        const charWrap = document.getElementById("calc-char-wrap");
+                        const breakdown = document.getElementById("calc-breakdown");
+                        if (addonsList) runAnimation(addonsList, "tab-fx-swap");
+                        if (charWrap && !charWrap.classList.contains("hidden")) {
+                            runAnimation(charWrap, "tab-fx-swap");
+                        }
+                        if (breakdown) runAnimation(breakdown, "tab-fx-swap");
+                    });
+                }
+            },
+            true
+        );
+
+        // 2. Watch for any tab panel becoming visible (via class, hidden attribute, or style)
+        const observer = new MutationObserver(() => {
+            if (prefersReducedMotion()) return;
+            syncAllPanels(true);
+        });
+
+        observer.observe(document.body, {
+            subtree: true,
+            attributes: true,
+            attributeFilter: ["class", "hidden", "style"],
+        });
+    })();
+</script>
+
+<style is:global>
+    /* =========================================================
+       DREAMY MODE TAB TRANSITIONS
+       ========================================================= */
+    @keyframes tabDreamyUp {
+        0% {
+            opacity: 0;
+            transform: translate3d(0, 28px, 0) scale(0.975);
+        }
+        100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+    }
+
+    @keyframes tabDreamyFromRight {
+        0% {
+            opacity: 0;
+            transform: translate3d(38px, 6px, 0) scale(0.98);
+        }
+        100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+    }
+
+    @keyframes tabDreamyFromLeft {
+        0% {
+            opacity: 0;
+            transform: translate3d(-38px, 6px, 0) scale(0.98);
+        }
+        100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+    }
+
+    @keyframes tabDreamyCardIn {
+        0% {
+            opacity: 0;
+            transform: translate3d(0, 20px, 0) scale(0.94);
+        }
+        100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+    }
+
+    @keyframes tabPillPop {
+        0% {
+            transform: scale(0.92);
+        }
+        55% {
+            transform: scale(1.06);
+        }
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    .tab-fx-enter-up {
+        animation: tabDreamyUp 420ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+        will-change: transform, opacity;
+    }
+
+    .tab-fx-enter-right {
+        animation: tabDreamyFromRight 420ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+        will-change: transform, opacity;
+    }
+
+    .tab-fx-enter-left {
+        animation: tabDreamyFromLeft 420ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+        will-change: transform, opacity;
+    }
+
+    .tab-fx-swap {
+        animation: tabDreamyUp 320ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+        will-change: transform, opacity;
+    }
+
+    .tab-fx-card-in {
+        animation: tabDreamyCardIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+        will-change: transform, opacity;
+    }
+
+    .tab-fx-pill-pop {
+        animation: tabPillPop 260ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+
+    /* =========================================================
+       SKETCH MODE TAB TRANSITIONS (Smooth Paper Slide, No Flash)
+       ========================================================= */
+    @keyframes tabSketchUp {
+        0% {
+            opacity: 0;
+            transform: translate3d(0, 30px, 0) rotate(-0.8deg);
+        }
+        100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) rotate(0deg);
+        }
+    }
+
+    @keyframes tabSketchFromRight {
+        0% {
+            opacity: 0;
+            transform: translate3d(42px, 0, 0) rotate(1deg);
+        }
+        100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) rotate(0deg);
+        }
+    }
+
+    @keyframes tabSketchFromLeft {
+        0% {
+            opacity: 0;
+            transform: translate3d(-42px, 0, 0) rotate(-1deg);
+        }
+        100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) rotate(0deg);
+        }
+    }
+
+    @keyframes tabSketchCardIn {
+        0% {
+            opacity: 0;
+            transform: translate3d(0, 20px, 0) rotate(-1.2deg) scale(0.95);
+        }
+        100% {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+        }
+    }
+
+    html[data-theme="handdrawn"] .tab-fx-enter-up {
+        animation: tabSketchUp 380ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+        filter: none !important;
+    }
+
+    html[data-theme="handdrawn"] .tab-fx-enter-right {
+        animation: tabSketchFromRight 380ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+        filter: none !important;
+    }
+
+    html[data-theme="handdrawn"] .tab-fx-enter-left {
+        animation: tabSketchFromLeft 380ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+        filter: none !important;
+    }
+
+    html[data-theme="handdrawn"] .tab-fx-swap {
+        animation: tabSketchUp 300ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+        filter: none !important;
+    }
+
+    html[data-theme="handdrawn"] .tab-fx-card-in {
+        animation: tabSketchCardIn 340ms cubic-bezier(0.22, 1, 0.36, 1) both !important;
+        filter: none !important;
+    }
+
+    html[data-theme="handdrawn"] .tab-fx-pill-pop {
+        animation: tabPillPop 240ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    }
+</style>
