@@ -55,6 +55,18 @@
       "mediaUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798753460/Final.gif",
       "mediaType": "gif",
       "note": "My first animation ❤️"
+    },
+    {
+      "title": "The Slugcat Aurora",
+      "category": "Illustration",
+      "mediaUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798805079/Illustration242_-_mark.png",
+      "note": "Personal Piece ❤️"
+    },
+    {
+      "title": "The Espeon Aurora",
+      "category": "Illustration",
+      "mediaUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798805084/Aurora_Espy_Ref.png",
+      "note": "Personal Piece ❤️"
     }
   ]
 }
