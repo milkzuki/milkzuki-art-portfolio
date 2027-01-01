@@ -17,6 +17,20 @@
       "layout": "welcome",
       "title": "Welcome to my little art corner ♡",
       "heroImage": "https://res.cloudinary.com/vyvtthdz/video/upload/f_auto,q_auto:best/v1798758738/Main-50000kb.mov"
+    },
+    {
+      "id": "thelastnumber",
+      "tabLabel": "Game Trailer Released: The Last Number",
+      "badge": "✦",
+      "layout": "sections",
+      "title": "The Last Number has officially released its first trailer!",
+      "subtitle": "Shaped by the Vantaro Studio, The Last Number is a hand-drawn roguelike deckbuilder built around a board of numbers. Every hero, enemy and board is animated frame by frame in a classic rubber hose cartoon style inspired by the 1930s.\n\nStep into a strange old show where the numbers come alive. Roll, play your cards, fill your board and take down each enemy before your last turn. Every run brings new paths, new cards and new ways to win.",
+      "sections": [
+        {
+          "heading": "The Last Number Trailer",
+          "imageUrl": "https://www.youtube.com/watch?v=kRICi4aIruY"
+        }
+      ]
     }
   ],
   "birthdayYears": [
