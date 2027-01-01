@@ -182,14 +182,14 @@ const ocs: OcItem[] = Array.isArray(ocsData.items)
                                 <div class="absolute top-3.5 right-3.5 left-3.5 flex items-center justify-between gap-2">
                                     {formCount > 1 ? (
                                             <span class="rounded-full border border-white/80 bg-white/85 px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide text-[#6A30D2] shadow-sm backdrop-blur-sm">
-                      ✦ {formCount} Forms
-                    </span>
+                                                ✦ {formCount} Forms
+                                            </span>
                                     ) : (
                                             <span></span>
                                     )}
                                     <span class="rounded-full border border-white/70 bg-[#2A143B]/55 px-2.5 py-0.5 text-[10px] font-bold text-white/95 backdrop-blur-sm">
-                    Hover ↻
-                  </span>
+                                        Hover ↻
+                                    </span>
                                 </div>
 
                                 <!-- Bottom Nameplate -->
@@ -225,13 +225,13 @@ const ocs: OcItem[] = Array.isArray(ocsData.items)
                                             <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
                                                 {oc.species && (
                                                         <span class="rounded-full border border-[#6A30D2]/20 bg-[#6A30D2]/8 px-2.5 py-0.5 text-[#5A24BC]">
-                          {oc.species}
-                        </span>
+                                                            {oc.species}
+                                                        </span>
                                                 )}
                                                 {oc.pronouns && (
                                                         <span class="rounded-full border border-rose-200 bg-[#FFF5F2] px-2.5 py-0.5 text-rose-600">
-                          {oc.pronouns}
-                        </span>
+                                                            {oc.pronouns}
+                                                        </span>
                                                 )}
                                             </div>
                                     )}
@@ -246,8 +246,8 @@ const ocs: OcItem[] = Array.isArray(ocsData.items)
                                             <div class="flex flex-wrap gap-1">
                                                 {previewTraits.map((t) => (
                                                         <span class="rounded-full border border-rose-200/80 bg-white px-2.5 py-0.5 text-[10px] font-bold text-[#4B2C66]">
-                          ✦ {t}
-                        </span>
+                                                            ✦ {t}
+                                                        </span>
                                                 ))}
                                             </div>
                                     )}
@@ -287,9 +287,12 @@ const ocs: OcItem[] = Array.isArray(ocsData.items)
             role="dialog"
             aria-modal="true"
             aria-label="Character Reference Profile"
-            class="fixed inset-0 z-[50] hidden items-center justify-center bg-[#2A143B]/60 p-3 backdrop-blur-sm sm:p-6"
+            class="fixed inset-0 z-50 hidden items-center justify-center bg-[#2A143B]/60 p-3 backdrop-blur-sm sm:p-6"
     >
-        <div class="oc-modal-dialog relative flex max-h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border-2 border-white bg-white/95 shadow-2xl">
+        <div
+                data-flip-dialog
+                class="oc-modal-dialog relative flex max-h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border-2 border-white bg-white/95 shadow-2xl"
+        >
             <!-- Fixed Modal Top Header + Stylized Form Switcher -->
             <div class="z-30 flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-rose-200/70 bg-white/95 px-5 py-4 backdrop-blur-md sm:px-7">
                 <div class="flex flex-wrap items-center gap-3">
@@ -363,16 +366,16 @@ const ocs: OcItem[] = Array.isArray(ocsData.items)
 
                                 <span
                                         id="oc-modal-zoom-badge"
-                                        class="absolute bottom-3 left-3 rounded-full border border-white/85 bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-[#2A143B] shadow-sm backdrop-blur-sm"
+                                        class="absolute bottom-3 left-3 rounded-full border border-white/85 bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-[#2A143B] shadow-sm backdrop-blur-sm transition-opacity"
                                 >
-                    Click to zoom
-                  </span>
+                                    Click to zoom
+                                </span>
                             </button>
 
                             <!-- Loading State while switching art -->
                             <div
                                     id="oc-modal-loading"
-                                    class="pointer-events-none absolute inset-0 z-10 hidden flex-col items-center justify-center gap-2.5 bg-white/75 backdrop-blur-xs"
+                                    class="pointer-events-none absolute inset-0 z-10 hidden flex-col items-center justify-center gap-2.5 bg-white/80 backdrop-blur-xs"
                             >
                                 <span class="oc-loader-ring h-9 w-9 animate-spin rounded-full border-3 border-rose-200 border-t-rose-500"></span>
                                 <span class="text-xs font-extrabold tracking-wide text-[#5C3D75]">
@@ -504,6 +507,8 @@ const ocs: OcItem[] = Array.isArray(ocsData.items)
         const lbTrigger = document.getElementById("oc-modal-lightbox-trigger") as HTMLButtonElement | null;
         const imgEl = document.getElementById("oc-modal-img") as HTMLImageElement | null;
         const vidEl = document.getElementById("oc-modal-video") as HTMLVideoElement | null;
+        const loadingEl = document.getElementById("oc-modal-loading");
+        const zoomBadgeEl = document.getElementById("oc-modal-zoom-badge");
         const noArtEl = document.getElementById("oc-modal-no-art");
         const variantNoteEl = document.getElementById("oc-modal-variant-note");
         const variantsWrap = document.getElementById("oc-modal-variants");
@@ -519,11 +524,35 @@ const ocs: OcItem[] = Array.isArray(ocsData.items)
         const paletteEl = document.getElementById("oc-modal-palette");
 
         let currentOc: OcItem | null = null;
+        let mediaLoadToken = 0;
+        let currentMediaUrl = "";
+
+        function showMediaLoader(show: boolean) {
+            if (!loadingEl) return;
+            loadingEl.classList.toggle("hidden", !show);
+            loadingEl.classList.toggle("flex", show);
+            zoomBadgeEl?.classList.toggle("opacity-0", show);
+        }
 
         function renderVariantMedia(ocName: string, formName: string, variant?: OcVariant) {
             if (!lbTrigger || !imgEl || !vidEl || !noArtEl) return;
 
-            if (!variant?.imageUrl) {
+            const nextUrl = variant?.imageUrl?.trim() || "";
+
+            // If clicking the exact same variant that's already displayed, do nothing
+            if (
+                nextUrl &&
+                nextUrl === currentMediaUrl &&
+                (!imgEl.classList.contains("hidden") || !vidEl.classList.contains("hidden"))
+            ) {
+                return;
+            }
+
+            const token = ++mediaLoadToken;
+            currentMediaUrl = nextUrl;
+
+            if (!nextUrl || !variant) {
+                showMediaLoader(false);
                 lbTrigger.classList.add("hidden");
                 noArtEl.classList.remove("hidden");
                 vidEl.pause();
@@ -536,27 +565,13 @@ const ocs: OcItem[] = Array.isArray(ocsData.items)
             lbTrigger.classList.remove("hidden");
             noArtEl.classList.add("hidden");
 
-            const video = isVideoUrl(variant.imageUrl);
+            const video = isVideoUrl(nextUrl);
             const fullTitle = `${ocName} (${formName}) — ${variant.label}`;
 
-            lbTrigger.setAttribute("data-src", variant.imageUrl);
+            lbTrigger.setAttribute("data-src", nextUrl);
             lbTrigger.setAttribute("data-media-type", video ? "video" : "image");
             lbTrigger.setAttribute("data-title", fullTitle);
             lbTrigger.setAttribute("data-note", variant.note || "");
-
-            if (video) {
-                imgEl.classList.add("hidden");
-                vidEl.classList.remove("hidden");
-                vidEl.src = variant.imageUrl;
-                vidEl.play().catch(() => {
-                });
-            } else {
-                vidEl.pause();
-                vidEl.classList.add("hidden");
-                imgEl.classList.remove("hidden");
-                imgEl.src = variant.imageUrl;
-                imgEl.alt = fullTitle;
-            }
 
             if (variantNoteEl) {
                 if (variant.note?.trim()) {
@@ -565,6 +580,54 @@ const ocs: OcItem[] = Array.isArray(ocsData.items)
                 } else {
                     variantNoteEl.classList.add("hidden");
                 }
+            }
+
+            // Immediately hide AND clear previous art so it can never flash
+            imgEl.classList.add("hidden");
+            imgEl.removeAttribute("src");
+            vidEl.classList.add("hidden");
+            vidEl.pause();
+            vidEl.removeAttribute("src");
+            showMediaLoader(true);
+
+            if (video) {
+                vidEl.onloadeddata = () => {
+                    if (token !== mediaLoadToken) return;
+                    showMediaLoader(false);
+                    vidEl.classList.remove("hidden");
+                    vidEl.play().catch(() => {
+                    });
+                };
+                vidEl.onerror = () => {
+                    if (token !== mediaLoadToken) return;
+                    showMediaLoader(false);
+                };
+                vidEl.src = nextUrl;
+                vidEl.load();
+            } else {
+                // Preload in a fresh Image object so `complete` never reads the old image
+                const preloader = new Image();
+                const reveal = () => {
+                    if (token !== mediaLoadToken) return;
+                    imgEl.alt = fullTitle;
+                    imgEl.src = nextUrl;
+                    showMediaLoader(false);
+                    imgEl.classList.remove("hidden");
+                };
+
+                preloader.onload = () => {
+                    if (preloader.decode) {
+                        preloader.decode().catch(() => {
+                        }).finally(reveal);
+                    } else {
+                        reveal();
+                    }
+                };
+                preloader.onerror = () => {
+                    if (token !== mediaLoadToken) return;
+                    showMediaLoader(false);
+                };
+                preloader.src = nextUrl;
             }
         }
 
@@ -754,16 +817,14 @@ const ocs: OcItem[] = Array.isArray(ocsData.items)
             renderForm(oc, 0);
             document.body.style.overflow = "hidden";
             (window as any).openFlipPopup?.(modal);
-
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-            document.body.style.overflow = "hidden";
         }
 
         function closeOcModal() {
             if (!modal) return;
             (window as any).closeFlipPopup?.(modal, () => {
                 vidEl?.pause();
+                currentMediaUrl = "";
+                showMediaLoader(false);
                 document.body.style.overflow = "";
             });
         }
@@ -781,7 +842,8 @@ const ocs: OcItem[] = Array.isArray(ocsData.items)
         });
         document.addEventListener("keydown", (e) => {
             if (e.key === "Escape" && modal && !modal.classList.contains("hidden")) {
-                closeOcModal();
+                const lightboxOpen = !document.getElementById("lightbox")?.classList.contains("hidden");
+                if (!lightboxOpen) closeOcModal();
             }
         });
     }
@@ -848,5 +910,14 @@ const ocs: OcItem[] = Array.isArray(ocsData.items)
         background: #fffaf5 !important;
         border: 2px solid #2a143b !important;
         box-shadow: 2px 2px 0px #eac7c3 !important;
+    }
+
+    html[data-theme="handdrawn"] #oc-modal-loading {
+        background: rgba(255, 250, 245, 0.92) !important;
+    }
+
+    html[data-theme="handdrawn"] .oc-loader-ring {
+        border-color: #eac7c3 !important;
+        border-top-color: #2a143b !important;
     }
 </style>
