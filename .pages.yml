@@ -191,20 +191,6 @@ content:
           - name: eta
             label: "Estimated Turnaround (ETA)"
             type: string
-          - name: status
-            label: "Order Button Status"
-            type: select
-            options:
-              values:
-                - value: OPEN
-                  label: "Open"
-                - value: WAITLIST
-                  label: "Waitlist"
-                - value: CLOSED
-                  label: "Closed"
-          - name: vgenUrl
-            label: "VGen / Order Link"
-            type: string
           - name: services
             label: "Order Platforms / Service Links"
             type: object
