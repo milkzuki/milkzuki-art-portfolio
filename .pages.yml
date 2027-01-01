@@ -102,6 +102,10 @@ content:
           - name: name
             label: "Character Name (Optional)"
             type: string
+          - name: patMessages
+            label: "Pat Reactions (Optional — random speech bubble when clicked)"
+            type: string
+            list: true
           - name: imageUrl
             label: "Transparent PNG or GIF URL (Cloudinary)"
             type: string
@@ -402,3 +406,133 @@ content:
                 type: string
                 list: true
                 required: true
+  - name: ocs
+    label: "OCs & Mascots"
+    path: src/data/ocs.json
+    type: file
+    fields:
+      - name: sectionSubtitle
+        label: "Section Subtitle"
+        type: string
+      - name: items
+        label: "Characters"
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: "Unique ID (e.g. sun, kazurji)"
+            type: string
+            required: true
+          - name: name
+            label: "Character Name"
+            type: string
+            required: true
+          - name: title
+            label: "Short Title / Role"
+            type: string
+          - name: species
+            label: "Species"
+            type: string
+          - name: pronouns
+            label: "Pronouns"
+            type: string
+          - name: cardMediaUrl
+            label: "Card Background Art (PNG / GIF / MP4 / WebM)"
+            type: string
+          - name: cardBackQuote
+            label: "Card Back Teaser / Quote (Shown when hovering card)"
+            type: text
+          - name: toyhouseUrl
+            label: "Toyhouse Profile URL (Optional)"
+            type: string
+          - name: lore
+            label: "Lore / Story"
+            type: text
+          - name: designNotes
+            label: "Design Notes"
+            type: text
+          - name: traits
+            label: "Key Traits / Tags"
+            type: string
+            list: true
+          - name: colors
+            label: "Color Palette Swatches"
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: "Color Name (e.g. Fur, Scarf, Eyes)"
+                type: string
+              - name: hex
+                label: "HEX Code (e.g. #F43F5E)"
+                type: string
+                required: true
+          - name: variants
+            label: "Art / Ref Images (Used if no separate Forms are added)"
+            type: object
+            list: true
+            fields:
+              - name: label
+                label: "Label (e.g. Main Ref, Winter Outfit)"
+                type: string
+                required: true
+              - name: imageUrl
+                label: "Image / GIF / Video URL"
+                type: string
+                required: true
+              - name: note
+                label: "Optional Caption"
+                type: string
+          - name: forms
+            label: "Multiple Forms (Optional — adds Form Switcher in popup)"
+            type: object
+            list: true
+            fields:
+              - name: formName
+                label: "Form Name (e.g. Normal, Feral, Starlight)"
+                type: string
+                required: true
+              - name: formIcon
+                label: "Form Icon / Emoji (e.g. ☀️, 🌙, ✦)"
+                type: string
+              - name: title
+                label: "Form Title (Optional override)"
+                type: string
+              - name: lore
+                label: "Form Lore (Optional override)"
+                type: text
+              - name: designNotes
+                label: "Form Design Notes (Optional override)"
+                type: text
+              - name: traits
+                label: "Form Traits (Optional override)"
+                type: string
+                list: true
+              - name: colors
+                label: "Form Color Palette (Optional override)"
+                type: object
+                list: true
+                fields:
+                  - name: label
+                    label: "Color Name"
+                    type: string
+                  - name: hex
+                    label: "HEX Code"
+                    type: string
+                    required: true
+              - name: variants
+                label: "Form Art / Outfits / Expressions"
+                type: object
+                list: true
+                fields:
+                  - name: label
+                    label: "Label (e.g. Ref Sheet, Chibi)"
+                    type: string
+                    required: true
+                  - name: imageUrl
+                    label: "Image / GIF / Video URL"
+                    type: string
+                    required: true
+                  - name: note
+                    label: "Optional Caption"
+                    type: string

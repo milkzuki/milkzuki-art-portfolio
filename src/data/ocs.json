@@ -1,0 +1,94 @@
+{
+  "sectionSubtitle": "Hover a card to peek behind it — click to open full lore, design notes & forms!",
+  "items": [
+    {
+      "id": "aurora",
+      "name": "Aurora",
+      "title": "Cosmic Creature",
+      "species": "Siasmese Cat",
+      "pronouns": "She / Her",
+      "cardMediaUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798818190/Illustration237.png",
+      "cardBackQuote": "“Living alone in a crystal mountain and admire all the shiny gems she created”",
+      "toyhouseUrl": "https://toyhou.se/32413499.aurora",
+      "lore": "",
+      "designNotes": "",
+      "traits": [
+        "Cosmic Tail",
+        "Shiny and Glowing Gems",
+        "Halo Ring on left ear"
+      ],
+      "colors": [
+        {
+          "label": "Seashell",
+          "hex": "#FFF0EB"
+        },
+        {
+          "label": "Almond Silk",
+          "hex": "#EAC7C3"
+        },
+        {
+          "label": "Blush Pop",
+          "hex": "#FCADE6"
+        },
+        {
+          "label": "Soft Periwinkle",
+          "hex": "#8D8DFF"
+        },
+        {
+          "label": "Blue Violet",
+          "hex": "#6A30D2"
+        }
+      ],
+      "forms": [
+        {
+          "formName": "Siamese Form",
+          "formIcon": "\uD83C\uDF19",
+          "title": "Cosmic Cat",
+          "variants": [
+            {
+              "label": "Reference Sheet",
+              "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798819041/IMG_4884.jpg",
+              "note": "Siamese reference sheet"
+            }
+          ]
+        },
+        {
+          "formName": "Bird Form",
+          "formIcon": "\uD83D\uDD4A\uFE0F",
+          "title": "Cosmic Bird",
+          "variants": [
+            {
+              "label": "Reference Sheet",
+              "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798819035/Aurora_ref_bird_form_w.png",
+              "note": "Dove reference sheet"
+            }
+          ]
+        },
+        {
+          "formName": "Slugcat Form",
+          "formIcon": "\uD83D\uDE3A",
+          "title": "Cosmic Slugcat",
+          "variants": [
+            {
+              "label": "Reference Sheet",
+              "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798805079/Illustration242_-_mark.png",
+              "note": "Slugcat reference sheet"
+            }
+          ]
+        },
+        {
+          "formName": "Espeon Form",
+          "formIcon": "\uD83D\uDC08\u200D⬛",
+          "title": "Cosmic Espeon",
+          "variants": [
+            {
+              "label": "Reference Sheet",
+              "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798805084/Aurora_Espy_Ref.png",
+              "note": "Cosmic Espeon reference sheet"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,839 @@
+---
+import ocsData from "../data/ocs.json";
+
+interface OcColor {
+    label?: string;
+    hex: string;
+}
+
+interface OcVariant {
+    label: string;
+    imageUrl: string;
+    note?: string;
+}
+
+interface OcForm {
+    formName: string;
+    formIcon?: string;
+    title?: string;
+    lore?: string;
+    designNotes?: string;
+    traits?: string[];
+    colors?: OcColor[];
+    variants?: OcVariant[];
+}
+
+interface OcItem {
+    id: string;
+    name: string;
+    title?: string;
+    species?: string;
+    pronouns?: string;
+    cardMediaUrl?: string;
+    cardBackQuote?: string;
+    toyhouseUrl?: string;
+    lore?: string;
+    bio?: string; // Legacy fallback
+    designNotes?: string;
+    traits?: string[];
+    colors?: OcColor[];
+    variants?: OcVariant[];
+    forms?: OcForm[];
+}
+
+const isVideoUrl = (url?: string) =>
+    Boolean(url && (/\.(mp4|webm|mov)(\?|$)/i.test(url) || /\/video\/upload\//i.test(url)));
+
+const ocs: OcItem[] = Array.isArray(ocsData.items)
+    ? ocsData.items
+        .filter((oc: any) => oc?.name)
+        .map((oc: any) => {
+            const baseLore = oc.lore || oc.bio || "";
+            const baseVariants: OcVariant[] = Array.isArray(oc.variants)
+                ? oc.variants.filter((v: any) => v?.imageUrl)
+                : [];
+            const rawForms: OcForm[] = Array.isArray(oc.forms)
+                ? oc.forms.filter((f: any) => f?.formName)
+                : [];
+
+            const normalizedForms: OcForm[] =
+                rawForms.length > 0
+                    ? rawForms.map((f) => ({
+                        formName: f.formName,
+                        formIcon: f.formIcon || "✦",
+                        title: f.title || oc.title || "",
+                        lore: f.lore || baseLore,
+                        designNotes: f.designNotes || oc.designNotes || "",
+                        traits:
+                            Array.isArray(f.traits) && f.traits.length > 0
+                                ? f.traits.filter(Boolean)
+                                : Array.isArray(oc.traits)
+                                    ? oc.traits.filter(Boolean)
+                                    : [],
+                        colors:
+                            Array.isArray(f.colors) && f.colors.length > 0
+                                ? f.colors.filter((c: any) => c?.hex)
+                                : Array.isArray(oc.colors)
+                                    ? oc.colors.filter((c: any) => c?.hex)
+                                    : [],
+                        variants:
+                            Array.isArray(f.variants) && f.variants.length > 0
+                                ? f.variants.filter((v: any) => v?.imageUrl)
+                                : baseVariants,
+                    }))
+                    : [
+                        {
+                            formName: "Main Form",
+                            formIcon: "✦",
+                            title: oc.title || "",
+                            lore: baseLore,
+                            designNotes: oc.designNotes || "",
+                            traits: Array.isArray(oc.traits) ? oc.traits.filter(Boolean) : [],
+                            colors: Array.isArray(oc.colors) ? oc.colors.filter((c: any) => c?.hex) : [],
+                            variants: baseVariants,
+                        },
+                    ];
+
+            const fallbackCardBg =
+                oc.cardMediaUrl ||
+                normalizedForms[0]?.variants?.[0]?.imageUrl ||
+                "";
+
+            return {
+                ...oc,
+                lore: baseLore,
+                cardMediaUrl: fallbackCardBg,
+                forms: normalizedForms,
+            };
+        })
+    : [];
+---
+
+{ocs.length > 0 && (
+<section
+        id="oc-showcase"
+        data-ocs={JSON.stringify(ocs)}
+        class="py-6"
+>
+    <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+            <p class="text-xs font-bold tracking-widest text-rose-600 uppercase">
+                Original Characters
+            </p>
+            <h2 class="mt-1 text-3xl font-bold tracking-tight text-[#2A143B]">
+                Meet My OCs ✦
+            </h2>
+        </div>
+        {ocsData.sectionSubtitle && (
+                <p class="text-sm text-[#5C3D75]">{ocsData.sectionSubtitle}</p>
+        )}
+    </div>
+
+    <!-- Collectible Character Card Grid (All Characters Listed) -->
+    <div class="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {ocs.map((oc) => {
+            const bgUrl = oc.cardMediaUrl || "";
+            const bgIsVideo = isVideoUrl(bgUrl);
+            const formCount = oc.forms?.length || 1;
+            const previewColors = (oc.forms?.[0]?.colors || []).slice(0, 5);
+            const previewTraits = (oc.forms?.[0]?.traits || []).slice(0, 4);
+            const backTeaser =
+                oc.cardBackQuote?.trim() ||
+                (oc.lore
+                    ? `${oc.lore.trim().slice(0, 125)}${oc.lore.trim().length > 125 ? "…" : ""}`
+                    : "Click to discover full lore, design notes & art!");
+
+            return (
+                    <button
+                            type="button"
+                            data-oc-open={oc.id}
+                            aria-label={`View ${oc.name}'s full character profile`}
+                            class="oc-flip-card group relative aspect-[3/4] w-full cursor-pointer text-left focus:outline-none"
+                    >
+                        <div class="oc-flip-inner relative h-full w-full">
+                            <!-- ==================== FRONT OF CARD ==================== -->
+                            <div class="oc-card-face oc-card-front absolute inset-0 overflow-hidden rounded-3xl border-2 border-white/90 bg-gradient-to-br from-[#FFF0EB] via-[#EAC7C3]/40 to-[#9996FF]/35 shadow-xl shadow-[#6A30D2]/15">
+                                {bgUrl && (
+                                    bgIsVideo ? (
+                                            <video
+                                                    src={bgUrl}
+                                                    autoplay
+                                                    loop
+                                                    muted
+                                                    playsinline
+                                                    preload="metadata"
+                                                    class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                                            />
+                                    ) : (
+                                            <img
+                                                    src={bgUrl}
+                                                    alt={`${oc.name} profile card art`}
+                                                    loading="lazy"
+                                                    decoding="async"
+                                                    class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                                            />
+                                    )
+                                )}
+
+                                <!-- Soft Bottom Scrim for Name Legibility -->
+                                <div class="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-[#2A143B]/90 via-[#2A143B]/45 to-transparent"></div>
+
+                                <!-- Top Badges -->
+                                <div class="absolute top-3.5 right-3.5 left-3.5 flex items-center justify-between gap-2">
+                                    {formCount > 1 ? (
+                                            <span class="rounded-full border border-white/80 bg-white/85 px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide text-[#6A30D2] shadow-sm backdrop-blur-sm">
+                      ✦ {formCount} Forms
+                    </span>
+                                    ) : (
+                                            <span></span>
+                                    )}
+                                    <span class="rounded-full border border-white/70 bg-[#2A143B]/55 px-2.5 py-0.5 text-[10px] font-bold text-white/95 backdrop-blur-sm">
+                    Hover ↻
+                  </span>
+                                </div>
+
+                                <!-- Bottom Nameplate -->
+                                <div class="absolute inset-x-0 bottom-0 p-5 text-white">
+                                    <h3 class="text-2xl font-extrabold tracking-tight drop-shadow-sm">
+                                        {oc.name}
+                                    </h3>
+                                    {oc.title && (
+                                            <p class="mt-0.5 text-xs font-semibold text-rose-200 drop-shadow-xs">
+                                                {oc.title}
+                                            </p>
+                                    )}
+                                </div>
+                            </div>
+
+                            <!-- ==================== BACK OF CARD (Hover Flip) ==================== -->
+                            <div class="oc-card-face oc-card-back absolute inset-0 flex flex-col justify-between overflow-hidden rounded-3xl border-2 border-white bg-gradient-to-br from-[#FFF5F8] via-white to-[#F3EEFF] p-5 shadow-xl shadow-rose-400/20">
+                                <div class="space-y-3">
+                                    <div class="flex items-start justify-between gap-2 border-b border-rose-200/80 pb-3">
+                                        <div>
+                                            <p class="text-[10px] font-extrabold tracking-widest text-rose-500 uppercase">
+                                                Character File
+                                            </p>
+                                            <h3 class="mt-0.5 text-xl font-extrabold text-[#2A143B]">
+                                                {oc.name}
+                                            </h3>
+                                        </div>
+                                        <span class="text-xl text-rose-400">✦</span>
+                                    </div>
+
+                                    <!-- Quick Meta -->
+                                    {(oc.species || oc.pronouns) && (
+                                            <div class="flex flex-wrap gap-1.5 text-[11px] font-bold">
+                                                {oc.species && (
+                                                        <span class="rounded-full border border-[#6A30D2]/20 bg-[#6A30D2]/8 px-2.5 py-0.5 text-[#5A24BC]">
+                          {oc.species}
+                        </span>
+                                                )}
+                                                {oc.pronouns && (
+                                                        <span class="rounded-full border border-rose-200 bg-[#FFF5F2] px-2.5 py-0.5 text-rose-600">
+                          {oc.pronouns}
+                        </span>
+                                                )}
+                                            </div>
+                                    )}
+
+                                    <!-- Interesting Quote / Teaser -->
+                                    <p class="whitespace-pre-line rounded-2xl border border-dashed border-rose-300/80 bg-[#FFF5F2]/80 p-3 text-xs leading-relaxed font-medium text-[#4C3064] italic">
+                                        {backTeaser}
+                                    </p>
+
+                                    <!-- Quick Trait Tags -->
+                                    {previewTraits.length > 0 && (
+                                            <div class="flex flex-wrap gap-1">
+                                                {previewTraits.map((t) => (
+                                                        <span class="rounded-full border border-rose-200/80 bg-white px-2.5 py-0.5 text-[10px] font-bold text-[#4B2C66]">
+                          ✦ {t}
+                        </span>
+                                                ))}
+                                            </div>
+                                    )}
+                                </div>
+
+                                <!-- Bottom Swatch Dots + Click Prompt -->
+                                <div class="space-y-3 border-t border-rose-200/70 pt-3">
+                                    {previewColors.length > 0 && (
+                                            <div class="flex items-center gap-1.5">
+                                                <span class="text-[10px] font-bold text-[#5C3D75] uppercase">Palette:</span>
+                                                <div class="flex items-center gap-1">
+                                                    {previewColors.map((c) => (
+                                                            <span
+                                                                    class="h-4 w-4 rounded-full border border-black/15 shadow-xs"
+                                                                    style={`background-color: ${c.hex};`}
+                                                            />
+                                                    ))}
+                                                </div>
+                                            </div>
+                                    )}
+
+                                    <div class="flex items-center justify-between rounded-full bg-gradient-to-r from-rose-500 to-[#6A30D2] px-4 py-2 text-xs font-extrabold text-white shadow-md shadow-rose-500/25">
+                                        <span>Open Full Profile</span>
+                                        <span>{formCount > 1 ? `${formCount} Forms ↗` : "View ↗"}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </button>
+            );
+        })}
+    </div>
+
+    <!-- ==================== FULL CHARACTER POPUP MODAL ==================== -->
+    <div
+            id="oc-detail-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Character Reference Profile"
+            class="fixed inset-0 z-[50] hidden items-center justify-center bg-[#2A143B]/60 p-3 backdrop-blur-sm sm:p-6"
+    >
+        <div class="oc-modal-dialog relative flex max-h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border-2 border-white bg-white/95 shadow-2xl">
+            <!-- Fixed Modal Top Header + Stylized Form Switcher -->
+            <div class="z-30 flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-rose-200/70 bg-white/95 px-5 py-4 backdrop-blur-md sm:px-7">
+                <div class="flex flex-wrap items-center gap-3">
+                    <div>
+                        <h3 id="oc-modal-name" class="text-xl font-extrabold text-[#2A143B] sm:text-2xl"></h3>
+                        <p id="oc-modal-title" class="text-xs font-bold text-rose-600 sm:text-sm"></p>
+                    </div>
+
+                    <!-- Stylized Multi-Form Switcher (Auto-hidden if only 1 form) -->
+                    <div
+                            id="oc-modal-forms-bar"
+                            class="hidden flex-wrap items-center gap-1.5 rounded-full border border-rose-200/90 bg-gradient-to-r from-[#FFF5F2] via-white to-[#F3EEFF] p-1 shadow-inner"
+                            role="tablist"
+                            aria-label="Character Forms"
+                    ></div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <a
+                            id="oc-modal-toyhouse"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="hidden items-center gap-1.5 rounded-full border border-emerald-300/80 bg-emerald-50 px-3.5 py-1.5 text-xs font-extrabold text-emerald-700 transition hover:bg-emerald-500 hover:text-white"
+                    >
+                        <span>🏠</span>
+                        <span>Toyhouse ↗</span>
+                    </a>
+
+                    <button
+                            type="button"
+                            id="oc-modal-close"
+                            aria-label="Close character profile"
+                            class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-rose-200 bg-white text-lg font-bold text-[#4B2C66] shadow-xs transition hover:bg-rose-500 hover:text-white"
+                    >
+                        ×
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scrollable Modal Body -->
+            <div id="oc-modal-scroll" class="flex-1 overflow-y-auto overscroll-contain">
+                <div class="grid items-stretch lg:grid-cols-[1.08fr_1fr]">
+                    <!-- Left Column: Art Preview + Variant Pills -->
+                    <div class="flex flex-col justify-between bg-gradient-to-br from-[#FFF0EB] via-[#EAC7C3]/35 to-[#9996FF]/30 p-5 sm:p-6">
+                        <div class="relative flex min-h-[280px] flex-1 items-center justify-center overflow-hidden rounded-2xl border-2 border-white/90 bg-white/70 shadow-inner sm:min-h-[390px]">
+                            <button
+                                    type="button"
+                                    id="oc-modal-lightbox-trigger"
+                                    data-lightbox-trigger
+                                    data-src=""
+                                    data-media-type="image"
+                                    data-title=""
+                                    data-note=""
+                                    class="group relative flex h-full w-full cursor-pointer items-center justify-center p-2"
+                            >
+                                <img
+                                        id="oc-modal-img"
+                                        src=""
+                                        alt=""
+                                        decoding="async"
+                                        class="hidden max-h-[420px] w-auto rounded-xl object-contain transition duration-300 group-hover:scale-[1.02]"
+                                />
+                                <video
+                                        id="oc-modal-video"
+                                        autoplay
+                                        loop
+                                        muted
+                                        playsinline
+                                        class="hidden max-h-[420px] w-auto rounded-xl object-contain"
+                                ></video>
+
+                                <span
+                                        id="oc-modal-zoom-badge"
+                                        class="absolute bottom-3 left-3 rounded-full border border-white/85 bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-[#2A143B] shadow-sm backdrop-blur-sm"
+                                >
+                    Click to zoom
+                  </span>
+                            </button>
+
+                            <p
+                                    id="oc-modal-no-art"
+                                    class="hidden px-4 text-center text-xs font-semibold text-[#5C3D75]"
+                            >
+                                Add art variants for this form in Pages CMS ✦
+                            </p>
+                        </div>
+
+                        <!-- Variant Note + Variant Switcher Pills -->
+                        <p id="oc-modal-variant-note"
+                           class="mt-2.5 hidden text-center text-xs font-medium text-[#5C3D75] italic"></p>
+                        <div id="oc-modal-variants"
+                             class="mt-3 flex flex-wrap items-center justify-center gap-1.5"></div>
+                    </div>
+
+                    <!-- Right Column: Meta, Lore, Design Notes, Traits & Color Palette -->
+                    <div class="flex flex-col justify-between gap-5 p-6 sm:p-7">
+                        <div class="space-y-4">
+                            <!-- Species & Pronouns -->
+                            <div id="oc-modal-meta" class="flex flex-wrap gap-2 text-xs font-semibold"></div>
+
+                            <!-- Lore Section -->
+                            <div id="oc-modal-lore-wrap"
+                                 class="hidden rounded-2xl border border-rose-200/70 bg-[#FFF5F2]/65 p-4">
+                                <p class="text-[11px] font-extrabold tracking-wider text-rose-600 uppercase">
+                                    ✦ Lore &amp; Story
+                                </p>
+                                <p id="oc-modal-lore"
+                                   class="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-[#4C3064]"></p>
+                            </div>
+
+                            <!-- Design Notes Section -->
+                            <div id="oc-modal-design-wrap"
+                                 class="hidden rounded-2xl border border-[#6A30D2]/20 bg-[#F5F0FF]/70 p-4">
+                                <p class="text-[11px] font-extrabold tracking-wider text-[#6A30D2] uppercase">
+                                    ✎ Design Notes
+                                </p>
+                                <p id="oc-modal-design"
+                                   class="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-[#4C3064]"></p>
+                            </div>
+
+                            <!-- Key Traits -->
+                            <div id="oc-modal-traits-wrap" class="hidden">
+                                <p class="text-[11px] font-extrabold tracking-wider text-[#6A30D2] uppercase">
+                                    Key Traits
+                                </p>
+                                <div id="oc-modal-traits" class="mt-2 flex flex-wrap gap-1.5"></div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Click-to-Copy Color Palette -->
+                        <div id="oc-modal-palette-wrap" class="hidden border-t border-rose-200/70 pt-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <p class="text-[11px] font-extrabold tracking-wider text-rose-600 uppercase">
+                                    Color Palette
+                                </p>
+                                <span class="text-[11px] text-[#5C3D75]">Click swatch to copy HEX</span>
+                            </div>
+                            <div id="oc-modal-palette" class="mt-2.5 flex flex-wrap gap-2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+    )}
+
+<script>
+    interface OcColor {
+        label?: string;
+        hex: string;
+    }
+
+    interface OcVariant {
+        label: string;
+        imageUrl: string;
+        note?: string;
+    }
+
+    interface OcForm {
+        formName: string;
+        formIcon?: string;
+        title?: string;
+        lore?: string;
+        designNotes?: string;
+        traits?: string[];
+        colors?: OcColor[];
+        variants?: OcVariant[];
+    }
+
+    interface OcItem {
+        id: string;
+        name: string;
+        title?: string;
+        species?: string;
+        pronouns?: string;
+        toyhouseUrl?: string;
+        forms: OcForm[];
+    }
+
+    const isVideoUrl = (url?: string) =>
+        Boolean(url && (/\.(mp4|webm|mov)(\?|$)/i.test(url) || /\/video\/upload\//i.test(url)));
+
+    const ocRoot = document.getElementById("oc-showcase");
+    if (ocRoot) {
+        const ocs: OcItem[] = JSON.parse(ocRoot.getAttribute("data-ocs") || "[]");
+
+        const modal = document.getElementById("oc-detail-modal");
+        // Move modal to <body> so `fixed inset-0` always centers on the viewport
+        if (modal && modal.parentElement !== document.body) {
+            document.body.appendChild(modal);
+        }
+
+        const scrollBody = document.getElementById("oc-modal-scroll");
+        const closeBtn = document.getElementById("oc-modal-close");
+        const nameEl = document.getElementById("oc-modal-name");
+        const titleEl = document.getElementById("oc-modal-title");
+        const formsBar = document.getElementById("oc-modal-forms-bar");
+        const thLink = document.getElementById("oc-modal-toyhouse") as HTMLAnchorElement | null;
+
+        const lbTrigger = document.getElementById("oc-modal-lightbox-trigger") as HTMLButtonElement | null;
+        const imgEl = document.getElementById("oc-modal-img") as HTMLImageElement | null;
+        const vidEl = document.getElementById("oc-modal-video") as HTMLVideoElement | null;
+        const noArtEl = document.getElementById("oc-modal-no-art");
+        const variantNoteEl = document.getElementById("oc-modal-variant-note");
+        const variantsWrap = document.getElementById("oc-modal-variants");
+
+        const metaWrap = document.getElementById("oc-modal-meta");
+        const loreWrap = document.getElementById("oc-modal-lore-wrap");
+        const loreEl = document.getElementById("oc-modal-lore");
+        const designWrap = document.getElementById("oc-modal-design-wrap");
+        const designEl = document.getElementById("oc-modal-design");
+        const traitsWrap = document.getElementById("oc-modal-traits-wrap");
+        const traitsEl = document.getElementById("oc-modal-traits");
+        const paletteWrap = document.getElementById("oc-modal-palette-wrap");
+        const paletteEl = document.getElementById("oc-modal-palette");
+
+        let currentOc: OcItem | null = null;
+
+        function renderVariantMedia(ocName: string, formName: string, variant?: OcVariant) {
+            if (!lbTrigger || !imgEl || !vidEl || !noArtEl) return;
+
+            if (!variant?.imageUrl) {
+                lbTrigger.classList.add("hidden");
+                noArtEl.classList.remove("hidden");
+                vidEl.pause();
+                vidEl.removeAttribute("src");
+                imgEl.removeAttribute("src");
+                variantNoteEl?.classList.add("hidden");
+                return;
+            }
+
+            lbTrigger.classList.remove("hidden");
+            noArtEl.classList.add("hidden");
+
+            const video = isVideoUrl(variant.imageUrl);
+            const fullTitle = `${ocName} (${formName}) — ${variant.label}`;
+
+            lbTrigger.setAttribute("data-src", variant.imageUrl);
+            lbTrigger.setAttribute("data-media-type", video ? "video" : "image");
+            lbTrigger.setAttribute("data-title", fullTitle);
+            lbTrigger.setAttribute("data-note", variant.note || "");
+
+            if (video) {
+                imgEl.classList.add("hidden");
+                vidEl.classList.remove("hidden");
+                vidEl.src = variant.imageUrl;
+                vidEl.play().catch(() => {
+                });
+            } else {
+                vidEl.pause();
+                vidEl.classList.add("hidden");
+                imgEl.classList.remove("hidden");
+                imgEl.src = variant.imageUrl;
+                imgEl.alt = fullTitle;
+            }
+
+            if (variantNoteEl) {
+                if (variant.note?.trim()) {
+                    variantNoteEl.textContent = variant.note.trim();
+                    variantNoteEl.classList.remove("hidden");
+                } else {
+                    variantNoteEl.classList.add("hidden");
+                }
+            }
+        }
+
+        function renderForm(oc: OcItem, formIdx: number) {
+            const form = oc.forms[formIdx];
+            if (!form) return;
+
+            if (titleEl) {
+                titleEl.textContent = form.title || oc.title || "";
+                titleEl.classList.toggle("hidden", !titleEl.textContent);
+            }
+
+            if (formsBar) {
+                formsBar.querySelectorAll<HTMLButtonElement>(".oc-form-pill").forEach((btn, idx) => {
+                    const active = idx === formIdx;
+                    btn.setAttribute("aria-selected", active ? "true" : "false");
+                    btn.className = active
+                        ? "oc-form-pill is-active flex cursor-pointer items-center gap-1.5 rounded-full bg-gradient-to-r from-rose-500 to-[#6A30D2] px-3.5 py-1 text-xs font-extrabold text-white shadow-sm transition"
+                        : "oc-form-pill flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1 text-xs font-bold text-[#4B2C66] transition hover:bg-white hover:text-rose-600";
+                });
+            }
+
+            const variants = form.variants || [];
+            renderVariantMedia(oc.name, form.formName, variants[0]);
+
+            if (variantsWrap) {
+                variantsWrap.innerHTML = "";
+                if (variants.length > 1) {
+                    variants.forEach((v, vIdx) => {
+                        const btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.textContent = v.label;
+                        btn.className =
+                            vIdx === 0
+                                ? "oc-variant-btn is-active cursor-pointer rounded-full border border-rose-400 bg-rose-500 px-3 py-1 text-xs font-bold text-white shadow-sm transition"
+                                : "oc-variant-btn cursor-pointer rounded-full border border-white/90 bg-white/85 px-3 py-1 text-xs font-bold text-[#4B2C66] transition hover:border-rose-300 hover:text-rose-600";
+                        btn.addEventListener("click", () => {
+                            renderVariantMedia(oc.name, form.formName, v);
+                            variantsWrap.querySelectorAll<HTMLButtonElement>(".oc-variant-btn").forEach((b, i) => {
+                                const active = i === vIdx;
+                                b.className = active
+                                    ? "oc-variant-btn is-active cursor-pointer rounded-full border border-rose-400 bg-rose-500 px-3 py-1 text-xs font-bold text-white shadow-sm transition"
+                                    : "oc-variant-btn cursor-pointer rounded-full border border-white/90 bg-white/85 px-3 py-1 text-xs font-bold text-[#4B2C66] transition hover:border-rose-300 hover:text-rose-600";
+                            });
+                        });
+                        variantsWrap.appendChild(btn);
+                    });
+                }
+            }
+
+            if (loreWrap && loreEl) {
+                const loreText = (form.lore || "").trim();
+                loreEl.textContent = loreText;
+                loreWrap.classList.toggle("hidden", !loreText);
+            }
+
+            if (designWrap && designEl) {
+                const designText = (form.designNotes || "").trim();
+                designEl.textContent = designText;
+                designWrap.classList.toggle("hidden", !designText);
+            }
+
+            if (traitsWrap && traitsEl) {
+                const traits = form.traits || [];
+                traitsEl.innerHTML = "";
+                traitsWrap.classList.toggle("hidden", traits.length === 0);
+                traits.forEach((trait) => {
+                    const span = document.createElement("span");
+                    span.className =
+                        "rounded-full border border-rose-200/90 bg-gradient-to-r from-[#FFF5F2] to-white px-3 py-1 text-xs font-semibold text-[#4B2C66]";
+                    span.textContent = `✦ ${trait}`;
+                    traitsEl.appendChild(span);
+                });
+            }
+
+            if (paletteWrap && paletteEl) {
+                const colors = form.colors || [];
+                paletteEl.innerHTML = "";
+                paletteWrap.classList.toggle("hidden", colors.length === 0);
+                colors.forEach((c) => {
+                    const cleanHex = c.hex.trim().toUpperCase();
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.title = `Copy ${cleanHex}`;
+                    btn.className =
+                        "oc-swatch-btn flex cursor-pointer items-center gap-2 rounded-xl border border-rose-200/80 bg-white/95 px-2.5 py-1.5 text-left shadow-xs transition hover:-translate-y-0.5 hover:border-rose-400 active:scale-95";
+
+                    const dot = document.createElement("span");
+                    dot.className = "h-5 w-5 shrink-0 rounded-full border border-black/15 shadow-inner";
+                    dot.style.backgroundColor = cleanHex;
+
+                    const textWrap = document.createElement("span");
+                    textWrap.className = "flex flex-col leading-tight";
+
+                    if (c.label) {
+                        const lbl = document.createElement("span");
+                        lbl.className = "text-[10px] font-bold text-[#2A143B]";
+                        lbl.textContent = c.label;
+                        textWrap.appendChild(lbl);
+                    }
+
+                    const code = document.createElement("span");
+                    code.className = "font-mono text-[10px] font-semibold text-[#5C3D75]";
+                    code.textContent = cleanHex;
+                    textWrap.appendChild(code);
+
+                    btn.appendChild(dot);
+                    btn.appendChild(textWrap);
+
+                    btn.addEventListener("click", async () => {
+                        try {
+                            await navigator.clipboard.writeText(cleanHex);
+                            code.textContent = "Copied! ✓";
+                            window.setTimeout(() => {
+                                code.textContent = cleanHex;
+                            }, 1400);
+                        } catch {
+                        }
+                    });
+
+                    paletteEl.appendChild(btn);
+                });
+            }
+
+            if (scrollBody) scrollBody.scrollTop = 0;
+        }
+
+        function openOcModal(ocId: string) {
+            const oc = ocs.find((item) => item.id === ocId);
+            if (!oc || !modal) return;
+            currentOc = oc;
+
+            if (nameEl) nameEl.textContent = oc.name;
+
+            if (thLink) {
+                if (oc.toyhouseUrl?.trim()) {
+                    thLink.href = oc.toyhouseUrl.trim();
+                    thLink.classList.remove("hidden");
+                    thLink.classList.add("inline-flex");
+                } else {
+                    thLink.classList.add("hidden");
+                    thLink.classList.remove("inline-flex");
+                }
+            }
+
+            if (metaWrap) {
+                metaWrap.innerHTML = "";
+                if (oc.species) {
+                    const sp = document.createElement("span");
+                    sp.className = "rounded-full border border-[#6A30D2]/20 bg-[#6A30D2]/8 px-3 py-1 text-[#5A24BC]";
+                    sp.innerHTML = `Species: <strong class="text-[#2A143B]"></strong>`;
+                    sp.querySelector("strong")!.textContent = oc.species;
+                    metaWrap.appendChild(sp);
+                }
+                if (oc.pronouns) {
+                    const pr = document.createElement("span");
+                    pr.className = "rounded-full border border-rose-200 bg-[#FFF5F2] px-3 py-1 text-rose-600";
+                    pr.innerHTML = `Pronouns: <strong class="text-[#2A143B]"></strong>`;
+                    pr.querySelector("strong")!.textContent = oc.pronouns;
+                    metaWrap.appendChild(pr);
+                }
+                metaWrap.classList.toggle("hidden", metaWrap.children.length === 0);
+            }
+
+            if (formsBar) {
+                formsBar.innerHTML = "";
+                if (oc.forms.length > 1) {
+                    formsBar.classList.remove("hidden");
+                    formsBar.classList.add("flex");
+                    oc.forms.forEach((f, idx) => {
+                        const pill = document.createElement("button");
+                        pill.type = "button";
+                        pill.setAttribute("role", "tab");
+                        pill.className = "oc-form-pill";
+                        pill.textContent = `${f.formIcon ? `${f.formIcon} ` : ""}${f.formName}`;
+                        pill.addEventListener("click", () => {
+                            if (currentOc) renderForm(currentOc, idx);
+                        });
+                        formsBar.appendChild(pill);
+                    });
+                } else {
+                    formsBar.classList.add("hidden");
+                    formsBar.classList.remove("flex");
+                }
+            }
+
+            renderForm(oc, 0);
+
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeOcModal() {
+            if (!modal) return;
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+            vidEl?.pause();
+            document.body.style.overflow = "";
+        }
+
+        ocRoot.querySelectorAll<HTMLButtonElement>("[data-oc-open]").forEach((cardBtn) => {
+            cardBtn.addEventListener("click", () => {
+                const id = cardBtn.getAttribute("data-oc-open");
+                if (id) openOcModal(id);
+            });
+        });
+
+        closeBtn?.addEventListener("click", closeOcModal);
+        modal?.addEventListener("click", (e) => {
+            if (e.target === modal) closeOcModal();
+        });
+        document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && modal && !modal.classList.contains("hidden")) {
+                closeOcModal();
+            }
+        });
+    }
+</script>
+
+<style is:global>
+    /* =========================================================
+       3D FLIP CARD MECHANICS
+       ========================================================= */
+    .oc-flip-card {
+        perspective: 1100px;
+    }
+
+    .oc-flip-inner {
+        transform-style: preserve-3d;
+        transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform;
+    }
+
+    @media (hover: hover) {
+        .oc-flip-card:hover .oc-flip-inner,
+        .oc-flip-card:focus-visible .oc-flip-inner {
+            transform: rotateY(180deg);
+        }
+    }
+
+    .oc-card-face {
+        -webkit-backface-visibility: hidden;
+        backface-visibility: hidden;
+    }
+
+    .oc-card-back {
+        transform: rotateY(180deg);
+    }
+
+    /* =========================================================
+       SKETCH MODE OVERRIDES
+       ========================================================= */
+    html[data-theme="handdrawn"] button.oc-flip-card,
+    html[data-theme="handdrawn"] button.oc-flip-card:hover {
+        border: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+
+    html[data-theme="handdrawn"] .oc-card-front,
+    html[data-theme="handdrawn"] .oc-card-back,
+    html[data-theme="handdrawn"] .oc-modal-dialog {
+        background: #fffaf5 !important;
+        border: 2.5px solid #2a143b !important;
+        box-shadow: 5px 5px 0px #2a143b !important;
+    }
+
+    html[data-theme="handdrawn"] .oc-form-pill.is-active,
+    html[data-theme="handdrawn"] .oc-variant-btn.is-active {
+        background: #2a143b !important;
+        color: #fffaf5 !important;
+        border: 2px solid #2a143b !important;
+        box-shadow: 3px 3px 0px #6a30d2 !important;
+    }
+
+    html[data-theme="handdrawn"] .oc-swatch-btn {
+        background: #fffaf5 !important;
+        border: 2px solid #2a143b !important;
+        box-shadow: 2px 2px 0px #eac7c3 !important;
+    }
+</style>

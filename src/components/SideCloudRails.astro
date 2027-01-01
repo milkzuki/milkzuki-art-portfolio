@@ -8,7 +8,17 @@ interface SideCharacter {
     action?: "hop" | "wobble" | "bounce";
     size?: number;
     flip?: boolean;
+    patMessages?: string[];
 }
+
+const DEFAULT_PAT_MESSAGES = [
+    "Hehe! ♡",
+    "Pat pat~ ✨",
+    "Yay! ✦",
+    "Comfy clouds~",
+    "♪ ~ ♪",
+    "Thank you! ♡",
+];
 
 const rawChars: SideCharacter[] = Array.isArray(about.sideCharacters)
     ? about.sideCharacters.filter((c: any) => c?.imageUrl)
@@ -22,16 +32,22 @@ const RIGHT_OFFSETS = [14, 28, 12];
 
 const LEFT_DURATION = 26;  // seconds
 const RIGHT_DURATION = 30; // seconds
+
+const getMessagesJson = (char: SideCharacter) => {
+    const custom = Array.isArray(char.patMessages)
+        ? char.patMessages.map((m) => String(m).trim()).filter(Boolean)
+        : [];
+    return JSON.stringify(custom.length > 0 ? custom : DEFAULT_PAT_MESSAGES);
+};
 ---
 
-<!-- Desktop-Only Continuous Scrolling Side Cloud Rails -->
+<!-- LAYER 1: Scrolling Cloud Backgrounds (Stays behind main content at z-[1]) -->
 <div
         class="side-cloud-rails pointer-events-none fixed inset-0 z-[1] hidden overflow-hidden select-none xl:block"
         aria-hidden="true"
 >
-    <!-- ==================== LEFT CLOUD RAIL ==================== -->
+    <!-- Left Cloud Column -->
     <div class="side-rail side-rail-left absolute inset-y-0 left-0 w-[165px] 2xl:w-[215px]">
-        <!-- Seamless Cloud Background Loop (SVG only) -->
         <div class="side-cloud-track side-scroll-up">
             {[0, 1].map(() => (
                     <div class="side-cloud-tile relative h-screen min-h-[760px] w-full shrink-0">
@@ -54,45 +70,10 @@ const RIGHT_DURATION = 30; // seconds
                     </div>
             ))}
         </div>
-
-        <!-- Single-Instance Character Layer (Never duplicated) -->
-        <div class="absolute inset-0 z-[2]">
-            {leftChars.map((char, idx) => {
-                const size = char.size || 76;
-                const action = char.action || "hop";
-                const offset = LEFT_OFFSETS[idx % LEFT_OFFSETS.length];
-                const rideDelay = -((idx + 0.35) / Math.max(leftChars.length, 1)) * LEFT_DURATION;
-                const animDelay = -(idx * 1.3);
-
-                return (
-                        <div
-                                class="char-ride-up absolute top-0"
-                                style={`left: ${offset}px; animation-duration: ${LEFT_DURATION}s; animation-delay: ${rideDelay.toFixed(2)}s;`}
-                        >
-                            <div class={`char-patrol-${action}`} style={`animation-delay: ${animDelay}s;`}>
-                                <div class={`char-jump-${action}`} style={`animation-delay: ${animDelay}s;`}>
-                                    <div class={`char-wobble-${action}`} style={`animation-delay: ${animDelay}s;`}>
-                                        <img
-                                                src={char.imageUrl}
-                                                alt={char.name || ""}
-                                                loading="lazy"
-                                                decoding="async"
-                                                data-no-loader="true"
-                                                style={`width: ${size}px; height: auto; ${char.flip ? "transform: scaleX(-1);" : ""}`}
-                                                class="char-sprite block object-contain"
-                                        />
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                );
-            })}
-        </div>
     </div>
 
-    <!-- ==================== RIGHT CLOUD RAIL ==================== -->
+    <!-- Right Cloud Column -->
     <div class="side-rail side-rail-right absolute inset-y-0 right-0 w-[165px] 2xl:w-[215px]">
-        <!-- Seamless Cloud Background Loop (SVG only) -->
         <div class="side-cloud-track side-scroll-down">
             {[0, 1].map(() => (
                     <div class="side-cloud-tile relative h-screen min-h-[760px] w-full shrink-0">
@@ -115,42 +96,181 @@ const RIGHT_DURATION = 30; // seconds
                     </div>
             ))}
         </div>
+    </div>
+</div>
 
-        <!-- Single-Instance Character Layer (Never duplicated) -->
-        <div class="absolute inset-0 z-[2]">
-            {rightChars.map((char, idx) => {
-                const size = char.size || 76;
-                const action = char.action || "hop";
-                const offset = RIGHT_OFFSETS[idx % RIGHT_OFFSETS.length];
-                const rideDelay = -((idx + 0.5) / Math.max(rightChars.length, 1)) * RIGHT_DURATION;
-                const animDelay = -(idx * 1.5);
+<!-- LAYER 2: Interactive Clickable Characters ("Pat the Chibi") -->
+<div
+        class="side-cloud-rails pointer-events-none fixed inset-0 z-[15] hidden overflow-hidden select-none xl:block"
+>
+    <!-- Left Characters -->
+    <div class="absolute inset-y-0 left-0 w-[165px] 2xl:w-[215px]">
+        {leftChars.map((char, idx) => {
+            const size = char.size || 76;
+            const action = char.action || "hop";
+            const offset = LEFT_OFFSETS[idx % LEFT_OFFSETS.length];
+            const rideDelay = -((idx + 0.35) / Math.max(leftChars.length, 1)) * LEFT_DURATION;
+            const animDelay = -(idx * 1.3);
 
-                return (
-                        <div
-                                class="char-ride-down absolute top-0"
-                                style={`right: ${offset}px; animation-duration: ${RIGHT_DURATION}s; animation-delay: ${rideDelay.toFixed(2)}s;`}
-                        >
-                            <div class={`char-patrol-${action}`} style={`animation-delay: ${animDelay}s;`}>
-                                <div class={`char-jump-${action}`} style={`animation-delay: ${animDelay}s;`}>
-                                    <div class={`char-wobble-${action}`} style={`animation-delay: ${animDelay}s;`}>
-                                        <img
-                                                src={char.imageUrl}
-                                                alt={char.name || ""}
-                                                loading="lazy"
-                                                decoding="async"
-                                                data-no-loader="true"
-                                                style={`width: ${size}px; height: auto; ${char.flip ? "transform: scaleX(-1);" : ""}`}
-                                                class="char-sprite block object-contain"
-                                        />
-                                    </div>
+            return (
+                    <div
+                            class="char-ride-up absolute top-0"
+                            style={`left: ${offset}px; animation-duration: ${LEFT_DURATION}s; animation-delay: ${rideDelay.toFixed(2)}s;`}
+                    >
+                        <div class={`char-patrol-${action}`} style={`animation-delay: ${animDelay}s;`}>
+                            <div class={`char-jump-${action}`} style={`animation-delay: ${animDelay}s;`}>
+                                <div class={`char-wobble-${action}`} style={`animation-delay: ${animDelay}s;`}>
+                                    <button
+                                            type="button"
+                                            data-pat-messages={getMessagesJson(char)}
+                                            aria-label={char.name ? `Pat ${char.name}` : "Pat chibi"}
+                                            title="Click to pat! ♡"
+                                            class="chibi-pat-btn pointer-events-auto relative block cursor-pointer border-0 bg-transparent p-0 focus:outline-none"
+                                    >
+                                        <!-- Speech Bubble -->
+                                        <span class="chibi-speech-bubble pointer-events-none absolute -top-9 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-full border-2 border-white bg-white/95 px-2.5 py-1 text-[11px] font-extrabold text-[#5A24BC] shadow-md shadow-rose-400/20"></span>
+
+                                        <!-- Floating Hearts Container -->
+                                        <span class="chibi-hearts-layer pointer-events-none absolute inset-0 z-20 overflow-visible"></span>
+
+                                        <!-- Pat-Bounce Wrapper -->
+                                        <span class="chibi-pat-squash block">
+                    <img
+                            src={char.imageUrl}
+                            alt={char.name || "Side rail character"}
+                            loading="lazy"
+                            decoding="async"
+                            data-no-loader="true"
+                            style={`width: ${size}px; height: auto; ${char.flip ? "transform: scaleX(-1);" : ""}`}
+                            class="char-sprite block object-contain transition-transform duration-200 hover:scale-105"
+                    />
+                  </span>
+                                    </button>
                                 </div>
                             </div>
                         </div>
-                );
-            })}
-        </div>
+                    </div>
+            );
+        })}
+    </div>
+
+    <!-- Right Characters -->
+    <div class="absolute inset-y-0 right-0 w-[165px] 2xl:w-[215px]">
+        {rightChars.map((char, idx) => {
+            const size = char.size || 76;
+            const action = char.action || "hop";
+            const offset = RIGHT_OFFSETS[idx % RIGHT_OFFSETS.length];
+            const rideDelay = -((idx + 0.5) / Math.max(rightChars.length, 1)) * RIGHT_DURATION;
+            const animDelay = -(idx * 1.5);
+
+            return (
+                    <div
+                            class="char-ride-down absolute top-0"
+                            style={`right: ${offset}px; animation-duration: ${RIGHT_DURATION}s; animation-delay: ${rideDelay.toFixed(2)}s;`}
+                    >
+                        <div class={`char-patrol-${action}`} style={`animation-delay: ${animDelay}s;`}>
+                            <div class={`char-jump-${action}`} style={`animation-delay: ${animDelay}s;`}>
+                                <div class={`char-wobble-${action}`} style={`animation-delay: ${animDelay}s;`}>
+                                    <button
+                                            type="button"
+                                            data-pat-messages={getMessagesJson(char)}
+                                            aria-label={char.name ? `Pat ${char.name}` : "Pat chibi"}
+                                            title="Click to pat! ♡"
+                                            class="chibi-pat-btn pointer-events-auto relative block cursor-pointer border-0 bg-transparent p-0 focus:outline-none"
+                                    >
+                                        <!-- Speech Bubble -->
+                                        <span class="chibi-speech-bubble pointer-events-none absolute -top-9 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap rounded-full border-2 border-white bg-white/95 px-2.5 py-1 text-[11px] font-extrabold text-[#5A24BC] shadow-md shadow-rose-400/20"></span>
+
+                                        <!-- Floating Hearts Container -->
+                                        <span class="chibi-hearts-layer pointer-events-none absolute inset-0 z-20 overflow-visible"></span>
+
+                                        <!-- Pat-Bounce Wrapper -->
+                                        <span class="chibi-pat-squash block">
+                    <img
+                            src={char.imageUrl}
+                            alt={char.name || "Side rail character"}
+                            loading="lazy"
+                            decoding="async"
+                            data-no-loader="true"
+                            style={`width: ${size}px; height: auto; ${char.flip ? "transform: scaleX(-1);" : ""}`}
+                            class="char-sprite block object-contain transition-transform duration-200 hover:scale-105"
+                    />
+                  </span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            );
+        })}
     </div>
 </div>
+
+<script>
+    const HEART_SHAPES = ["♡", "♥", "✦", "✨", "♪"];
+    const DREAMY_HEART_COLORS = ["#F43F5E", "#EC4899", "#A855F7", "#F59E0B", "#6A30D2"];
+    const SKETCH_HEART_COLORS = ["#2A143B", "#F43F5E", "#6A30D2"];
+
+    document.querySelectorAll<HTMLButtonElement>(".chibi-pat-btn").forEach((btn) => {
+        const squashEl = btn.querySelector<HTMLElement>(".chibi-pat-squash");
+        const bubbleEl = btn.querySelector<HTMLElement>(".chibi-speech-bubble");
+        const heartsLayer = btn.querySelector<HTMLElement>(".chibi-hearts-layer");
+
+        const messages: string[] = JSON.parse(btn.getAttribute("data-pat-messages") || "[]");
+        let lastMsgIdx = -1;
+        let bubbleTimer: number | null = null;
+
+        btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+
+            // 1. Happy squish-and-pop bounce (bottom-center pivot)
+            if (squashEl) {
+                squashEl.classList.remove("is-patted");
+                void squashEl.offsetWidth;
+                squashEl.classList.add("is-patted");
+            }
+
+            // 2. Pop up a random speech bubble
+            if (bubbleEl && messages.length > 0) {
+                let nextIdx = Math.floor(Math.random() * messages.length);
+                if (messages.length > 1 && nextIdx === lastMsgIdx) {
+                    nextIdx = (nextIdx + 1) % messages.length;
+                }
+                lastMsgIdx = nextIdx;
+
+                bubbleEl.textContent = messages[nextIdx];
+                bubbleEl.classList.add("is-visible");
+
+                if (bubbleTimer !== null) window.clearTimeout(bubbleTimer);
+                bubbleTimer = window.setTimeout(() => {
+                    bubbleEl.classList.remove("is-visible");
+                }, 1600);
+            }
+
+            // 3. Spawn floating hearts & sparkles
+            if (heartsLayer) {
+                const isSketch = document.documentElement.getAttribute("data-theme") === "handdrawn";
+                const palette = isSketch ? SKETCH_HEART_COLORS : DREAMY_HEART_COLORS;
+
+                for (let i = 0; i < 5; i++) {
+                    const heart = document.createElement("span");
+                    heart.className = "chibi-float-heart";
+                    heart.textContent = HEART_SHAPES[Math.floor(Math.random() * HEART_SHAPES.length)];
+                    heart.style.left = `${22 + Math.random() * 56}%`;
+                    heart.style.top = `${10 + Math.random() * 35}%`;
+                    heart.style.color = palette[Math.floor(Math.random() * palette.length)];
+                    heart.style.fontSize = `${12 + Math.random() * 7}px`;
+                    heart.style.setProperty("--hx", `${(Math.random() - 0.5) * 46}px`);
+                    heart.style.setProperty("--hy", `${-34 - Math.random() * 30}px`);
+                    heart.style.setProperty("--hrot", `${(Math.random() - 0.5) * 40}deg`);
+                    heart.style.animationDelay = `${i * 45}ms`;
+                    heartsLayer.appendChild(heart);
+                    window.setTimeout(() => heart.remove(), 950);
+                }
+            }
+        });
+    });
+</script>
 
 <style is:global>
     /* Hard-disable on mobile/tablet screens */
@@ -158,6 +278,25 @@ const RIGHT_DURATION = 30; // seconds
         .side-cloud-rails {
             display: none !important;
         }
+    }
+
+    html[data-theme="handdrawn"] .side-cloud-rails .chibi-pat-btn,
+    html[data-theme="handdrawn"] .side-cloud-rails .chibi-pat-btn:hover,
+    html[data-theme="handdrawn"] .side-cloud-rails .chibi-pat-btn:active,
+    html[data-theme="handdrawn"] .side-cloud-rails .chibi-pat-btn:focus,
+    html[data-theme="handdrawn"] .side-cloud-rails .chibi-pat-btn img {
+        border: 0 !important;
+        outline: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+    }
+
+    html[data-theme="handdrawn"] .side-cloud-rails .chibi-pat-btn::before,
+    html[data-theme="handdrawn"] .side-cloud-rails .chibi-pat-btn::after {
+        content: none !important;
+        display: none !important;
+        border: 0 !important;
     }
 
     /* Continuous Seamless Vertical Cloud Scrolling */
@@ -223,6 +362,72 @@ const RIGHT_DURATION = 30; // seconds
     }
 
     /* =========================================================
+       PAT THE CHIBI INTERACTION
+       ========================================================= */
+    .chibi-pat-squash {
+        transform-origin: 50% 100%;
+        will-change: transform;
+    }
+
+    .chibi-pat-squash.is-patted {
+        animation: chibi-pat-bounce 520ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes chibi-pat-bounce {
+        0% {
+            transform: scale(1, 1);
+        }
+        22% {
+            transform: scale(1.24, 0.76);
+        }
+        52% {
+            transform: scale(0.9, 1.15) translateY(-10px);
+        }
+        78% {
+            transform: scale(1.06, 0.95);
+        }
+        100% {
+            transform: scale(1, 1);
+        }
+    }
+
+    .chibi-speech-bubble {
+        opacity: 0;
+        transform: translate(-50%, 6px) scale(0.85);
+        transition: opacity 180ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .chibi-speech-bubble.is-visible {
+        opacity: 1;
+        transform: translate(-50%, 0px) scale(1);
+    }
+
+    .chibi-float-heart {
+        position: absolute;
+        font-weight: 800;
+        line-height: 1;
+        pointer-events: none;
+        user-select: none;
+        will-change: transform, opacity;
+        animation: chibi-heart-rise 850ms ease-out forwards;
+    }
+
+    @keyframes chibi-heart-rise {
+        0% {
+            opacity: 0;
+            transform: translate3d(0, 4px, 0) scale(0.5) rotate(0deg);
+        }
+        20% {
+            opacity: 1;
+            transform: translate3d(calc(var(--hx) * 0.3), -10px, 0) scale(1.15) rotate(var(--hrot));
+        }
+        100% {
+            opacity: 0;
+            transform: translate3d(var(--hx), var(--hy), 0) scale(0.85) rotate(var(--hrot));
+        }
+    }
+
+    /* =========================================================
        CHARACTER ANIMATIONS (Bottom-Center Pivot: 50% 100%)
        ========================================================= */
     .char-wobble-hop,
@@ -240,9 +445,11 @@ const RIGHT_DURATION = 30; // seconds
     .char-patrol-hop {
         animation: char-scurry 5.6s ease-in-out infinite;
     }
+
     .char-jump-hop {
         animation: char-hop-y 1.35s ease-in-out infinite;
     }
+
     .char-wobble-hop {
         animation: char-squash-wobble 1.35s ease-in-out infinite;
     }
@@ -251,9 +458,11 @@ const RIGHT_DURATION = 30; // seconds
     .char-patrol-wobble {
         animation: char-scurry-soft 6.4s ease-in-out infinite;
     }
+
     .char-jump-wobble {
         animation: char-mini-bob 2s ease-in-out infinite;
     }
+
     .char-wobble-wobble {
         animation: char-sway-wobble 1.8s ease-in-out infinite;
     }
@@ -262,9 +471,11 @@ const RIGHT_DURATION = 30; // seconds
     .char-patrol-bounce {
         animation: char-scurry 6.2s ease-in-out infinite;
     }
+
     .char-jump-bounce {
         animation: char-big-jump 1.6s cubic-bezier(0.35, 0, 0.25, 1) infinite;
     }
+
     .char-wobble-bounce {
         animation: char-big-squash 1.6s ease-in-out infinite;
     }
@@ -409,6 +620,13 @@ const RIGHT_DURATION = 30; // seconds
 
     html[data-theme="handdrawn"] .char-sprite {
         filter: drop-shadow(3px 3px 0px rgba(42, 20, 59, 0.28)) !important;
+    }
+
+    html[data-theme="handdrawn"] .chibi-speech-bubble {
+        background: #fffaf5 !important;
+        color: #2a143b !important;
+        border: 2px solid #2a143b !important;
+        box-shadow: 3px 3px 0px #6a30d2 !important;
     }
 
     @media (prefers-reduced-motion: reduce) {
