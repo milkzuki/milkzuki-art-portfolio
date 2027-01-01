@@ -26,22 +26,33 @@
       "subtitle": "Thank you so much to all my amazing friends for these wonderful birthday gifts!",
       "slides": [
         {
-          "title": "Birthday Surprise!",
-          "artistName": "FriendOne",
-          "artistUrl": "https://x.com/friendone",
-          "message": "Happy birthday!!",
+          "title": "The Lil Birthday Party",
+          "artistName": "Sun (Artist: Karani)",
+          "artistUrl": "https://www.facebook.com/QKarani",
+          "message": "Enjoying the cozy party with my friends~ ^^",
           "images": [
-            "https://res.cloudinary.com/YOUR_CLOUD_NAME/image/upload/v1/bday-art-1.png"
+            "https://res.cloudinary.com/vyvtthdz/image/upload/v1798793896/1000009424.png"
           ]
         },
         {
-          "title": "Mini Birthday Comic",
-          "artistName": "FriendTwo",
-          "artistUrl": "https://x.com/friendtwo",
-          "message": "Flip through the pages!",
+          "title": "Birthday Surprise!",
+          "artistName": "Sun (Artist: Karani)",
+          "artistUrl": "https://www.facebook.com/QKarani",
+          "message": "Aurora being a goat O-O",
           "images": [
-            "https://res.cloudinary.com/YOUR_CLOUD_NAME/image/upload/v1/bday-comic-p1.png",
-            "https://res.cloudinary.com/YOUR_CLOUD_NAME/image/upload/v1/bday-comic-p2.png"
+            "https://res.cloudinary.com/vyvtthdz/image/upload/v1798793908/goatkarani.png"
+          ]
+        },
+        {
+          "title": "Birthday with the gang :3",
+          "artistName": "Sun & Hein (Artist: Uni)",
+          "artistUrl": "https://www.facebook.com/profile.php?id=100094497438816",
+          "message": "\"Happy Birthday!\"",
+          "images": [
+            "https://res.cloudinary.com/vyvtthdz/image/upload/v1798793996/uni1.png",
+            "https://res.cloudinary.com/vyvtthdz/image/upload/v1798793998/uni2.png",
+            "https://res.cloudinary.com/vyvtthdz/image/upload/v1798794029/uni3.png",
+            "https://res.cloudinary.com/vyvtthdz/image/upload/v1798793998/uni4.png"
           ]
         }
       ]
