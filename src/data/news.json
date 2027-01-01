@@ -1,0 +1,50 @@
+{
+  "birthdayConfig": {
+    "enabled": true,
+    "month": 1,
+    "day": 15,
+    "timezoneOffset": "+07:00",
+    "countdownDaysBefore": 30,
+    "showcaseDaysAfter": 10,
+    "label": "Birthday in",
+    "celebrateLabel": "It's my Birthday! View Art 🎂"
+  },
+  "items": [
+    {
+      "id": "welcome",
+      "tabLabel": "Welcome",
+      "badge": "✦",
+      "layout": "welcome",
+      "title": "Welcome to my little art corner ♡",
+      "heroImage": "https://res.cloudinary.com/vyvtthdz/video/upload/f_auto,q_aauto:best/v1798758738/Main-50000kb.mov"
+    }
+  ],
+  "birthdayYears": [
+    {
+      "year": 2027,
+      "title": "2027 Birthday Gift Showcase 🎉",
+      "subtitle": "Thank you so much to all my amazing friends for these wonderful birthday gifts!",
+      "slides": [
+        {
+          "title": "Birthday Surprise!",
+          "artistName": "FriendOne",
+          "artistUrl": "https://x.com/friendone",
+          "message": "Happy birthday!!",
+          "images": [
+            "https://res.cloudinary.com/YOUR_CLOUD_NAME/image/upload/v1/bday-art-1.png"
+          ]
+        },
+        {
+          "title": "Mini Birthday Comic",
+          "artistName": "FriendTwo",
+          "artistUrl": "https://x.com/friendtwo",
+          "message": "Flip through the pages!",
+          "images": [
+            "https://res.cloudinary.com/YOUR_CLOUD_NAME/image/upload/v1/bday-comic-p1.png",
+            "https://res.cloudinary.com/YOUR_CLOUD_NAME/image/upload/v1/bday-comic-p2.png"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+---
+import newsData from "../data/news.json";
+
+const cfg = newsData.birthdayConfig || { enabled: false, month: 1, day: 1 };
+const years = (newsData.birthdayYears || []).map((y: any) => y.year).filter(Boolean);
+const label = cfg.label || "Birthday in";
+const celebrateLabel = cfg.celebrateLabel || "It's my Birthday! View Art 🎂";
+---
+
+{cfg.enabled && (
+<div
+        id="bday-countdown-root"
+        data-bday-config={JSON.stringify(cfg)}
+        data-bday-years={JSON.stringify(years)}
+        class="fixed right-3 bottom-22 z-40 hidden sm:right-5 sm:bottom-6 select-none"
+>
+    <div class="bday-countdown-bubble relative flex items-center gap-2.5 rounded-full border-2 border-white/95 bg-white/90 px-3.5 py-2 shadow-xl shadow-rose-500/20 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5">
+        <!-- Countdown State (30 days before -> Birthday) -->
+        <div id="bday-counting-view" class="hidden items-center gap-2">
+        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-300 via-rose-400 to-[#6A30D2] text-sm shadow-xs">
+          🎂
+        </span>
+            <div class="leading-tight">
+                <p class="text-[10px] font-bold tracking-wider text-rose-500 uppercase">
+                    {label}
+                </p>
+                <p
+                        id="bday-timer-text"
+                        class="text-xs font-extrabold text-[#2A143B] tabular-nums sm:text-sm"
+                >
+                    --d --h --m --s
+                </p>
+            </div>
+        </div>
+
+        <!-- Celebration State (Birthday -> 10 days after) -->
+        <button
+                type="button"
+                id="bday-jump-btn"
+                class="bday-jump-btn hidden cursor-pointer items-center gap-1.5 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-[#6A30D2] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-md shadow-rose-500/30 transition hover:scale-105 hover:brightness-110 active:scale-95"
+        >
+            <span class="animate-bounce">🎉</span>
+            <span>{celebrateLabel}</span>
+        </button>
+
+        <!-- Small Close Button -->
+        <button
+                type="button"
+                id="bday-dismiss-btn"
+                aria-label="Hide birthday countdown"
+                title="Hide"
+                class="flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-xs font-bold text-[#6E4F87] transition hover:bg-rose-100 hover:text-rose-600"
+        >
+            ×
+        </button>
+    </div>
+</div>
+    )}
+
+<script>
+    import { getBirthdayCycleState, type BirthdayConfig } from "../utils/birthdayCycle";
+
+    const root = document.getElementById("bday-countdown-root");
+    if (root) {
+        const cfg: BirthdayConfig = JSON.parse(root.getAttribute("data-bday-config") || "{}");
+        const years: number[] = JSON.parse(root.getAttribute("data-bday-years") || "[]");
+
+        const countingView = document.getElementById("bday-counting-view");
+        const timerText = document.getElementById("bday-timer-text");
+        const jumpBtn = document.getElementById("bday-jump-btn");
+        const dismissBtn = document.getElementById("bday-dismiss-btn");
+
+        let dismissed = false;
+        let lastPhase: string | null = null;
+        let intervalId: number | null = null;
+
+        function tick() {
+            if (dismissed) return;
+            const state = getBirthdayCycleState(cfg, Date.now(), years);
+
+            if (lastPhase !== null && lastPhase !== state.phase) {
+                window.dispatchEvent(new CustomEvent("birthday:phase-changed"));
+            }
+            lastPhase = state.phase;
+
+            if (state.phase === "hidden") {
+                root.classList.add("hidden");
+                return;
+            }
+
+            root.classList.remove("hidden");
+
+            if (state.phase === "celebrating") {
+                countingView?.classList.add("hidden");
+                countingView?.classList.remove("flex");
+                jumpBtn?.classList.remove("hidden");
+                jumpBtn?.classList.add("inline-flex");
+                return;
+            }
+
+            // Countdown phase
+            jumpBtn?.classList.add("hidden");
+            jumpBtn?.classList.remove("inline-flex");
+            countingView?.classList.remove("hidden");
+            countingView?.classList.add("flex");
+
+            if (state.nextBirthdayMs && timerText) {
+                const diff = Math.max(0, state.nextBirthdayMs - Date.now());
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const mins = Math.floor((diff / (1000 * 60)) % 60);
+                const secs = Math.floor((diff / 1000) % 60);
+                const pad = (n: number) => String(n).padStart(2, "0");
+
+                timerText.textContent =
+                    days > 0
+                        ? `${days}d ${pad(hours)}h ${pad(mins)}m ${pad(secs)}s`
+                        : `${pad(hours)}h ${pad(mins)}m ${pad(secs)}s`;
+            }
+        }
+
+        jumpBtn?.addEventListener("click", () => {
+            const bdayTab = document.getElementById("active-bday-tab-btn");
+            if (bdayTab && !bdayTab.classList.contains("hidden")) {
+                bdayTab.click();
+                document.getElementById("welcome-news")?.scrollIntoView({ behavior: "smooth", block: "start" });
+            } else {
+                // Fallback if current year has no art uploaded yet: open Archive if available
+                document.getElementById("open-bday-archive-btn")?.click();
+            }
+        });
+
+        dismissBtn?.addEventListener("click", () => {
+            dismissed = true;
+            if (intervalId !== null) clearInterval(intervalId);
+            root.classList.add("hidden");
+        });
+
+        tick();
+        intervalId = window.setInterval(tick, 1000);
+    }
+</script>

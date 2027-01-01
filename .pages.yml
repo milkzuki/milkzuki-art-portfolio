@@ -226,3 +226,125 @@ content:
             label: "YouTube / YouTube Music URL"
             type: string
             required: true
+  - name: news
+    label: "Welcome, News & Birthday Archive"
+    path: src/data/news.json
+    type: file
+    fields:
+      - name: birthdayConfig
+        label: "Recurring Birthday Settings"
+        type: object
+        fields:
+          - name: enabled
+            label: "Enable Birthday System"
+            type: boolean
+          - name: month
+            label: "Birthday Month (1-12)"
+            type: number
+            required: true
+          - name: day
+            label: "Birthday Day (1-31)"
+            type: number
+            required: true
+          - name: timezoneOffset
+            label: "Timezone Offset (e.g. +07:00)"
+            type: string
+          - name: countdownDaysBefore
+            label: "Show Countdown X Days Before (Default: 30)"
+            type: number
+          - name: showcaseDaysAfter
+            label: "Keep in Main Section X Days After (Default: 10)"
+            type: number
+          - name: label
+            label: "Countdown Label"
+            type: string
+          - name: celebrateLabel
+            label: "Button Text When Birthday Arrives"
+            type: string
+      - name: items
+        label: "Main News Tabs (Welcome & Other News)"
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: "Tab ID (e.g. welcome)"
+            type: string
+            required: true
+          - name: tabLabel
+            label: "Tab Label"
+            type: string
+            required: true
+          - name: badge
+            label: "Badge / Emoji (Optional)"
+            type: string
+          - name: layout
+            label: "Layout Type"
+            type: select
+            options:
+              values:
+                - value: welcome
+                  label: "Welcome Art"
+                - value: slideshow
+                  label: "Art Slideshow"
+                - value: sections
+                  label: "Multi-Section News"
+          - name: title
+            label: "Headline"
+            type: string
+          - name: subtitle
+            label: "Subtitle / Short Intro"
+            type: text
+          - name: heroImage
+            label: "Welcome Art URL (Image / GIF / MP4 / MOV)"
+            type: string
+          - name: sections
+            label: "News Sections (for Multi-Section layout)"
+            type: object
+            list: true
+            fields:
+              - name: heading
+                label: "Section Heading"
+                type: string
+              - name: body
+                label: "Section Text"
+                type: text
+              - name: imageUrl
+                label: "Optional Media URL"
+                type: string
+      - name: birthdayYears
+        label: "Birthday Art Collections (By Year)"
+        type: object
+        list: true
+        fields:
+          - name: year
+            label: "Year (e.g. 2027)"
+            type: number
+            required: true
+          - name: title
+            label: "Headline (e.g. 2027 Birthday Gift Showcase 🎉)"
+            type: string
+          - name: subtitle
+            label: "Thank You Note / Intro"
+            type: text
+          - name: slides
+            label: "Birthday Artworks & Comics"
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: "Artwork / Comic Title"
+                type: string
+              - name: artistName
+                label: "Gift From (Artist Name)"
+                type: string
+              - name: artistUrl
+                label: "Artist Link (Optional)"
+                type: string
+              - name: message
+                label: "Birthday Note / Caption (Optional)"
+                type: text
+              - name: images
+                label: "Media URLs (1 for single art/video, multiple for a Comic)"
+                type: string
+                list: true
+                required: true

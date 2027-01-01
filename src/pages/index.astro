@@ -5,6 +5,8 @@ import "../styles/sketch.css";
 import about from "../data/about.json";
 import Background from "../components/Background.astro";
 import Navbar from "../components/Navbar.astro";
+import WelcomeNews from "../components/WelcomeNews.astro";
+import BirthdayCountdown from "../components/BirthdayCountdown.astro";
 import Hero from "../components/Hero.astro";
 import SectionTabs from "../components/SectionTabs.astro";
 import AboutMe from "../components/AboutMe.astro";
@@ -50,7 +52,8 @@ import MusicCloud from "../components/MusicCloud.astro";
 <Navbar />
 
 <main class="mx-auto max-w-6xl px-6">
-    <Hero />
+    <WelcomeNews />
+    <!--<Hero />-->
 
     <SectionTabs>
         <div slot="about">
@@ -70,6 +73,7 @@ import MusicCloud from "../components/MusicCloud.astro";
 
 <SectionPopup />
 <Lightbox />
-<MusicCloud/>
+<MusicCloud />
+<BirthdayCountdown />
 </body>
 </html>

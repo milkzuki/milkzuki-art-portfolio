@@ -254,6 +254,8 @@ const firstAvatar = avatars[0];
         const dots = carousel.querySelectorAll<HTMLButtonElement>(".about-avatar-dot");
 
         let activeIdx = 0;
+        let autoTimer: number | null = null;
+        const AUTO_SWITCH_MS = 5000;
 
         function showAvatar(index: number) {
             if (avatars.length === 0) return;
@@ -295,12 +297,42 @@ const firstAvatar = avatars[0];
             });
         }
 
-        prevBtn?.addEventListener("click", () => showAvatar(activeIdx - 1));
-        nextBtn?.addEventListener("click", () => showAvatar(activeIdx + 1));
+        function stopAutoSwitch() {
+            if (autoTimer !== null) {
+                clearInterval(autoTimer);
+                autoTimer = null;
+            }
+        }
+
+        function startAutoSwitch() {
+            if (avatars.length <= 1) return;
+            stopAutoSwitch();
+            autoTimer = window.setInterval(() => {
+                showAvatar(activeIdx + 1);
+            }, AUTO_SWITCH_MS);
+        }
+
+        prevBtn?.addEventListener("click", () => {
+            showAvatar(activeIdx - 1);
+            startAutoSwitch();
+        });
+
+        nextBtn?.addEventListener("click", () => {
+            showAvatar(activeIdx + 1);
+            startAutoSwitch();
+        });
+
         dots.forEach((dot) => {
             dot.addEventListener("click", () => {
                 showAvatar(Number(dot.getAttribute("data-avatar-dot") || 0));
+                startAutoSwitch();
             });
         });
+
+        // Pause while hovering so visitors can click the artist link without it switching mid-click
+        carousel.addEventListener("mouseenter", stopAutoSwitch);
+        carousel.addEventListener("mouseleave", startAutoSwitch);
+
+        startAutoSwitch();
     }
 </script>

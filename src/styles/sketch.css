@@ -309,6 +309,84 @@ html[data-theme="handdrawn"] .floating-music-note {
     animation-timing-function: steps(18, end);
 }
 
+/* WELCOME NEWS & BIRTHDAY SHOWCASE (SKETCH MODE) */
+html[data-theme="handdrawn"] .news-tab-btn {
+    background: #FFFAF5 !important;
+    color: #1a1a1a !important;
+    border-color: #2A143B !important;
+    box-shadow: 2px 2px 0px #2A143B !important;
+}
+
+html[data-theme="handdrawn"] .news-tab-btn.is-active {
+    background: #1a1a1a !important;
+    color: #FFFAF5 !important;
+    box-shadow: 3px 3px 0px #6A30D2 !important;
+}
+
+html[data-theme="handdrawn"] .news-panel,
+html[data-theme="handdrawn"] .birthday-panel {
+    background: #FFFAF5 !important;
+    border-color: #2A143B !important;
+    box-shadow: 5px 5px 0px #2A143B !important;
+}
+
+html[data-theme="handdrawn"] .birthday-stage {
+    background: #FFFFFF !important;
+    border-color: #2A143B !important;
+    box-shadow: 4px 4px 0px #6A30D2 !important;
+}
+
+html[data-theme="handdrawn"] .birthday-pill,
+html[data-theme="handdrawn"] .comic-controls-bar {
+    background: #FFFAF5 !important;
+    border: 2px dashed #2A143B !important;
+    color: #1a1a1a !important;
+}
+
+html[data-theme="handdrawn"] .comic-pill.is-active {
+    background: #1a1a1a !important;
+    color: #FFFAF5 !important;
+}
+
+html[data-theme="handdrawn"] .bday-confetti {
+    color: #1a1a1a !important;
+    animation-timing-function: steps(20, end);
+}
+
+/* FLOATING BIRTHDAY COUNTDOWN (SKETCH MODE) */
+html[data-theme="handdrawn"] .bday-countdown-bubble {
+    background: #FFFAF5 !important;
+    border-color: #2A143B !important;
+    box-shadow: 4px 4px 0px #2A143B !important;
+}
+
+html[data-theme="handdrawn"] .bday-jump-btn {
+    background: #1a1a1a !important;
+    color: #FFFAF5 !important;
+    box-shadow: 3px 3px 0px #6A30D2 !important;
+}
+
+/* BIRTHDAY ARCHIVE PILL & MODAL (SKETCH MODE) */
+html[data-theme="handdrawn"] .bday-archive-pill,
+html[data-theme="handdrawn"] .archive-year-btn {
+    background: #FFFAF5 !important;
+    color: #1a1a1a !important;
+    border: 2px solid #2A143B !important;
+    box-shadow: 2px 2px 0px #2A143B !important;
+}
+
+html[data-theme="handdrawn"] .archive-year-btn.is-active {
+    background: #1a1a1a !important;
+    color: #FFFAF5 !important;
+    box-shadow: 3px 3px 0px #6A30D2 !important;
+}
+
+html[data-theme="handdrawn"] .bday-archive-dialog {
+    background: #FFFAF5 !important;
+    border-color: #2A143B !important;
+    box-shadow: 6px 6px 0px #2A143B !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
     [data-theme="handdrawn"] .floating-sparkle,
     [data-theme="handdrawn"] * {
