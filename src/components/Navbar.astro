@@ -15,9 +15,9 @@ import about from "../data/about.json";
         >
             <defs>
                 <linearGradient id="header-cloud-dreamy" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#FFF7F5" stop-opacity="0.96" />
-                    <stop offset="55%" stop-color="#FFF0EB" stop-opacity="0.94" />
-                    <stop offset="100%" stop-color="#F1EBFF" stop-opacity="0.95" />
+                    <stop offset="0%" stop-color="#FFF7F5" stop-opacity="0.96"/>
+                    <stop offset="55%" stop-color="#FFF0EB" stop-opacity="0.94"/>
+                    <stop offset="100%" stop-color="#F1EBFF" stop-opacity="0.95"/>
                 </linearGradient>
             </defs>
             <!-- Soft back mist layer -->
@@ -96,6 +96,17 @@ import about from "../data/about.json";
                 <span id="theme-toggle-label">Sketch Mode</span>
             </button>
 
+            <!-- Cursor Trail Toggle (Desktop Only) -->
+            <button
+                    id="cursor-trail-toggle"
+                    type="button"
+                    title="Toggle cursor sparkle trail"
+                    aria-label="Toggle cursor sparkle trail"
+                    class="hidden cursor-pointer items-center gap-1 rounded-full border border-[#6A30D2]/30 bg-white/85 px-2.5 py-1.5 text-xs font-bold text-[#4B2C66] shadow-sm transition hover:border-rose-400 hover:text-rose-600 sm:inline-flex"
+            >
+                <span id="cursor-trail-icon">✨</span>
+            </button>
+
             <a
                     href="#order"
                     data-tab-link="order"
@@ -139,5 +150,25 @@ import about from "../data/about.json";
         } else {
             applyTheme();
         }
+    });
+
+    const trailBtn = document.getElementById("cursor-trail-toggle");
+    const trailIcon = document.getElementById("cursor-trail-icon");
+
+    function syncTrailUI() {
+        const isOn = localStorage.getItem("portfolio-cursor-trail") !== "off";
+        if (trailIcon) trailIcon.textContent = isOn ? "✨" : "○";
+        if (trailBtn) {
+            trailBtn.classList.toggle("opacity-55", !isOn);
+            trailBtn.title = isOn ? "Cursor trail: ON (click to disable)" : "Cursor trail: OFF (click to enable)";
+        }
+    }
+
+    syncTrailUI();
+
+    trailBtn?.addEventListener("click", () => {
+        const nextOn = localStorage.getItem("portfolio-cursor-trail") === "off";
+        window.dispatchEvent(new CustomEvent("cursor-trail:set", {detail: {enabled: nextOn}}));
+        syncTrailUI();
     });
 </script>

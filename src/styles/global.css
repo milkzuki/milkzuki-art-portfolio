@@ -10,6 +10,21 @@ video {
     user-select: none;
 }
 
+/* Prevent text highlighting when dragging the mouse */
+html:not([data-cursor-fx="off"]) body {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* Keep inputs/textareas selectable if you ever add a form */
+input,
+textarea {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
 /* Stylized Media Loading Overlay (Dreamy Mode) */
 .media-loader-overlay {
     position: absolute;
@@ -97,5 +112,40 @@ video {
     50% {
         transform: scale(1.15);
         opacity: 1;
+    }
+}
+
+/* =========================================================
+   THEME-MATCHED CUSTOM CURSORS (Disabled when data-cursor-fx="off")
+   ========================================================= */
+@media (pointer: fine) {
+    /* DREAMY MODE: Starlight Cursor */
+    html:not([data-cursor-fx="off"]),
+    html:not([data-cursor-fx="off"]) body {
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FFF5F8'/%3E%3Cstop offset='50%25' stop-color='%23F43F5E'/%3E%3Cstop offset='100%25' stop-color='%236A30D2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M4 4 L14 25 L17.5 17.5 L25 14 Z' fill='url(%23g)' stroke='%23FFFFFF' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M24 3 L25.3 6.7 L29 8 L25.3 9.3 L24 13 L22.7 9.3 L19 8 L22.7 6.7 Z' fill='%23F59E0B' stroke='%23FFFFFF' stroke-width='1' stroke-linejoin='round'/%3E%3C/svg%3E") 4 4, auto;
+    }
+
+    /* DREAMY MODE: Hovering Links & Buttons */
+    html:not([data-cursor-fx="off"]) a,
+    html:not([data-cursor-fx="off"]) button,
+    html:not([data-cursor-fx="off"]) [role="button"],
+    html:not([data-cursor-fx="off"]) [role="tab"],
+    html:not([data-cursor-fx="off"]) .cursor-pointer {
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M13 2 L16.2 9.8 L24 13 L16.2 16.2 L13 24 L9.8 16.2 L2 13 L9.8 9.8 Z' fill='%23F43F5E' stroke='%23FFFFFF' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M25 19 L26.2 22.3 L29.5 23.5 L26.2 24.7 L25 28 L23.8 24.7 L20.5 23.5 L23.8 22.3 Z' fill='%236A30D2' stroke='%23FFFFFF' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 13 13, pointer !important;
+    }
+
+    /* SKETCH MODE: Hand-Drawn Pencil */
+    html[data-theme="handdrawn"]:not([data-cursor-fx="off"]),
+    html[data-theme="handdrawn"]:not([data-cursor-fx="off"]) body {
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M2 2 L11 5 L27 21 C28.5 22.5 28.5 25 27 26.5 L26.5 27 C25 28.5 22.5 28.5 21 27 L5 11 Z' fill='%23FFF5F2' stroke='%232A143B' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M20 14 L25.5 19.5 L19.5 25.5 L14 20 Z' fill='%23EAC7C3' stroke='%232A143B' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M2 2 L7 3.7 L3.7 7 Z' fill='%232A143B'/%3E%3Cline x1='8' y1='14' x2='14' y2='8' stroke='%232A143B' stroke-width='1.8'/%3E%3C/svg%3E") 2 2, auto;
+    }
+
+    /* SKETCH MODE: Hovering Links & Buttons */
+    html[data-theme="handdrawn"]:not([data-cursor-fx="off"]) a,
+    html[data-theme="handdrawn"]:not([data-cursor-fx="off"]) button,
+    html[data-theme="handdrawn"]:not([data-cursor-fx="off"]) [role="button"],
+    html[data-theme="handdrawn"]:not([data-cursor-fx="off"]) [role="tab"],
+    html[data-theme="handdrawn"]:not([data-cursor-fx="off"]) .cursor-pointer {
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M2 2 L11 5 L27 21 C28.5 22.5 28.5 25 27 26.5 L26.5 27 C25 28.5 22.5 28.5 21 27 L5 11 Z' fill='%23F3E8FF' stroke='%232A143B' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M20 14 L25.5 19.5 L19.5 25.5 L14 20 Z' fill='%236A30D2' stroke='%232A143B' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M2 2 L7 3.7 L3.7 7 Z' fill='%23F43F5E'/%3E%3Cpath d='M25 3 L26.2 6.3 L29.5 7.5 L26.2 8.7 L25 12 L23.8 8.7 L20.5 7.5 L23.8 6.3 Z' fill='%23F43F5E' stroke='%232A143B' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 2 2, pointer !important;
     }
 }
