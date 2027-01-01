@@ -14,13 +14,12 @@
   "avatars": [
     {
       "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798788743/image0.jpg",
-      "artistName": "aaaaaaaaaaaaaa",
-      "artistUrl": "https://x.com/artistone"
+      "artistName": "Mef Mellof",
+      "artistUrl": "https://www.facebook.com/MqRuchj?rdid=ozCuOFmaO86gGzzi&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F157Hw6Ky3jb%2F#"
     },
     {
       "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798755469/Aurora.png",
-      "artistName": "Me",
-      "artistUrl": ""
+      "artistName": "Me"
     }
   ],
   "welcomeGifUrl": "https://res.cloudinary.com/vyvtthdz/video/upload/f_auto,q_auto:best/v1798758738/Main-50000kb.mov",
