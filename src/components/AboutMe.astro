@@ -11,7 +11,7 @@ const avatars: AvatarItem[] =
     Array.isArray(aboutMe.avatars) && aboutMe.avatars.length > 0
         ? aboutMe.avatars.filter((a) => a?.imageUrl)
         : aboutMe.avatarUrl
-            ? [{ imageUrl: aboutMe.avatarUrl, artistName: aboutMe.artistName, artistUrl: "" }]
+            ? [{imageUrl: aboutMe.avatarUrl, artistName: aboutMe.artistName, artistUrl: ""}]
             : [];
 
 const firstAvatar = avatars[0];
@@ -43,11 +43,21 @@ const firstAvatar = avatars[0];
                                 <!-- Gradient Ring + Clipped Image Frame -->
                                 <div class="rounded-[2.2rem] bg-gradient-to-tr from-rose-400 via-pink-300 to-[#6A30D2] p-1.5 shadow-lg shadow-rose-400/25 transition duration-300 group-hover:rotate-1">
                                     <div class="relative h-56 w-56 overflow-hidden rounded-[1.9rem] border-4 border-white bg-gradient-to-br from-[#FFF0EB] via-[#EAC7C3]/50 to-[#9996FF]/35">
+                                        <!-- Stylized Loading View (Dreamy & Sketch Modes) -->
+                                        <div id="about-avatar-loader" class="media-loader-overlay" aria-live="polite">
+                                            <div class="relative flex items-center justify-center">
+                                                <div class="media-loader-spinner"></div>
+                                                <span class="media-loader-icon">✦</span>
+                                            </div>
+                                        </div>
+
                                         <img
                                                 id="about-avatar-img"
                                                 src={firstAvatar.imageUrl}
                                                 alt={firstAvatar.artistName ? `Avatar art by ${firstAvatar.artistName}` : "Artist persona avatar"}
-                                                class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                                                decoding="async"
+                                                data-no-loader="true"
+                                                class="media-fade-target is-loading h-full w-full object-cover transition duration-300 group-hover:scale-105"
                                         />
 
                                         {avatars.length > 1 && (
@@ -56,7 +66,7 @@ const firstAvatar = avatars[0];
                                                             type="button"
                                                             id="about-avatar-prev"
                                                             aria-label="Previous profile picture"
-                                                            class="absolute top-1/2 left-2 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/85 text-sm font-bold text-[#2A143B] shadow-md backdrop-blur-sm transition hover:bg-rose-500 hover:text-white sm:opacity-0 sm:group-hover:opacity-100"
+                                                            class="absolute top-1/2 left-2 z-20 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/85 text-sm font-bold text-[#2A143B] shadow-md backdrop-blur-sm transition hover:bg-rose-500 hover:text-white sm:opacity-0 sm:group-hover:opacity-100"
                                                     >
                                                         ‹
                                                     </button>
@@ -64,7 +74,7 @@ const firstAvatar = avatars[0];
                                                             type="button"
                                                             id="about-avatar-next"
                                                             aria-label="Next profile picture"
-                                                            class="absolute top-1/2 right-2 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/85 text-sm font-bold text-[#2A143B] shadow-md backdrop-blur-sm transition hover:bg-rose-500 hover:text-white sm:opacity-0 sm:group-hover:opacity-100"
+                                                            class="absolute top-1/2 right-2 z-20 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/85 text-sm font-bold text-[#2A143B] shadow-md backdrop-blur-sm transition hover:bg-rose-500 hover:text-white sm:opacity-0 sm:group-hover:opacity-100"
                                                     >
                                                         ›
                                                     </button>
@@ -246,6 +256,7 @@ const firstAvatar = avatars[0];
     if (carousel) {
         const avatars: AvatarItem[] = JSON.parse(carousel.getAttribute("data-avatars") || "[]");
         const imgEl = document.getElementById("about-avatar-img") as HTMLImageElement | null;
+        const loaderEl = document.getElementById("about-avatar-loader");
         const prevBtn = document.getElementById("about-avatar-prev");
         const nextBtn = document.getElementById("about-avatar-next");
         const creditWrap = document.getElementById("about-avatar-credit");
@@ -254,18 +265,77 @@ const firstAvatar = avatars[0];
         const dots = carousel.querySelectorAll<HTMLButtonElement>(".about-avatar-dot");
 
         let activeIdx = 0;
+        let renderToken = 0;
         let autoTimer: number | null = null;
         const AUTO_SWITCH_MS = 5000;
+
+        function showLoader() {
+            loaderEl?.classList.remove("is-hidden");
+        }
+
+        function hideLoader() {
+            loaderEl?.classList.add("is-hidden");
+        }
+
+        function prefetchNextAvatar() {
+            if (avatars.length <= 1) return;
+            const nextUrl = avatars[(activeIdx + 1) % avatars.length]?.imageUrl;
+            if (!nextUrl) return;
+            const run = () => {
+                const pre = new Image();
+                pre.decoding = "async";
+                pre.src = nextUrl;
+            };
+            if ("requestIdleCallback" in window) {
+                (window as any).requestIdleCallback(run, {timeout: 2000});
+            } else {
+                window.setTimeout(run, 400);
+            }
+        }
+
+        function loadAvatarImage(url: string, alt: string) {
+            if (!imgEl) return;
+            const token = ++renderToken;
+
+            showLoader();
+            imgEl.onload = null;
+            imgEl.onerror = null;
+            imgEl.classList.add("is-loading");
+            imgEl.removeAttribute("src");
+
+            let finished = false;
+            const reveal = () => {
+                if (finished || token !== renderToken) return;
+                finished = true;
+                imgEl.classList.remove("is-loading");
+                hideLoader();
+                prefetchNextAvatar();
+            };
+
+            imgEl.onload = reveal;
+            imgEl.onerror = () => {
+                if (token !== renderToken) return;
+                imgEl.classList.remove("is-loading");
+                hideLoader();
+            };
+
+            imgEl.alt = alt;
+            imgEl.src = url;
+
+            if (imgEl.complete && imgEl.naturalWidth > 0) {
+                reveal();
+            }
+        }
 
         function showAvatar(index: number) {
             if (avatars.length === 0) return;
             activeIdx = (index + avatars.length) % avatars.length;
             const item = avatars[activeIdx];
 
-            if (imgEl) {
-                imgEl.src = item.imageUrl;
-                imgEl.alt = item.artistName ? `Avatar art by ${item.artistName}` : "Artist persona avatar";
-            }
+            loadAvatarImage(
+                item.imageUrl,
+                item.artistName ? `Avatar art by ${item.artistName}` : "Artist persona avatar"
+            );
 
             const name = (item.artistName || "").trim();
             const url = (item.artistUrl || "").trim();
@@ -312,6 +382,33 @@ const firstAvatar = avatars[0];
             }, AUTO_SWITCH_MS);
         }
 
+        // Handle initial first-avatar load state cleanly
+        if (imgEl) {
+            if (imgEl.complete && imgEl.naturalWidth > 0) {
+                imgEl.classList.remove("is-loading");
+                hideLoader();
+                prefetchNextAvatar();
+            } else {
+                imgEl.addEventListener(
+                    "load",
+                    () => {
+                        imgEl.classList.remove("is-loading");
+                        hideLoader();
+                        prefetchNextAvatar();
+                    },
+                    {once: true}
+                );
+                imgEl.addEventListener(
+                    "error",
+                    () => {
+                        imgEl.classList.remove("is-loading");
+                        hideLoader();
+                    },
+                    {once: true}
+                );
+            }
+        }
+
         prevBtn?.addEventListener("click", () => {
             showAvatar(activeIdx - 1);
             startAutoSwitch();
@@ -329,7 +426,6 @@ const firstAvatar = avatars[0];
             });
         });
 
-        // Pause while hovering so visitors can click the artist link without it switching mid-click
         carousel.addEventListener("mouseenter", stopAutoSwitch);
         carousel.addEventListener("mouseleave", startAutoSwitch);
 
