@@ -360,7 +360,10 @@ content:
                 label: "Section Text"
                 type: text
               - name: imageUrl
-                label: "Optional Media URL"
+                label: "Media or Embed URL (Image / GIF / Video / YouTube / Social Post)"
+                type: string
+              - name: linkUrl
+                label: "Optional Post Link (Facebook / X / Bluesky / etc.)"
                 type: string
       - name: birthdayYears
         label: "Birthday Art Collections (By Year)"
