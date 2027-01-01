@@ -1,5 +1,20 @@
 ---
 import aboutMe from "../data/about.json";
+
+interface AvatarItem {
+    imageUrl: string;
+    artistName?: string;
+    artistUrl?: string;
+}
+
+const avatars: AvatarItem[] =
+    Array.isArray(aboutMe.avatars) && aboutMe.avatars.length > 0
+        ? aboutMe.avatars.filter((a) => a?.imageUrl)
+        : aboutMe.avatarUrl
+            ? [{ imageUrl: aboutMe.avatarUrl, artistName: aboutMe.artistName, artistUrl: "" }]
+            : [];
+
+const firstAvatar = avatars[0];
 ---
 
 <section id="about" class="py-4">
@@ -9,7 +24,7 @@ import aboutMe from "../data/about.json";
         <span class="pointer-events-none absolute bottom-5 left-6 text-xl text-[#9996FF]/80 select-none">✧</span>
 
         <div class="grid items-center gap-10 lg:grid-cols-[280px_1fr]">
-            <!-- Left Column: Cute Avatar + Mood Bubble + Sticker Badge -->
+            <!-- Left Column: Cute Avatar + Mood Bubble + Sticker Badges -->
             <div class="flex flex-col items-center text-center">
                 <!-- Floating Speech / Mood Bubble -->
                 <div class="relative mb-4 rounded-2xl border border-rose-200 bg-[#FFF5F2] px-4 py-2 text-xs font-semibold text-[#5C3D75] shadow-sm">
@@ -18,22 +33,102 @@ import aboutMe from "../data/about.json";
                 </div>
 
                 <!-- Avatar with Rose-to-Cosmic Ring -->
-                <div class="group relative">
-                    <div class="rounded-[2.2rem] bg-gradient-to-tr from-rose-400 via-pink-300 to-[#6A30D2] p-1.5 shadow-lg shadow-rose-400/25 transition duration-300 group-hover:rotate-1">
-                        <div class="h-56 w-56 overflow-hidden rounded-[1.9rem] border-4 border-white bg-gradient-to-br from-[#FFF0EB] via-[#EAC7C3]/50 to-[#9996FF]/35">
-                            <img
-                                    src={aboutMe.avatarUrl}
-                                    alt="Artist persona avatar"
-                                    class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                            />
-                        </div>
-                    </div>
+                {firstAvatar && (
+                        <div
+                                id="about-avatar-carousel"
+                                data-avatars={JSON.stringify(avatars)}
+                                class="flex flex-col items-center gap-3"
+                        >
+                            <div class="group relative">
+                                <!-- Gradient Ring + Clipped Image Frame -->
+                                <div class="rounded-[2.2rem] bg-gradient-to-tr from-rose-400 via-pink-300 to-[#6A30D2] p-1.5 shadow-lg shadow-rose-400/25 transition duration-300 group-hover:rotate-1">
+                                    <div class="relative h-56 w-56 overflow-hidden rounded-[1.9rem] border-4 border-white bg-gradient-to-br from-[#FFF0EB] via-[#EAC7C3]/50 to-[#9996FF]/35">
+                                        <img
+                                                id="about-avatar-img"
+                                                src={firstAvatar.imageUrl}
+                                                alt={firstAvatar.artistName ? `Avatar art by ${firstAvatar.artistName}` : "Artist persona avatar"}
+                                                class="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                                        />
 
-                    <!-- Cute Floating Sticker Tag -->
-                    <span class="absolute -right-2 -bottom-2 -rotate-3 rounded-full border-2 border-white bg-gradient-to-r from-rose-500 to-pink-500 px-3.5 py-1 text-xs font-bold text-white shadow-md">
-            ♡ The Artist
-          </span>
-                </div>
+                                        {avatars.length > 1 && (
+                                                <>
+                                                    <button
+                                                            type="button"
+                                                            id="about-avatar-prev"
+                                                            aria-label="Previous profile picture"
+                                                            class="absolute top-1/2 left-2 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/85 text-sm font-bold text-[#2A143B] shadow-md backdrop-blur-sm transition hover:bg-rose-500 hover:text-white sm:opacity-0 sm:group-hover:opacity-100"
+                                                    >
+                                                        ‹
+                                                    </button>
+                                                    <button
+                                                            type="button"
+                                                            id="about-avatar-next"
+                                                            aria-label="Next profile picture"
+                                                            class="absolute top-1/2 right-2 flex h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-white/85 text-sm font-bold text-[#2A143B] shadow-md backdrop-blur-sm transition hover:bg-rose-500 hover:text-white sm:opacity-0 sm:group-hover:opacity-100"
+                                                    >
+                                                        ›
+                                                    </button>
+                                                </>
+                                        )}
+                                    </div>
+                                </div>
+
+                                <!-- Small Cloud-Shaped Artist Credit Bubble (Bottom-Left, capped width so it never overlaps) -->
+                                <div
+                                        id="about-avatar-credit"
+                                        title={firstAvatar.artistName ? `Art by ${firstAvatar.artistName}` : undefined}
+                                        class={`avatar-credit-bubble absolute -bottom-2 -left-3 z-20 flex max-w-[148px] items-center gap-1 rounded-full border-2 border-white bg-white/95 px-2.5 py-1 text-[11px] font-medium text-[#5C3D75] shadow-md shadow-[#6A30D2]/20 backdrop-blur-md ${
+                                            firstAvatar.artistName ? "" : "hidden"
+                                        }`}
+                                >
+                                    <span aria-hidden="true" class="avatar-cloud-puff -top-2 left-2.5 h-4 w-5"></span>
+                                    <span aria-hidden="true" class="avatar-cloud-puff -top-2.5 left-6 h-5 w-6"></span>
+                                    <span aria-hidden="true" class="avatar-cloud-puff -top-2 right-3 h-4 w-5"></span>
+
+                                    <span class="relative z-10 shrink-0 text-rose-400">✎</span>
+                                    <span class="relative z-10 shrink-0">Art by</span>
+                                    <a
+                                            id="about-avatar-credit-link"
+                                            href={firstAvatar.artistUrl || undefined}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class={`relative z-10 min-w-0 truncate font-bold text-rose-600 underline decoration-rose-300 underline-offset-2 transition hover:text-[#6A30D2] ${
+                                                firstAvatar.artistUrl ? "" : "hidden"
+                                            }`}
+                                    >
+                                        {firstAvatar.artistName} ↗
+                                    </a>
+                                    <span
+                                            id="about-avatar-credit-text"
+                                            class={`relative z-10 min-w-0 truncate font-bold text-[#2A143B] ${firstAvatar.artistUrl ? "hidden" : ""}`}
+                                    >
+                                        {firstAvatar.artistName}
+                                    </span>
+                                </div>
+
+                                <!-- Cute Floating Sticker Tag (Bottom-Right) -->
+                                <span class="absolute -right-3 -bottom-2 z-20 -rotate-3 rounded-full border-2 border-white bg-gradient-to-r from-rose-500 to-pink-500 px-3.5 py-1 text-xs font-bold text-white shadow-md">
+                                    ♡ The Artist
+                                </span>
+                            </div>
+
+                            <!-- Carousel Dots -->
+                            {avatars.length > 1 && (
+                                    <div class="mt-1 flex items-center gap-1.5">
+                                        {avatars.map((_, idx) => (
+                                                <button
+                                                        type="button"
+                                                        data-avatar-dot={idx}
+                                                        aria-label={`Show profile picture ${idx + 1}`}
+                                                        class={`about-avatar-dot h-2 cursor-pointer rounded-full transition-all ${
+                                                            idx === 0 ? "w-5 bg-rose-500" : "w-2 bg-rose-300/70 hover:bg-rose-400"
+                                                        }`}
+                                                />
+                                        ))}
+                                    </div>
+                            )}
+                        </div>
+                )}
 
                 <!-- Interactive Fun Fact Box -->
                 <div class="mt-7 w-full rounded-2xl border border-dashed border-rose-300/90 bg-[#FFF5F2]/80 p-4 text-left">
@@ -129,19 +224,83 @@ import aboutMe from "../data/about.json";
     </div>
 </section>
 
+<style>
+    .avatar-cloud-puff {
+        position: absolute;
+        border-radius: 9999px;
+        background: inherit;
+        border-top: 2px solid rgba(255, 255, 255, 0.95);
+        pointer-events: none;
+        z-index: 0;
+    }
+</style>
+
 <script>
-    document.addEventListener("click", (e) => {
-        const btn = (e.target as HTMLElement)?.closest<HTMLButtonElement>(".shuffle-fact-btn");
-        if (!btn) return;
+    interface AvatarItem {
+        imageUrl: string;
+        artistName?: string;
+        artistUrl?: string;
+    }
 
-        const facts: string[] = JSON.parse(btn.getAttribute("data-facts") || "[]");
-        const container = btn.closest("div")?.parentElement;
-        const textEl = container?.querySelector(".fun-fact-text");
-        if (!facts.length || !textEl) return;
+    const carousel = document.getElementById("about-avatar-carousel");
+    if (carousel) {
+        const avatars: AvatarItem[] = JSON.parse(carousel.getAttribute("data-avatars") || "[]");
+        const imgEl = document.getElementById("about-avatar-img") as HTMLImageElement | null;
+        const prevBtn = document.getElementById("about-avatar-prev");
+        const nextBtn = document.getElementById("about-avatar-next");
+        const creditWrap = document.getElementById("about-avatar-credit");
+        const creditLink = document.getElementById("about-avatar-credit-link") as HTMLAnchorElement | null;
+        const creditText = document.getElementById("about-avatar-credit-text");
+        const dots = carousel.querySelectorAll<HTMLButtonElement>(".about-avatar-dot");
 
-        const current = textEl.textContent?.trim();
-        const others = facts.filter((f) => f !== current);
-        const next = others[Math.floor(Math.random() * others.length)] || facts[0];
-        textEl.textContent = next;
-    });
+        let activeIdx = 0;
+
+        function showAvatar(index: number) {
+            if (avatars.length === 0) return;
+            activeIdx = (index + avatars.length) % avatars.length;
+            const item = avatars[activeIdx];
+
+            if (imgEl) {
+                imgEl.src = item.imageUrl;
+                imgEl.alt = item.artistName ? `Avatar art by ${item.artistName}` : "Artist persona avatar";
+            }
+
+            const name = (item.artistName || "").trim();
+            const url = (item.artistUrl || "").trim();
+
+            if (creditWrap && creditLink && creditText) {
+                if (!name) {
+                    creditWrap.classList.add("hidden");
+                } else {
+                    creditWrap.classList.remove("hidden");
+                    creditWrap.title = `Art by ${name}`;
+                    if (url) {
+                        creditLink.href = url;
+                        creditLink.textContent = `${name} ↗`;
+                        creditLink.classList.remove("hidden");
+                        creditText.classList.add("hidden");
+                    } else {
+                        creditText.textContent = name;
+                        creditText.classList.remove("hidden");
+                        creditLink.classList.add("hidden");
+                    }
+                }
+            }
+
+            dots.forEach((dot, i) => {
+                const isCurrent = i === activeIdx;
+                dot.className = `about-avatar-dot h-2 cursor-pointer rounded-full transition-all ${
+                    isCurrent ? "w-5 bg-rose-500" : "w-2 bg-rose-300/70 hover:bg-rose-400"
+                }`;
+            });
+        }
+
+        prevBtn?.addEventListener("click", () => showAvatar(activeIdx - 1));
+        nextBtn?.addEventListener("click", () => showAvatar(activeIdx + 1));
+        dots.forEach((dot) => {
+            dot.addEventListener("click", () => {
+                showAvatar(Number(dot.getAttribute("data-avatar-dot") || 0));
+            });
+        });
+    }
 </script>

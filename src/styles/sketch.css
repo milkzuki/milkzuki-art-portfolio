@@ -242,6 +242,18 @@
     }
 }
 
+/* About Me Avatar Cloud Bubble (Sketch Mode) */
+html[data-theme="handdrawn"] .avatar-credit-bubble {
+    background: #FFFAF5 !important;
+    border-color: #2A143B !important;
+    box-shadow: 3px 3px 0px #6A30D2 !important;
+}
+
+html[data-theme="handdrawn"] .avatar-cloud-puff {
+    background: #FFFAF5 !important;
+    border-top-color: #2A143B !important;
+}
+
 /* MUSIC CLOUD (SKETCH MODE — MATCHES HEADER) */
 html[data-theme="handdrawn"] .music-cloud-shell {
     background: rgba(255, 250, 245, 0.88) !important; /* Match your Navbar's sketch bg */

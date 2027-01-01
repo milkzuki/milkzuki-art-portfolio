@@ -11,6 +11,18 @@
   "moodBubble": "Sipping strawberry milk & sketching ✨",
   "bio": "I'm a digital illustrator who loves turning dreamy ideas, soft rose palettes, and starry skies into cute character art.",
   "avatarUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798755469/Aurora.png",
+  "avatars": [
+    {
+      "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798788743/image0.jpg",
+      "artistName": "aaaaaaaaaaaaaa",
+      "artistUrl": "https://x.com/artistone"
+    },
+    {
+      "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798755469/Aurora.png",
+      "artistName": "Me",
+      "artistUrl": ""
+    }
+  ],
   "welcomeGifUrl": "https://res.cloudinary.com/vyvtthdz/video/upload/f_auto,q_auto:best/v1798758738/Main-50000kb.mov",
   "quickStats": [
     {

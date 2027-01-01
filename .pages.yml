@@ -43,6 +43,21 @@ content:
       - name: avatarUrl
         label: "Avatar Image URL (Cloudinary)"
         type: string
+      - name: avatars
+        label: "Profile Pictures (Carousel)"
+        type: object
+        list: true
+        fields:
+          - name: imageUrl
+            label: "Picture URL (Cloudinary)"
+            type: string
+            required: true
+          - name: artistName
+            label: "Drawn By (Artist Name)"
+            type: string
+          - name: artistUrl
+            label: "Artist Profile / Social Link (Optional)"
+            type: string
       - name: welcomeGifUrl
         label: "Welcome GIF / Element Art URL (Cloudinary)"
         type: string
