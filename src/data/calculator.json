@@ -1,0 +1,144 @@
+{
+  "enabled": false,
+  "title": "Estimate My Commission",
+  "subtitle": "Mix & match options for a quick ballpark quote before ordering! Final price may vary slightly by character complexity.",
+  "currencySymbol": "$",
+  "maxSlots": 5,
+  "ctaLabel": "Order on VGen ↗",
+  "ctaUrl": "https://vgen.co/",
+  "baseTypes": [
+    {
+      "id": "chibi-icon",
+      "name": "Chibi Icon",
+      "icon": "🐾",
+      "minPrice": 20,
+      "maxPrice": 25,
+      "note": "Cute headshot/bust icon",
+      "maxCharacters": 2,
+      "extraCharMode": "percent",
+      "extraCharMin": 80,
+      "extraCharMax": 80,
+      "addons": [
+        {
+          "id": "blink-anim",
+          "name": "Simple Animation (Blink / Bounce)",
+          "mode": "flat",
+          "minAmount": 10,
+          "maxAmount": 15
+        },
+        {
+          "id": "commercial",
+          "name": "Commercial Use (Streaming / Merch)",
+          "mode": "percent",
+          "minAmount": 50,
+          "maxAmount": 50
+        }
+      ]
+    },
+    {
+      "id": "kemono-chibi",
+      "name": "Kemono Chibi Fullbody",
+      "icon": "✨",
+      "minPrice": 35,
+      "maxPrice": 45,
+      "note": "Fullbody shaded chibi",
+      "maxCharacters": 4,
+      "extraCharMode": "flat",
+      "extraCharMin": 25,
+      "extraCharMax": 35,
+      "addons": [
+        {
+          "id": "detailed-bg",
+          "name": "Detailed / Scenic Background",
+          "mode": "flat",
+          "minAmount": 15,
+          "maxAmount": 30
+        },
+        {
+          "id": "complex-design",
+          "name": "Complex Outfit / Wings / Props",
+          "mode": "flat",
+          "minAmount": 10,
+          "maxAmount": 20
+        },
+        {
+          "id": "rush-fee",
+          "name": "Rush / Priority Delivery",
+          "mode": "percent",
+          "minAmount": 30,
+          "maxAmount": 30
+        },
+        {
+          "id": "commercial",
+          "name": "Commercial Use (Streaming / Merch)",
+          "mode": "percent",
+          "minAmount": 100,
+          "maxAmount": 100
+        }
+      ]
+    },
+    {
+      "id": "animated-ych",
+      "name": "Animated YCH Loop",
+      "icon": "🎞️",
+      "minPrice": 45,
+      "maxPrice": 60,
+      "note": "Smooth looping 2D animation",
+      "maxCharacters": 2,
+      "extraCharMode": "percent",
+      "extraCharMin": 90,
+      "extraCharMax": 90,
+      "addons": [
+        {
+          "id": "complex-design",
+          "name": "Complex Markings / Extra Parts",
+          "mode": "flat",
+          "minAmount": 10,
+          "maxAmount": 25
+        },
+        {
+          "id": "commercial",
+          "name": "Commercial Use (Twitch / YouTube)",
+          "mode": "percent",
+          "minAmount": 100,
+          "maxAmount": 100
+        }
+      ]
+    },
+    {
+      "id": "ref-sheet",
+      "name": "Character Reference Sheet",
+      "icon": "📋",
+      "minPrice": 75,
+      "maxPrice": 110,
+      "note": "Front/back + palette & details",
+      "maxCharacters": 1,
+      "extraCharMode": "percent",
+      "extraCharMin": 0,
+      "extraCharMax": 0,
+      "addons": [
+        {
+          "id": "extra-outfit",
+          "name": "Extra Outfit / Alt Form View",
+          "mode": "flat",
+          "minAmount": 30,
+          "maxAmount": 45
+        },
+        {
+          "id": "extra-expressions",
+          "name": "Expression Headshots (x3)",
+          "mode": "flat",
+          "minAmount": 20,
+          "maxAmount": 30
+        },
+        {
+          "id": "commercial",
+          "name": "Commercial Use (VTuber / Merch)",
+          "mode": "percent",
+          "minAmount": 150,
+          "maxAmount": 150
+        }
+      ]
+    }
+  ]
+}

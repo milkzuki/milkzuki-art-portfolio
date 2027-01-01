@@ -592,3 +592,110 @@ content:
           - name: note
             label: "Optional Status Note (e.g. Awaiting approval)"
             type: string
+  - name: calculator
+    label: "Commission Calculator"
+    path: src/data/calculator.json
+    type: file
+    fields:
+      - name: enabled
+        label: "Show Price Estimator"
+        type: boolean
+        default: true
+      - name: title
+        label: "Section Title"
+        type: string
+      - name: subtitle
+        label: "Subtitle / Disclaimer"
+        type: string
+      - name: currencySymbol
+        label: "Currency Symbol (e.g. $)"
+        type: string
+        default: "$"
+      - name: maxSlots
+        label: "Max Commission Slots per Order"
+        type: number
+        default: 5
+      - name: ctaLabel
+        label: "Order Button Label (Optional)"
+        type: string
+      - name: ctaUrl
+        label: "Order Button URL (VGen / Ko-fi / etc.)"
+        type: string
+      - name: baseTypes
+        label: "Commission Types (with custom add-ons & commercial rates)"
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: "Unique ID"
+            type: string
+            required: true
+          - name: name
+            label: "Commission Name"
+            type: string
+            required: true
+          - name: icon
+            label: "Icon / Emoji"
+            type: string
+          - name: minPrice
+            label: "Min Base Price"
+            type: number
+            required: true
+          - name: maxPrice
+            label: "Max Base Price (same as Min for fixed)"
+            type: number
+            required: true
+          - name: note
+            label: "Short Description"
+            type: string
+          - name: maxCharacters
+            label: "Max Characters (set to 1 to hide extra character option)"
+            type: number
+            default: 1
+          - name: extraCharMode
+            label: "Extra Character Pricing Mode"
+            type: select
+            options:
+              values:
+                - value: percent
+                  label: "Percentage of Base Price (+%)"
+                - value: flat
+                  label: "Flat Price per Extra Character (+$)"
+          - name: extraCharMin
+            label: "Extra Character Min (Amount or %)"
+            type: number
+            default: 80
+          - name: extraCharMax
+            label: "Extra Character Max (same as Min for fixed)"
+            type: number
+            default: 80
+          - name: addons
+            label: "Add-ons & Commercial Use for This Type"
+            type: object
+            list: true
+            fields:
+              - name: id
+                label: "Unique ID (e.g. commercial, rush-fee)"
+                type: string
+                required: true
+              - name: name
+                label: "Add-on Name"
+                type: string
+                required: true
+              - name: mode
+                label: "Pricing Mode"
+                type: select
+                options:
+                  values:
+                    - value: flat
+                      label: "Flat Amount (+$)"
+                    - value: percent
+                      label: "Percentage (+%)"
+              - name: minAmount
+                label: "Min Amount (or %)"
+                type: number
+                required: true
+              - name: maxAmount
+                label: "Max Amount (same as Min for fixed)"
+                type: number
+                required: true
