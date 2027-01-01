@@ -71,7 +71,7 @@
       "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798798740/loaf87.png",
       "side": "right",
       "action": "hop",
-      "size": 78,
+      "size": 100,
       "flip": false
     },
     {
@@ -95,7 +95,7 @@
       "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798798740/loaf87.png",
       "side": "left",
       "action": "bounce",
-      "size": 82,
+      "size": 120,
       "flip": true
     },
     {
@@ -103,7 +103,7 @@
       "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798798740/loaf87.png",
       "side": "right",
       "action": "hop",
-      "size": 78,
+      "size": 130,
       "flip": false
     },
     {
@@ -111,7 +111,7 @@
       "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798798740/loaf87.png",
       "side": "left",
       "action": "bounce",
-      "size": 82,
+      "size": 110,
       "flip": true
     },
     {
@@ -119,7 +119,7 @@
       "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798798740/loaf87.png",
       "side": "right",
       "action": "hop",
-      "size": 78,
+      "size": 140,
       "flip": false
     },
     {
@@ -127,7 +127,7 @@
       "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798798740/loaf87.png",
       "side": "left",
       "action": "bounce",
-      "size": 82,
+      "size": 150,
       "flip": true
     },
     {
@@ -135,7 +135,7 @@
       "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798798740/loaf87.png",
       "side": "right",
       "action": "hop",
-      "size": 78,
+      "size": 60,
       "flip": false
     },
     {
@@ -143,7 +143,7 @@
       "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798798740/loaf87.png",
       "side": "left",
       "action": "bounce",
-      "size": 82,
+      "size": 50,
       "flip": true
     }
   ]

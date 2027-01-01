@@ -17,18 +17,11 @@ const rawChars: SideCharacter[] = Array.isArray(about.sideCharacters)
 const leftChars = rawChars.filter((c) => (c.side || "left") === "left");
 const rightChars = rawChars.filter((c) => c.side === "right");
 
-// Preset cloud-puff perch coordinates (top % along the 100vh tile, horizontal offset px)
-const LEFT_SLOTS = [
-    { top: 14, offset: 18, delay: "0s" },
-    { top: 47, offset: 34, delay: "-1.4s" },
-    { top: 79, offset: 16, delay: "-2.7s" },
-];
+const LEFT_OFFSETS = [14, 28, 12];
+const RIGHT_OFFSETS = [14, 28, 12];
 
-const RIGHT_SLOTS = [
-    { top: 20, offset: 22, delay: "-0.8s" },
-    { top: 54, offset: 32, delay: "-2.1s" },
-    { top: 84, offset: 18, delay: "-3.3s" },
-];
+const LEFT_DURATION = 26;  // seconds
+const RIGHT_DURATION = 30; // seconds
 ---
 
 <!-- Desktop-Only Continuous Scrolling Side Cloud Rails -->
@@ -38,10 +31,10 @@ const RIGHT_SLOTS = [
 >
     <!-- ==================== LEFT CLOUD RAIL ==================== -->
     <div class="side-rail side-rail-left absolute inset-y-0 left-0 w-[165px] 2xl:w-[215px]">
+        <!-- Seamless Cloud Background Loop (SVG only) -->
         <div class="side-cloud-track side-scroll-up">
-            {[0, 1].map((dup) => (
-                    <div class="side-cloud-tile relative h-screen min-h-[760px] w-full">
-                        <!-- Back Soft Cloud Column -->
+            {[0, 1].map(() => (
+                    <div class="side-cloud-tile relative h-screen min-h-[760px] w-full shrink-0">
                         <svg
                                 viewBox="0 0 220 900"
                                 preserveAspectRatio="none"
@@ -58,44 +51,51 @@ const RIGHT_SLOTS = [
                                     d="M-20,0 L92,0 C145,55 148,140 104,195 C162,250 165,355 108,415 C162,475 155,585 100,645 C155,705 148,815 92,900 L-20,900 Z"
                             />
                         </svg>
-
-                        <!-- Characters Running & Jumping on Left Clouds -->
-                        {leftChars.map((char, idx) => {
-                            const slot = LEFT_SLOTS[idx % LEFT_SLOTS.length];
-                            const size = char.size || 76;
-                            const action = char.action || "hop";
-                            return (
-                                    <div
-                                            class={`char-perch char-patrol-${action}`}
-                                            style={`top: ${slot.top}%; left: ${slot.offset}px; animation-delay: ${slot.delay};`}
-                                    >
-                                        <div class={`char-jump-${action}`} style={`animation-delay: ${slot.delay};`}>
-                                            <div class={`char-wobble-${action}`} style={`animation-delay: ${slot.delay};`}>
-                                                <img
-                                                        src={char.imageUrl}
-                                                        alt={dup === 0 ? char.name || "" : ""}
-                                                        loading="lazy"
-                                                        decoding="async"
-                                                        data-no-loader="true"
-                                                        style={`width: ${size}px; height: auto; ${char.flip ? "transform: scaleX(-1);" : ""}`}
-                                                        class="char-sprite block object-contain"
-                                                />
-                                            </div>
-                                        </div>
-                                    </div>
-                            );
-                        })}
                     </div>
             ))}
+        </div>
+
+        <!-- Single-Instance Character Layer (Never duplicated) -->
+        <div class="absolute inset-0 z-[2]">
+            {leftChars.map((char, idx) => {
+                const size = char.size || 76;
+                const action = char.action || "hop";
+                const offset = LEFT_OFFSETS[idx % LEFT_OFFSETS.length];
+                const rideDelay = -((idx + 0.35) / Math.max(leftChars.length, 1)) * LEFT_DURATION;
+                const animDelay = -(idx * 1.3);
+
+                return (
+                        <div
+                                class="char-ride-up absolute top-0"
+                                style={`left: ${offset}px; animation-duration: ${LEFT_DURATION}s; animation-delay: ${rideDelay.toFixed(2)}s;`}
+                        >
+                            <div class={`char-patrol-${action}`} style={`animation-delay: ${animDelay}s;`}>
+                                <div class={`char-jump-${action}`} style={`animation-delay: ${animDelay}s;`}>
+                                    <div class={`char-wobble-${action}`} style={`animation-delay: ${animDelay}s;`}>
+                                        <img
+                                                src={char.imageUrl}
+                                                alt={char.name || ""}
+                                                loading="lazy"
+                                                decoding="async"
+                                                data-no-loader="true"
+                                                style={`width: ${size}px; height: auto; ${char.flip ? "transform: scaleX(-1);" : ""}`}
+                                                class="char-sprite block object-contain"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                );
+            })}
         </div>
     </div>
 
     <!-- ==================== RIGHT CLOUD RAIL ==================== -->
     <div class="side-rail side-rail-right absolute inset-y-0 right-0 w-[165px] 2xl:w-[215px]">
+        <!-- Seamless Cloud Background Loop (SVG only) -->
         <div class="side-cloud-track side-scroll-down">
-            {[0, 1].map((dup) => (
-                    <div class="side-cloud-tile relative h-screen min-h-[760px] w-full">
-                        <!-- Back Soft Cloud Column -->
+            {[0, 1].map(() => (
+                    <div class="side-cloud-tile relative h-screen min-h-[760px] w-full shrink-0">
                         <svg
                                 viewBox="0 0 220 900"
                                 preserveAspectRatio="none"
@@ -112,35 +112,42 @@ const RIGHT_SLOTS = [
                                     d="M240,0 L128,0 C75,55 72,140 116,195 C58,250 55,355 112,415 C58,475 65,585 120,645 C65,705 72,815 128,900 L240,900 Z"
                             />
                         </svg>
-
-                        <!-- Characters Running & Jumping on Right Clouds -->
-                        {rightChars.map((char, idx) => {
-                            const slot = RIGHT_SLOTS[idx % RIGHT_SLOTS.length];
-                            const size = char.size || 76;
-                            const action = char.action || "hop";
-                            return (
-                                    <div
-                                            class={`char-perch char-patrol-${action}`}
-                                            style={`top: ${slot.top}%; right: ${slot.offset}px; animation-delay: ${slot.delay};`}
-                                    >
-                                        <div class={`char-jump-${action}`} style={`animation-delay: ${slot.delay};`}>
-                                            <div class={`char-wobble-${action}`} style={`animation-delay: ${slot.delay};`}>
-                                                <img
-                                                        src={char.imageUrl}
-                                                        alt={dup === 0 ? char.name || "" : ""}
-                                                        loading="lazy"
-                                                        decoding="async"
-                                                        data-no-loader="true"
-                                                        style={`width: ${size}px; height: auto; ${char.flip ? "transform: scaleX(-1);" : ""}`}
-                                                        class="char-sprite block object-contain"
-                                                />
-                                            </div>
-                                        </div>
-                                    </div>
-                            );
-                        })}
                     </div>
             ))}
+        </div>
+
+        <!-- Single-Instance Character Layer (Never duplicated) -->
+        <div class="absolute inset-0 z-[2]">
+            {rightChars.map((char, idx) => {
+                const size = char.size || 76;
+                const action = char.action || "hop";
+                const offset = RIGHT_OFFSETS[idx % RIGHT_OFFSETS.length];
+                const rideDelay = -((idx + 0.5) / Math.max(rightChars.length, 1)) * RIGHT_DURATION;
+                const animDelay = -(idx * 1.5);
+
+                return (
+                        <div
+                                class="char-ride-down absolute top-0"
+                                style={`right: ${offset}px; animation-duration: ${RIGHT_DURATION}s; animation-delay: ${rideDelay.toFixed(2)}s;`}
+                        >
+                            <div class={`char-patrol-${action}`} style={`animation-delay: ${animDelay}s;`}>
+                                <div class={`char-jump-${action}`} style={`animation-delay: ${animDelay}s;`}>
+                                    <div class={`char-wobble-${action}`} style={`animation-delay: ${animDelay}s;`}>
+                                        <img
+                                                src={char.imageUrl}
+                                                alt={char.name || ""}
+                                                loading="lazy"
+                                                decoding="async"
+                                                data-no-loader="true"
+                                                style={`width: ${size}px; height: auto; ${char.flip ? "transform: scaleX(-1);" : ""}`}
+                                                class="char-sprite block object-contain"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                );
+            })}
         </div>
     </div>
 </div>
@@ -153,7 +160,7 @@ const RIGHT_SLOTS = [
         }
     }
 
-    /* Continuous Seamless Vertical Scrolling */
+    /* Continuous Seamless Vertical Cloud Scrolling */
     .side-cloud-track {
         display: flex;
         flex-direction: column;
@@ -186,15 +193,38 @@ const RIGHT_SLOTS = [
         }
     }
 
+    /* Single-Instance Character Vertical Ride */
+    .char-ride-up {
+        will-change: transform;
+        animation: char-glide-up 26s linear infinite;
+    }
+
+    .char-ride-down {
+        will-change: transform;
+        animation: char-glide-down 30s linear infinite;
+    }
+
+    @keyframes char-glide-up {
+        0% {
+            transform: translate3d(0, 108vh, 0);
+        }
+        100% {
+            transform: translate3d(0, -260px, 0);
+        }
+    }
+
+    @keyframes char-glide-down {
+        0% {
+            transform: translate3d(0, -260px, 0);
+        }
+        100% {
+            transform: translate3d(0, 108vh, 0);
+        }
+    }
+
     /* =========================================================
        CHARACTER ANIMATIONS (Bottom-Center Pivot: 50% 100%)
        ========================================================= */
-    .char-perch {
-        position: absolute;
-        z-index: 2;
-        will-change: transform;
-    }
-
     .char-wobble-hop,
     .char-wobble-wobble,
     .char-wobble-bounce {
@@ -359,7 +389,6 @@ const RIGHT_SLOTS = [
         filter: drop-shadow(0 6px 14px rgba(244, 63, 94, 0.1));
     }
 
-    /* Sketch Mode */
     html[data-theme="handdrawn"] .rail-cloud-back {
         fill: #efe4ff !important;
         fill-opacity: 0.9 !important;
@@ -382,15 +411,18 @@ const RIGHT_SLOTS = [
         filter: drop-shadow(3px 3px 0px rgba(42, 20, 59, 0.28)) !important;
     }
 
-    /* Respect Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
         .side-scroll-up,
         .side-scroll-down,
-        .char-perch,
+        .char-ride-up,
+        .char-ride-down,
+        .char-patrol-hop,
         .char-jump-hop,
         .char-wobble-hop,
+        .char-patrol-wobble,
         .char-jump-wobble,
         .char-wobble-wobble,
+        .char-patrol-bounce,
         .char-jump-bounce,
         .char-wobble-bounce {
             animation: none !important;
