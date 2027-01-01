@@ -1,0 +1,291 @@
+---
+import queueData from "../data/queue.json";
+
+type StageKey = "queued" | "sketching" | "lining" | "coloring" | "done";
+
+interface QueueItem {
+    client: string;
+    type: string;
+    platform?: string;
+    stage: StageKey;
+    note?: string;
+}
+
+const STAGES: { key: StageKey; label: string; short: string; icon: string; percent: number; badgeClass: string }[] = [
+    {
+        key: "queued",
+        label: "Queued",
+        short: "Queue",
+        icon: "⏳",
+        percent: 15,
+        badgeClass: "border-amber-300/80 bg-amber-50 text-amber-700",
+    },
+    {
+        key: "sketching",
+        label: "Sketching",
+        short: "Sketch",
+        icon: "✏️",
+        percent: 38,
+        badgeClass: "border-rose-300/80 bg-rose-50 text-rose-600",
+    },
+    {
+        key: "lining",
+        label: "Lining",
+        short: "Line",
+        icon: "🖋️",
+        percent: 62,
+        badgeClass: "border-purple-300/80 bg-purple-50 text-[#6A30D2]",
+    },
+    {
+        key: "coloring",
+        label: "Coloring",
+        short: "Color",
+        icon: "🎨",
+        percent: 84,
+        badgeClass: "border-pink-300/80 bg-pink-50 text-pink-600",
+    },
+    {
+        key: "done",
+        label: "Done!",
+        short: "Done",
+        icon: "✨",
+        percent: 100,
+        badgeClass: "border-emerald-300/80 bg-emerald-50 text-emerald-700",
+    },
+];
+
+const getStageInfo = (stage?: string) =>
+    STAGES.find((s) => s.key === stage) || STAGES[0];
+
+const getStageIndex = (stage?: string) => {
+    const idx = STAGES.findIndex((s) => s.key === stage);
+    return idx >= 0 ? idx : 0;
+};
+
+const getFilterGroup = (stage?: string): "active" | "queued" | "done" => {
+    if (stage === "done") return "done";
+    if (stage === "queued") return "queued";
+    return "active";
+};
+
+const enabled = queueData.enabled !== false;
+const items: QueueItem[] = Array.isArray(queueData.items)
+    ? (queueData.items as QueueItem[]).filter((i) => i?.client && i?.type)
+    : [];
+
+const activeCount = items.filter((i) => getFilterGroup(i.stage) === "active").length;
+const queuedCount = items.filter((i) => getFilterGroup(i.stage) === "queued").length;
+const doneCount = items.filter((i) => getFilterGroup(i.stage) === "done").length;
+const maxSlots = queueData.maxActiveSlots || 5;
+---
+
+{enabled && (
+<div id="commission-queue"
+     class="queue-board mt-8 rounded-3xl border-2 border-white/90 bg-white/75 p-5 shadow-xl shadow-[#6A30D2]/10 backdrop-blur-md sm:p-7">
+    <!-- Header Row -->
+    <div class="flex flex-wrap items-start justify-between gap-4 border-b border-rose-200/70 pb-4">
+        <div>
+            <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-[#FFF5F2] px-3 py-0.5 text-[11px] font-extrabold tracking-wider text-rose-600 uppercase">
+            <span class="h-2 w-2 rounded-full bg-rose-500 animate-pulse"></span>
+            Live Tracker
+          </span>
+                {queueData.lastUpdated && (
+                        <span class="text-[11px] font-semibold text-[#5C3D75]">
+              Updated: {queueData.lastUpdated}
+            </span>
+                )}
+            </div>
+            <h3 class="mt-1.5 text-xl font-extrabold text-[#2A143B] sm:text-2xl">
+                {queueData.title || "Live Commission Queue"}
+            </h3>
+            {queueData.subtitle && (
+                    <p class="mt-0.5 text-xs text-[#5C3D75] sm:text-sm">
+                        {queueData.subtitle}
+                    </p>
+            )}
+        </div>
+
+        <!-- Compact Slot Summary Counter -->
+        <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+        <span class="rounded-2xl border border-rose-200/80 bg-white/90 px-3 py-1.5 text-[#4B2C66] shadow-xs">
+          Active: <strong class="text-rose-600">{activeCount} / {maxSlots}</strong>
+        </span>
+            <span class="rounded-2xl border border-amber-200/80 bg-white/90 px-3 py-1.5 text-[#4B2C66] shadow-xs">
+          Queued: <strong class="text-amber-600">{queuedCount}</strong>
+        </span>
+            <span class="rounded-2xl border border-emerald-200/80 bg-white/90 px-3 py-1.5 text-[#4B2C66] shadow-xs">
+          Done: <strong class="text-emerald-600">{doneCount}</strong>
+        </span>
+        </div>
+    </div>
+
+    <!-- Filter Pills -->
+    {items.length > 0 && (
+            <div class="mt-4 flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter commission queue">
+                {[
+                    {id: "all", label: `All (${items.length})`},
+                    {id: "active", label: `In Progress (${activeCount})`},
+                    {id: "queued", label: `Queued (${queuedCount})`},
+                    {id: "done", label: `Completed (${doneCount})`},
+                ].map((tab, idx) => (
+                        <button
+                                type="button"
+                                role="tab"
+                                data-queue-filter={tab.id}
+                                aria-selected={idx === 0 ? "true" : "false"}
+                                class={`queue-filter-btn cursor-pointer rounded-full border px-3.5 py-1 text-xs font-extrabold transition ${
+                                    idx === 0
+                                        ? "is-active border-white bg-gradient-to-r from-rose-500 to-[#6A30D2] text-white shadow-sm"
+                                        : "border-rose-200/80 bg-white/85 text-[#4B2C66] hover:border-rose-400 hover:text-rose-600"
+                                }`}
+                        >
+                            {tab.label}
+                        </button>
+                ))}
+            </div>
+    )}
+
+    <!-- Queue Slot Cards -->
+    {items.length > 0 ? (
+            <div id="queue-list" class="mt-4 grid gap-3 sm:grid-cols-2">
+                {items.map((item) => {
+                    const stage = getStageInfo(item.stage);
+                    const stageIdx = getStageIndex(item.stage);
+                    const group = getFilterGroup(item.stage);
+
+                    return (
+                            <article
+                                    data-queue-group={group}
+                                    class="queue-item-card flex flex-col justify-between gap-3 rounded-2xl border border-rose-200/75 bg-white/90 p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-rose-300"
+                            >
+                                <!-- Top: Client + Type + Stage Pill -->
+                                <div class="flex items-start justify-between gap-2">
+                                    <div class="min-w-0">
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <h4 class="truncate text-sm font-extrabold text-[#2A143B]">
+                                                {item.client}
+                                            </h4>
+                                            {item.platform && (
+                                                    <span class="rounded-full border border-[#6A30D2]/20 bg-[#6A30D2]/8 px-2 py-0.5 text-[10px] font-bold text-[#5A24BC]">
+                        {item.platform}
+                      </span>
+                                            )}
+                                        </div>
+                                        <p class="mt-0.5 text-xs font-semibold text-[#5C3D75]">
+                                            {item.type}
+                                        </p>
+                                    </div>
+
+                                    <span
+                                            class={`shrink-0 inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-extrabold ${stage.badgeClass}`}
+                                    >
+                  <span>{stage.icon}</span>
+                  <span>{stage.label}</span>
+                </span>
+                                </div>
+
+                                <!-- Middle: 5-Step Visual Progress Bar -->
+                                <div>
+                                    <div class="h-2 w-full overflow-hidden rounded-full bg-rose-100/90">
+                                        <div
+                                                class={`queue-progress-fill h-full rounded-full transition-all duration-500 ${
+                                                    stage.key === "done"
+                                                        ? "bg-gradient-to-r from-emerald-400 to-teal-500"
+                                                        : "bg-gradient-to-r from-rose-500 via-pink-500 to-[#6A30D2]"
+                                                }`}
+                                                style={`width: ${stage.percent}%;`}
+                                        />
+                                    </div>
+
+                                    <div class="mt-1.5 flex items-center justify-between text-[10px] font-bold">
+                                        {STAGES.map((s, idx) => (
+                                                <span
+                                                        class={
+                                                            idx <= stageIdx
+                                                                ? "text-[#4B2C66]"
+                                                                : "text-[#5C3D75]/40"
+                                                        }
+                                                >
+                      {s.short}
+                    </span>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <!-- Optional Note -->
+                                {item.note && (
+                                        <p class="border-t border-rose-100 pt-2 text-[11px] font-medium text-[#5C3D75] italic">
+                                            ✦ {item.note}
+                                        </p>
+                                )}
+                            </article>
+                    );
+                })}
+            </div>
+    ) : (
+            <div class="mt-4 rounded-2xl border-2 border-dashed border-rose-200 bg-[#FFF5F2]/60 p-6 text-center text-xs font-semibold text-[#5C3D75]">
+                All slots are currently clear — feel free to claim a spot! ✦
+            </div>
+    )}
+
+    <p id="queue-empty-filter" class="mt-4 hidden text-center text-xs font-semibold text-[#5C3D75]">
+        No commissions in this category right now ✦
+    </p>
+</div>
+    )}
+
+<script>
+    const queueRoot = document.getElementById("commission-queue");
+    if (queueRoot) {
+        const filterBtns = queueRoot.querySelectorAll<HTMLButtonElement>("[data-queue-filter]");
+        const cards = queueRoot.querySelectorAll<HTMLElement>("[data-queue-group]");
+        const emptyMsg = document.getElementById("queue-empty-filter");
+
+        filterBtns.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const filter = btn.getAttribute("data-queue-filter") || "all";
+
+                filterBtns.forEach((b) => {
+                    const active = b === btn;
+                    b.setAttribute("aria-selected", active ? "true" : "false");
+                    b.className = `queue-filter-btn cursor-pointer rounded-full border px-3.5 py-1 text-xs font-extrabold transition ${
+                        active
+                            ? "is-active border-white bg-gradient-to-r from-rose-500 to-[#6A30D2] text-white shadow-sm"
+                            : "border-rose-200/80 bg-white/85 text-[#4B2C66] hover:border-rose-400 hover:text-rose-600"
+                    }`;
+                });
+
+                let visibleCount = 0;
+                cards.forEach((card) => {
+                    const show = filter === "all" || card.getAttribute("data-queue-group") === filter;
+                    card.classList.toggle("hidden", !show);
+                    if (show) visibleCount++;
+                });
+
+                emptyMsg?.classList.toggle("hidden", visibleCount > 0);
+            });
+        });
+    }
+</script>
+
+<style is:global>
+    html[data-theme="handdrawn"] .queue-board {
+        background: #fffaf5 !important;
+        border: 2.5px solid #2a143b !important;
+        box-shadow: 5px 5px 0px #2a143b !important;
+    }
+
+    html[data-theme="handdrawn"] .queue-item-card {
+        background: #ffffff !important;
+        border: 2px solid #2a143b !important;
+        box-shadow: 3px 3px 0px #eac7c3 !important;
+    }
+
+    html[data-theme="handdrawn"] .queue-filter-btn.is-active {
+        background: #2a143b !important;
+        color: #fffaf5 !important;
+        border: 2px solid #2a143b !important;
+        box-shadow: 2px 2px 0px #6a30d2 !important;
+    }
+</style>

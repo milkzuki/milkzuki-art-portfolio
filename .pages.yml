@@ -536,3 +536,59 @@ content:
                   - name: note
                     label: "Optional Caption"
                     type: string
+  - name: queue
+    label: "Commission Queue"
+    path: src/data/queue.json
+    type: file
+    fields:
+      - name: enabled
+        label: "Show Queue Tracker"
+        type: boolean
+        default: true
+      - name: title
+        label: "Section Title"
+        type: string
+      - name: subtitle
+        label: "Subtitle / Note"
+        type: string
+      - name: lastUpdated
+        label: "Last Updated Label (e.g. Jan 2, 2027)"
+        type: string
+      - name: maxActiveSlots
+        label: "Max Active Slots (for slot counter)"
+        type: number
+        default: 5
+      - name: items
+        label: "Queue Slots"
+        type: object
+        list: true
+        fields:
+          - name: client
+            label: "Client Name / Handle (or Anonymous)"
+            type: string
+            required: true
+          - name: type
+            label: "Commission Type (e.g. Chibi, Animated YCH)"
+            type: string
+            required: true
+          - name: platform
+            label: "Platform (VGen, Facebook, Discord, Ko-fi...)"
+            type: string
+          - name: stage
+            label: "Current Stage"
+            type: select
+            options:
+              values:
+                - value: queued
+                  label: "⏳ Queued"
+                - value: sketching
+                  label: "✏️ Sketching"
+                - value: lining
+                  label: "🖋️ Lining / Rigging"
+                - value: coloring
+                  label: "🎨 Coloring / Rendering"
+                - value: done
+                  label: "✨ Done!"
+          - name: note
+            label: "Optional Status Note (e.g. Awaiting approval)"
+            type: string
