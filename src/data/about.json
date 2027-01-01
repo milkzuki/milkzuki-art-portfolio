@@ -157,22 +157,6 @@
     {
       "name": "Chibi",
       "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798798740/loaf87.png",
-      "side": "left",
-      "action": "hop",
-      "size": 30,
-      "flip": true
-    },
-    {
-      "name": "Chibi",
-      "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798798740/loaf87.png",
-      "side": "right",
-      "action": "hop",
-      "size": 30,
-      "flip": false
-    },
-    {
-      "name": "Chibi",
-      "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798798740/loaf87.png",
       "side": "right",
       "action": "hop",
       "size": 30,
