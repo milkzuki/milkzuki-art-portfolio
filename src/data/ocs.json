@@ -100,11 +100,6 @@
               "label": "Reference Sheet",
               "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798805079/Illustration242_-_mark.png",
               "note": "(By Milkzuki - me)"
-            },
-            {
-              "label": "Art 1",
-              "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798831761/Ilustracion_20261225.png",
-              "note": "(By Apolo)"
             }
           ]
         },
@@ -117,6 +112,11 @@
               "label": "Reference Sheet",
               "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798805084/Aurora_Espy_Ref.png",
               "note": "(By Milkzuki - me)"
+            },
+            {
+              "label": "Art 1",
+              "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798831761/Ilustracion_20261225.png",
+              "note": "(By Apolo)"
             }
           ]
         }
