@@ -335,4 +335,25 @@ const firstAvatar = avatars[0];
 
         startAutoSwitch();
     }
+
+    // Fun Fact Shuffle Button
+    const shuffleBtn = document.querySelector<HTMLButtonElement>(".shuffle-fact-btn");
+    const factTextEl = document.querySelector<HTMLElement>(".fun-fact-text");
+
+    if (shuffleBtn && factTextEl) {
+        const facts: string[] = JSON.parse(shuffleBtn.getAttribute("data-facts") || "[]");
+        let currentFactIdx = 0;
+
+        shuffleBtn.addEventListener("click", () => {
+            if (facts.length <= 1) return;
+
+            let nextIdx = currentFactIdx;
+            while (nextIdx === currentFactIdx) {
+                nextIdx = Math.floor(Math.random() * facts.length);
+            }
+
+            currentFactIdx = nextIdx;
+            factTextEl.textContent = facts[currentFactIdx];
+        });
+    }
 </script>

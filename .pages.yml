@@ -205,6 +205,33 @@ content:
           - name: vgenUrl
             label: "VGen / Order Link"
             type: string
+          - name: services
+            label: "Order Platforms / Service Links"
+            type: object
+            list: true
+            fields:
+              - name: name
+                label: "Platform Name (e.g. VGen, Artistree, Ko-fi, Facebook)"
+                type: string
+                required: true
+              - name: url
+                label: "Service Link URL"
+                type: string
+                required: true
+              - name: status
+                label: "Opening Status"
+                type: select
+                options:
+                  values:
+                    - value: OPEN
+                      label: "Open"
+                    - value: WAITLIST
+                      label: "Waitlist"
+                    - value: CLOSED
+                      label: "Closed"
+              - name: customLabel
+                label: "Custom Button Text (Optional — overrides default)"
+                type: string
           - name: description
             label: "Description"
             type: text

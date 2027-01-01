@@ -410,6 +410,27 @@ html[data-theme="handdrawn"] .bday-archive-dialog {
     box-shadow: 6px 6px 0px #2A143B !important;
 }
 
+/* COMMISSION SERVICE BUTTONS (SKETCH MODE) */
+html[data-theme="handdrawn"] .comm-service-open {
+    background: #1a1a1a !important;
+    color: #fffaf5 !important;
+    border: 2px solid #2a143b !important;
+    box-shadow: 3px 3px 0px #6a30d2 !important;
+}
+
+html[data-theme="handdrawn"] .comm-service-waitlist {
+    background: #fffaf5 !important;
+    color: #2a143b !important;
+    border: 2px dashed #2a143b !important;
+    box-shadow: 2px 2px 0px #eac7c3 !important;
+}
+
+html[data-theme="handdrawn"] .comm-service-closed {
+    background: #f3eee9 !important;
+    color: #7c6f7a !important;
+    border: 2px dotted #9b8f99 !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
     [data-theme="handdrawn"] .floating-sparkle,
     [data-theme="handdrawn"] * {
