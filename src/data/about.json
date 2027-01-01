@@ -18,8 +18,22 @@
       "artistUrl": "https://www.facebook.com/MqRuchj?rdid=ozCuOFmaO86gGzzi&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F157Hw6Ky3jb%2F#"
     },
     {
-      "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798755469/Aurora.png",
-      "artistName": "Me"
+      "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798805044/Kho%CC%82ng_Co%CC%81_Tie%CC%82u_%C4%90e%CC%82%CC%80163_20250815164049.png",
+      "artistName": "Uni",
+      "artistUrl": "https://www.facebook.com/profile.php?id=100094497438816"
+    },
+    {
+      "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798805033/Mizu.png",
+      "artistName": "Chucky",
+      "artistUrl": "https://www.facebook.com/chuckytheraptor"
+    },
+    {
+      "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798805079/Illustration242_-_mark.png",
+      "artistName": "me"
+    },
+    {
+      "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798805084/Aurora_Espy_Ref.png",
+      "artistName": "me"
     }
   ],
   "welcomeGifUrl": "https://res.cloudinary.com/vyvtthdz/video/upload/f_auto,q_auto:best/v1798758738/Main-50000kb.mov",
