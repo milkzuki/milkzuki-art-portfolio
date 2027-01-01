@@ -3,35 +3,5 @@
   "title": "Live Commission Queue",
   "subtitle": "Real-time progress for current slots — thank you for your patience! ♡",
   "lastUpdated": "Jan 2027",
-  "maxActiveSlots": 5,
-  "items": [
-    {
-      "client": "@starry_fox",
-      "type": "Animated YCH Loop",
-      "platform": "VGen",
-      "stage": "coloring",
-      "note": "Adding final shading & sparkle frames!"
-    },
-    {
-      "client": "Mochi",
-      "type": "Kemono Chibi Fullbody",
-      "platform": "Facebook",
-      "stage": "sketching",
-      "note": "Waiting for sketch approval"
-    },
-    {
-      "client": "Anonymous",
-      "type": "Character Reference Sheet",
-      "platform": "VGen",
-      "stage": "queued",
-      "note": "Up next!"
-    },
-    {
-      "client": "@cloud_bun",
-      "type": "Chibi Icon",
-      "platform": "VGen",
-      "stage": "done",
-      "note": "Delivered ♡"
-    }
-  ]
+  "maxActiveSlots": 5
 }

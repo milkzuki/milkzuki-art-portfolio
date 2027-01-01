@@ -7,11 +7,9 @@
       "title": "Cosmic Creature",
       "species": "Siasmese Cat",
       "pronouns": "She / Her",
-      "cardMediaUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798818190/Illustration237.png",
+      "cardMediaUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798805033/Mizu.png",
       "cardBackQuote": "“Living alone in a crystal mountain and admire all the shiny gems she created”",
       "toyhouseUrl": "https://toyhou.se/32413499.aurora",
-      "lore": "",
-      "designNotes": "",
       "traits": [
         "Cosmic Tail",
         "Shiny and Glowing Gems",
@@ -42,51 +40,203 @@
       "forms": [
         {
           "formName": "Siamese Form",
-          "formIcon": "\uD83C\uDF19",
+          "formIcon": "🌙",
           "title": "Cosmic Cat",
           "variants": [
             {
               "label": "Reference Sheet",
               "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798819041/IMG_4884.jpg",
-              "note": "Siamese reference sheet"
+              "note": "(By Linn)"
+            },
+            {
+              "label": "Art 1",
+              "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798831632/Mizu_CINEMATIC_v2-10000kb.png",
+              "note": "(By Chucky)"
+            },
+            {
+              "label": "Art 2",
+              "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798831516/3659977-1.output.png"
+            },
+            {
+              "label": "Art 3",
+              "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798831502/Khong_Co_Tieu_e955_20260729020821.png",
+              "note": "(By Uni)"
+            },
+            {
+              "label": "Art 4",
+              "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798831484/mizucomm1.png",
+              "note": "(By Kana)"
             }
           ]
         },
         {
           "formName": "Bird Form",
-          "formIcon": "\uD83D\uDD4A\uFE0F",
+          "formIcon": "🕊️",
           "title": "Cosmic Bird",
           "variants": [
             {
               "label": "Reference Sheet",
               "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798819035/Aurora_ref_bird_form_w.png",
-              "note": "Dove reference sheet"
+              "note": "(By Fuyuki)"
+            },
+            {
+              "label": "Art 1",
+              "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798831489/Sun_chibi_type_2_w.png",
+              "note": "(By Fuyuki)"
+            },
+            {
+              "label": "Art 2",
+              "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798831844/aurorastellachristmas.png",
+              "note": "(By Karani)"
             }
           ]
         },
         {
           "formName": "Slugcat Form",
-          "formIcon": "\uD83D\uDE3A",
+          "formIcon": "😺",
           "title": "Cosmic Slugcat",
           "variants": [
             {
               "label": "Reference Sheet",
               "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798805079/Illustration242_-_mark.png",
-              "note": "Slugcat reference sheet"
+              "note": "(By Milkzuki - me)"
+            },
+            {
+              "label": "Art 1",
+              "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798831761/Ilustracion_20261225.png",
+              "note": "(By Apolo)"
             }
           ]
         },
         {
           "formName": "Espeon Form",
-          "formIcon": "\uD83D\uDC08\u200D⬛",
+          "formIcon": "🐈‍⬛",
           "title": "Cosmic Espeon",
           "variants": [
             {
               "label": "Reference Sheet",
               "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798805084/Aurora_Espy_Ref.png",
-              "note": "Cosmic Espeon reference sheet"
+              "note": "(By Milkzuki - me)"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "mizuki",
+      "name": "Mizuki (The Cat)",
+      "title": "The Adventure Spirit",
+      "species": "Living Spirit",
+      "pronouns": "They / Them",
+      "cardMediaUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798832228/mizu-dark.png",
+      "cardBackQuote": "“Adventuring through the whole Magico, just to find out about their past.”",
+      "variants": [
+        {
+          "label": "Reference Sheet",
+          "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798832019/Mizuki_refsheet.png",
+          "note": "(By Chucky)"
+        },
+        {
+          "label": "Art 1",
+          "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798832273/Illustration638-10000kb.png",
+          "note": "(By Wildly)"
+        },
+        {
+          "label": "Art 2",
+          "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798832154/Windblown_shenanigans.png",
+          "note": "(By Chucky)"
+        },
+        {
+          "label": "Art 3",
+          "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798832099/Khong_Co_Tieu_e2682_20250316145400.png",
+          "note": "(By Uni)"
+        },
+        {
+          "label": "Art 4",
+          "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798832095/Khong_Co_Tieu_e2355_20241210014131.png",
+          "note": "(By Uni)"
+        }
+      ]
+    },
+    {
+      "id": "stella",
+      "name": "Stellasperling",
+      "title": "A Wandering Cosmic Avian",
+      "species": "Cosmic Creature",
+      "pronouns": "She / Her",
+      "cardMediaUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798829928/Screenshot_2027-01-02_015738.png",
+      "cardBackQuote": "“She wanders around the Earth, watching the habitats of the creatures around the Earth”",
+      "variants": [
+        {
+          "label": "Reference Sheet",
+          "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798830449/stellasperling.png",
+          "note": "Stellarsterling Reference Sheet (By Chucky)"
+        },
+        {
+          "label": "Art 1",
+          "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798830788/Stella_wtm-10000kb.png",
+          "note": "(By Chucky)"
+        },
+        {
+          "label": "Art 2",
+          "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798830041/IMG_7983.png",
+          "note": "(By Linn)"
+        }
+      ]
+    },
+    {
+      "id": "zara",
+      "name": "Zara",
+      "title": "Prince of the Spirit Town",
+      "species": "Living Spirit",
+      "pronouns": "He / Him",
+      "cardMediaUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798830975/Zara-pack.png",
+      "cardBackQuote": "“Deep inside the darkness, there is a monster who will hunt you down for trespassing in its territory” - Human Historical book",
+      "variants": [
+        {
+          "label": "Reference Sheet",
+          "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798830983/Zara-ref.png",
+          "note": "(By Linn)"
+        },
+        {
+          "label": "Art 1",
+          "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798830979/Khong_Co_Tieu_e120_20250415231418.png"
+        },
+        {
+          "label": "Art 2",
+          "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798830985/IMG_4125.jpg",
+          "note": "(By Uni)"
+        },
+        {
+          "label": "Art 3",
+          "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798832534/Illustration132.png",
+          "note": "(By Milkzuki - me)"
+        }
+      ]
+    },
+    {
+      "id": "mirywr",
+      "name": "Mirywr",
+      "title": "The Scholar Wyrm",
+      "species": "Deep Sea Dragon",
+      "pronouns": "He / Him",
+      "cardMediaUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798833870/Screenshot_2027-01-02_030405.png",
+      "cardBackQuote": "“Recently, Mirywr found a way to shape a door leading to the multiverse.”",
+      "variants": [
+        {
+          "label": "Reference Sheet",
+          "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798832888/Mirywr-knk-watermark.png",
+          "note": "(By Knk)"
+        },
+        {
+          "label": "Art 1",
+          "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798833415/AF_Mirywr-10000kb.png",
+          "note": "(By Chucky)"
+        },
+        {
+          "label": "Art 2",
+          "imageUrl": "https://res.cloudinary.com/vyvtthdz/image/upload/v1798832886/Milkzuki_comm.png",
+          "note": "(By KnK)"
         }
       ]
     }
