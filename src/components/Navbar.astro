@@ -73,55 +73,76 @@ import about from "../data/about.json";
         </svg>
     </div>
 
-    <!-- Navigation Content -->
-    <nav class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 pt-3.5 pb-4">
-        <a href="#" class="flex items-center gap-2 text-lg font-bold tracking-tight text-[#2A143B]">
+    <!-- Top Navigation Bar (Pure Navigation on Desktop, Minimal on Mobile) -->
+    <nav class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 pt-3 pb-3.5 sm:px-6 md:grid md:grid-cols-[1fr_auto_1fr] md:pt-3.5 md:pb-4">
+        <!-- ZONE 1 (LEFT): Brand / Artist Name -->
+        <a
+                href="#"
+                class="flex items-center gap-2 justify-self-start text-base font-bold tracking-tight text-[#2A143B] sm:text-lg"
+        >
             <span class="text-rose-500">✦</span>
-            <span>{about.artistName}</span>
+            <span class="whitespace-nowrap">{about.artistName}</span>
         </a>
 
-        <div class="flex flex-wrap items-center gap-4 text-sm font-semibold text-[#4B2C66] sm:gap-6">
-            <a href="#about" data-tab-link="about" class="transition hover:text-rose-600">About Me</a>
-            <a href="#samples" data-tab-link="samples" class="transition hover:text-rose-600">Art Samples</a>
-            <a href="#commissions" data-tab-link="commissions" class="transition hover:text-rose-600">Commissions</a>
+        <!-- ZONE 2 (CENTER): Desktop Navigation Pill -->
+        <div
+                class="desktop-nav-pill hidden items-center gap-1 justify-self-center rounded-full border border-white/90 bg-white/75 p-1 text-sm font-semibold text-[#4B2C66] shadow-sm shadow-[#6A30D2]/10 backdrop-blur-sm md:flex"
+        >
+            <a
+                    href="#about"
+                    data-tab-link="about"
+                    data-desktop-nav="about"
+                    class="desktop-nav-link rounded-full px-4 py-1 whitespace-nowrap transition hover:text-rose-600"
+            >
+                About Me
+            </a>
+            <a
+                    href="#samples"
+                    data-tab-link="samples"
+                    data-desktop-nav="samples"
+                    class="desktop-nav-link rounded-full px-4 py-1 whitespace-nowrap transition hover:text-rose-600"
+            >
+                Art Samples
+            </a>
+            <a
+                    href="#commissions"
+                    data-tab-link="commissions"
+                    data-desktop-nav="commissions"
+                    class="desktop-nav-link rounded-full px-4 py-1 whitespace-nowrap transition hover:text-rose-600"
+            >
+                Commissions
+            </a>
+        </div>
 
-            <!-- Theme Switcher Button -->
+        <!-- ZONE 3 (RIGHT): Order CTA on Desktop / Compact Toggles on Mobile -->
+        <div class="flex items-center gap-2 justify-self-end text-sm font-semibold text-[#4B2C66]">
+            <!-- Mobile-Only Theme Switcher -->
             <button
-                    id="theme-toggle"
                     type="button"
+                    data-theme-toggle
                     aria-label="Switch between Dreamy and Hand-Drawn themes"
-                    class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#6A30D2]/30 bg-white/85 px-3.5 py-1.5 text-xs font-bold text-[#4B2C66] shadow-sm transition hover:border-rose-400 hover:text-rose-600"
+                    class="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#6A30D2]/30 bg-white/85 px-3 py-1.5 text-xs font-bold whitespace-nowrap text-[#4B2C66] shadow-sm transition hover:border-rose-400 hover:text-rose-600 md:hidden"
             >
-                <span id="theme-toggle-icon">✏️</span>
-                <span id="theme-toggle-label">Sketch Mode</span>
+                <span data-theme-icon>✏️</span>
+                <span data-theme-label>Sketch</span>
             </button>
 
-            <!-- Cursor Trail Toggle (Desktop Only) -->
+            <!-- Mobile-Only SFX Toggle -->
             <button
-                    id="cursor-trail-toggle"
                     type="button"
-                    title="Toggle cursor sparkle trail"
-                    aria-label="Toggle cursor sparkle trail"
-                    class="hidden cursor-pointer items-center gap-1 rounded-full border border-[#6A30D2]/30 bg-white/85 px-2.5 py-1.5 text-xs font-bold text-[#4B2C66] shadow-sm transition hover:border-rose-400 hover:text-rose-600 sm:inline-flex"
-            >
-                <span id="cursor-trail-icon">✨</span>
-            </button>
-
-            <!-- UI Sound Effects Toggle -->
-            <button
-                    id="sfx-toggle"
-                    type="button"
+                    data-sfx-toggle
                     title="Toggle UI sound effects"
                     aria-label="Toggle UI sound effects"
-                    class="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#6A30D2]/30 bg-white/85 px-2.5 py-1.5 text-xs font-bold text-[#4B2C66] shadow-sm transition hover:border-rose-400 hover:text-rose-600"
+                    class="inline-flex cursor-pointer items-center gap-1 rounded-full border border-[#6A30D2]/30 bg-white/85 px-2.5 py-1.5 text-xs font-bold text-[#4B2C66] shadow-sm transition hover:border-rose-400 hover:text-rose-600 md:hidden"
             >
-                <span id="sfx-icon">🔊</span>
+                <span data-sfx-icon>🔊</span>
             </button>
 
+            <!-- Desktop-Only Order CTA (Single clean button on the right) -->
             <a
                     href="#order"
                     data-tab-link="order"
-                    class="rounded-full bg-gradient-to-r from-rose-500 to-[#6A30D2] px-4 py-1.5 text-white shadow-md shadow-rose-500/25 transition hover:brightness-110"
+                    class="hidden rounded-full bg-gradient-to-r from-rose-500 to-[#6A30D2] px-4.5 py-1.5 whitespace-nowrap text-white shadow-md shadow-rose-500/25 transition hover:brightness-110 md:inline-flex"
             >
                 Order Slot
             </a>
@@ -129,49 +150,173 @@ import about from "../data/about.json";
     </nav>
 </header>
 
+<!-- DESKTOP FLOATING RIGHT-EDGE STUDIO TOGGLES RAIL -->
+<aside
+        id="studio-toys-rail"
+        aria-label="Studio visual and audio toggles"
+        class="studio-toys-rail fixed top-1/2 right-3 z-40 hidden -translate-y-1/2 flex-col items-center gap-1.5 rounded-full border-2 border-white/95 bg-white/85 p-1.5 shadow-xl shadow-[#6A30D2]/15 backdrop-blur-md md:flex"
+>
+    <!-- 1. Theme Switcher -->
+    <button
+            id="theme-toggle"
+            type="button"
+            data-theme-toggle
+            aria-label="Switch between Dreamy and Hand-Drawn themes"
+            class="rail-toy-btn group relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-sm text-[#4B2C66] transition hover:bg-rose-100/80 hover:text-rose-600 active:scale-95"
+    >
+        <span data-theme-icon>✏️</span>
+        <span
+                data-theme-tooltip
+                class="rail-tooltip pointer-events-none absolute right-full mr-3 translate-x-1 rounded-full border border-white/90 bg-white/95 px-2.5 py-1 text-[11px] font-bold whitespace-nowrap text-[#2A143B] opacity-0 shadow-md transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+        >
+            Sketch Mode
+        </span>
+    </button>
+
+    <span aria-hidden="true" class="h-px w-5 bg-rose-200/70"></span>
+
+    <!-- 2. Cursor Trail Toggle -->
+    <button
+            id="cursor-trail-toggle"
+            type="button"
+            aria-label="Toggle cursor sparkle trail"
+            class="rail-toy-btn group relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-sm text-[#4B2C66] transition hover:bg-rose-100/80 hover:text-rose-600 active:scale-95"
+    >
+        <span id="cursor-trail-icon">✨</span>
+        <span
+                id="cursor-trail-tooltip"
+                class="rail-tooltip pointer-events-none absolute right-full mr-3 translate-x-1 rounded-full border border-white/90 bg-white/95 px-2.5 py-1 text-[11px] font-bold whitespace-nowrap text-[#2A143B] opacity-0 shadow-md transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+        >
+            Cursor Trail: ON
+        </span>
+    </button>
+
+    <!-- 3. Sound Effects Toggle -->
+    <button
+            id="sfx-toggle"
+            type="button"
+            data-sfx-toggle
+            aria-label="Toggle UI sound effects"
+            class="rail-toy-btn group relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-sm text-[#4B2C66] transition hover:bg-rose-100/80 hover:text-rose-600 active:scale-95"
+    >
+        <span data-sfx-icon>🔊</span>
+        <span
+                data-sfx-tooltip
+                class="rail-tooltip pointer-events-none absolute right-full mr-3 translate-x-1 rounded-full border border-white/90 bg-white/95 px-2.5 py-1 text-[11px] font-bold whitespace-nowrap text-[#2A143B] opacity-0 shadow-md transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+        >
+            Sound FX: ON
+        </span>
+    </button>
+</aside>
+
+<!-- MOBILE FLOATING BOTTOM PILL DOCK -->
+<nav
+        id="mobile-bottom-dock"
+        aria-label="Mobile navigation"
+        class="mobile-pill-dock fixed right-3 bottom-3 left-3 z-40 mx-auto flex max-w-md items-center justify-between gap-1 rounded-full border-2 border-white/95 bg-white/90 p-1.5 shadow-xl shadow-[#6A30D2]/20 backdrop-blur-md md:hidden"
+>
+    <a
+            href="#about"
+            data-tab-link="about"
+            data-dock-item="about"
+            class="dock-pill-item flex flex-1 flex-col items-center justify-center rounded-full py-1.5 text-[11px] font-bold text-[#4B2C66] transition"
+    >
+        <span class="text-sm leading-none">✦</span>
+        <span class="mt-0.5 leading-none">About</span>
+    </a>
+
+    <a
+            href="#samples"
+            data-tab-link="samples"
+            data-dock-item="samples"
+            class="dock-pill-item flex flex-1 flex-col items-center justify-center rounded-full py-1.5 text-[11px] font-bold text-[#4B2C66] transition"
+    >
+        <span class="text-sm leading-none">🎨</span>
+        <span class="mt-0.5 leading-none">Samples</span>
+    </a>
+
+    <a
+            href="#commissions"
+            data-tab-link="commissions"
+            data-dock-item="commissions"
+            class="dock-pill-item flex flex-1 flex-col items-center justify-center rounded-full py-1.5 text-[11px] font-bold text-[#4B2C66] transition"
+    >
+        <span class="text-sm leading-none">💌</span>
+        <span class="mt-0.5 leading-none">Info</span>
+    </a>
+
+    <a
+            href="#order"
+            data-tab-link="order"
+            data-dock-item="order"
+            class="dock-pill-cta flex flex-1 flex-col items-center justify-center rounded-full bg-gradient-to-r from-rose-500 to-[#6A30D2] py-1.5 text-[11px] font-extrabold text-white shadow-sm shadow-rose-500/25 transition active:scale-95"
+    >
+        <span class="text-sm leading-none">✨</span>
+        <span class="mt-0.5 leading-none">Order</span>
+    </a>
+</nav>
+
 <script>
-    const toggleBtn = document.getElementById("theme-toggle");
-    const iconEl = document.getElementById("theme-toggle-icon");
-    const labelEl = document.getElementById("theme-toggle-label");
+    // Teleport fixed rails/docks to <body> so `position: fixed` always stays pinned to the viewport
+    const mobileDock = document.getElementById("mobile-bottom-dock");
+    if (mobileDock && mobileDock.parentElement !== document.body) {
+        document.body.appendChild(mobileDock);
+    }
+
+    const toysRail = document.getElementById("studio-toys-rail");
+    if (toysRail && toysRail.parentElement !== document.body) {
+        document.body.appendChild(toysRail);
+    }
+
+    // 1. Theme Switcher (synced between Mobile Top Bar & Desktop Left Rail)
+    const themeBtns = document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]");
+    const themeIcons = document.querySelectorAll<HTMLElement>("[data-theme-icon]");
+    const themeLabels = document.querySelectorAll<HTMLElement>("[data-theme-label]");
+    const themeTooltips = document.querySelectorAll<HTMLElement>("[data-theme-tooltip]");
 
     function syncToggleUI() {
         const isHanddrawn = document.documentElement.getAttribute("data-theme") === "handdrawn";
-        if (iconEl) iconEl.textContent = isHanddrawn ? "✨" : "✏️";
-        if (labelEl) labelEl.textContent = isHanddrawn ? "Dreamy Mode" : "Sketch Mode";
+        themeIcons.forEach((el) => (el.textContent = isHanddrawn ? "✨" : "✏️"));
+        themeLabels.forEach((el) => (el.textContent = isHanddrawn ? "Dreamy" : "Sketch"));
+        themeTooltips.forEach((el) => (el.textContent = isHanddrawn ? "Switch to Dreamy" : "Switch to Sketch"));
     }
 
     syncToggleUI();
 
-    toggleBtn?.addEventListener("click", () => {
-        const isHanddrawn = document.documentElement.getAttribute("data-theme") === "handdrawn";
-        const nextTheme: "dreamy" | "handdrawn" = isHanddrawn ? "dreamy" : "handdrawn";
+    themeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const isHanddrawn = document.documentElement.getAttribute("data-theme") === "handdrawn";
+            const nextTheme: "dreamy" | "handdrawn" = isHanddrawn ? "dreamy" : "handdrawn";
 
-        const applyTheme = () => {
-            if (nextTheme === "handdrawn") {
-                document.documentElement.setAttribute("data-theme", "handdrawn");
+            const applyTheme = () => {
+                if (nextTheme === "handdrawn") {
+                    document.documentElement.setAttribute("data-theme", "handdrawn");
+                } else {
+                    document.documentElement.removeAttribute("data-theme");
+                }
+                localStorage.setItem("portfolio-theme", nextTheme);
+                syncToggleUI();
+            };
+
+            if (window.transitionThemeWithClouds) {
+                window.transitionThemeWithClouds(nextTheme, applyTheme);
             } else {
-                document.documentElement.removeAttribute("data-theme");
+                applyTheme();
             }
-            localStorage.setItem("portfolio-theme", nextTheme);
-            syncToggleUI();
-        };
-
-        if (window.transitionThemeWithClouds) {
-            window.transitionThemeWithClouds(nextTheme, applyTheme);
-        } else {
-            applyTheme();
-        }
+        });
     });
 
+    // 2. Cursor Trail Toggle (Desktop Left Rail)
     const trailBtn = document.getElementById("cursor-trail-toggle");
     const trailIcon = document.getElementById("cursor-trail-icon");
+    const trailTooltip = document.getElementById("cursor-trail-tooltip");
 
     function syncTrailUI() {
         const isOn = localStorage.getItem("portfolio-cursor-trail") !== "off";
         if (trailIcon) trailIcon.textContent = isOn ? "✨" : "○";
+        if (trailTooltip) trailTooltip.textContent = isOn ? "Cursor Trail: ON" : "Cursor Trail: OFF";
         if (trailBtn) {
-            trailBtn.classList.toggle("opacity-55", !isOn);
-            trailBtn.title = isOn ? "Cursor trail: ON (click to disable)" : "Cursor trail: OFF (click to enable)";
+            trailBtn.classList.toggle("opacity-50", !isOn);
         }
     }
 
@@ -183,23 +328,167 @@ import about from "../data/about.json";
         syncTrailUI();
     });
 
-    const sfxBtn = document.getElementById("sfx-toggle");
-    const sfxIcon = document.getElementById("sfx-icon");
+    // 3. UI Sound Effects Toggle (synced between Mobile Top Bar & Desktop Left Rail)
+    const sfxBtns = document.querySelectorAll<HTMLButtonElement>("[data-sfx-toggle]");
+    const sfxIcons = document.querySelectorAll<HTMLElement>("[data-sfx-icon]");
+    const sfxTooltips = document.querySelectorAll<HTMLElement>("[data-sfx-tooltip]");
 
     function syncSfxUI() {
         const isOn = localStorage.getItem("portfolio-sfx") !== "off";
-        if (sfxIcon) sfxIcon.textContent = isOn ? "🔊" : "🔇";
-        if (sfxBtn) {
-            sfxBtn.classList.toggle("opacity-55", !isOn);
-            sfxBtn.title = isOn ? "Sound effects: ON (click to mute)" : "Sound effects: OFF (click to enable)";
-        }
+        sfxIcons.forEach((el) => (el.textContent = isOn ? "🔊" : "🔇"));
+        sfxTooltips.forEach((el) => (el.textContent = isOn ? "Sound FX: ON" : "Sound FX: OFF"));
+        sfxBtns.forEach((btn) => btn.classList.toggle("opacity-50", !isOn));
     }
 
     syncSfxUI();
 
-    sfxBtn?.addEventListener("click", () => {
-        const nextOn = localStorage.getItem("portfolio-sfx") === "off";
-        window.dispatchEvent(new CustomEvent("sfx:set", {detail: {enabled: nextOn}}));
-        syncSfxUI();
+    sfxBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const nextOn = localStorage.getItem("portfolio-sfx") === "off";
+            window.dispatchEvent(new CustomEvent("sfx:set", {detail: {enabled: nextOn}}));
+            syncSfxUI();
+        });
     });
+
+    // 4. Highlight active tab in both the desktop center pill and mobile bottom dock
+    const VALID_TABS = new Set(["about", "samples", "commissions", "order"]);
+    const dockItems = document.querySelectorAll<HTMLElement>("[data-dock-item]");
+    const desktopNavLinks = document.querySelectorAll<HTMLElement>("[data-desktop-nav]");
+
+    function extractTabId(el: Element | null): string | null {
+        if (!el) return null;
+        const candidates = [
+            el.getAttribute("data-tab-link"),
+            el.getAttribute("data-tab-target"),
+            el.getAttribute("data-tab-panel"),
+            el.getAttribute("data-tab"),
+            el.getAttribute("aria-controls")?.replace(/^(tab-|panel-)/, ""),
+            el.id?.replace(/^(tab-|panel-)/, ""),
+        ];
+        for (const val of candidates) {
+            if (val && VALID_TABS.has(val)) return val;
+        }
+        return null;
+    }
+
+    function syncActiveNav(activeTab?: string | null) {
+        let current = activeTab && VALID_TABS.has(activeTab) ? activeTab : null;
+
+        if (!current) {
+            const panels = document.querySelectorAll<HTMLElement>("[data-tab-panel], [role='tabpanel']");
+            for (const panel of panels) {
+                const isHidden =
+                    panel.hidden ||
+                    panel.classList.contains("hidden") ||
+                    panel.style.display === "none";
+                if (!isHidden) {
+                    const id = extractTabId(panel);
+                    if (id) {
+                        current = id;
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (!current) {
+            const hash = window.location.hash.replace("#", "");
+            current = VALID_TABS.has(hash) ? hash : "about";
+        }
+
+        dockItems.forEach((item) => {
+            item.classList.toggle("is-dock-active", item.getAttribute("data-dock-item") === current);
+        });
+        desktopNavLinks.forEach((link) => {
+            link.classList.toggle("is-nav-active", link.getAttribute("data-desktop-nav") === current);
+        });
+    }
+
+    syncActiveNav();
+
+    document.addEventListener("click", (e) => {
+        const btn = (e.target as HTMLElement | null)?.closest<HTMLElement>(
+            "[data-tab-link], [data-tab-target], [data-tab], [role='tab']"
+        );
+        if (btn) {
+            const id = extractTabId(btn);
+            if (id) syncActiveNav(id);
+            else window.requestAnimationFrame(() => syncActiveNav());
+        }
+    });
+
+    const tabObserver = new MutationObserver(() => syncActiveNav());
+    document.querySelectorAll("[data-tab-panel], [role='tabpanel']").forEach((panel) => {
+        tabObserver.observe(panel, {
+            attributes: true,
+            attributeFilter: ["class", "hidden", "style"],
+        });
+    });
+
+    window.addEventListener("hashchange", () => syncActiveNav());
 </script>
+
+<style is:global>
+    /* Active state for desktop center pill links */
+    .desktop-nav-link.is-nav-active {
+        background: rgba(244, 63, 94, 0.12);
+        color: #e11d48;
+    }
+
+    /* Active state for non-CTA mobile dock items */
+    .dock-pill-item.is-dock-active {
+        background: rgba(244, 63, 94, 0.14);
+        color: #e11d48;
+    }
+
+    /* =========================================================
+       SKETCH MODE OVERRIDES
+       ========================================================= */
+    html[data-theme="handdrawn"] .desktop-nav-pill {
+        background: #fffaf5 !important;
+        border: 2px solid #2a143b !important;
+        box-shadow: 3px 3px 0px #eac7c3 !important;
+    }
+
+    html[data-theme="handdrawn"] .desktop-nav-link.is-nav-active {
+        background: #eac7c3 !important;
+        color: #2a143b !important;
+    }
+
+    html[data-theme="handdrawn"] .studio-toys-rail {
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        gap: 0.5rem !important;
+    }
+
+    html[data-theme="handdrawn"] .studio-toys-rail .rail-toy-btn {
+        border-radius: 9999px !important;
+        background: #fffaf5 !important;
+        border: 2px solid #2a143b !important;
+        box-shadow: 3px 3px 0px #2a143b !important;
+    }
+
+    html[data-theme="handdrawn"] .rail-tooltip {
+        background: #fffaf5 !important;
+        border: 2px solid #2a143b !important;
+        box-shadow: 3px 3px 0px #eac7c3 !important;
+    }
+
+    html[data-theme="handdrawn"] .mobile-pill-dock {
+        background: #fffaf5 !important;
+        border: 2.5px solid #2a143b !important;
+        box-shadow: 4px 4px 0px #2a143b !important;
+    }
+
+    html[data-theme="handdrawn"] .dock-pill-item.is-dock-active {
+        background: #eac7c3 !important;
+        color: #2a143b !important;
+    }
+
+    html[data-theme="handdrawn"] .dock-pill-cta {
+        background: #2a143b !important;
+        color: #fffaf5 !important;
+        box-shadow: 2px 2px 0px #6a30d2 !important;
+    }
+</style>

@@ -1,7 +1,7 @@
 ---
 import newsData from "../data/news.json";
 
-const cfg = newsData.birthdayConfig || { enabled: false, month: 1, day: 1 };
+const cfg = newsData.birthdayConfig || {enabled: false, month: 1, day: 1};
 const years = (newsData.birthdayYears || []).map((y: any) => y.year).filter(Boolean);
 const label = cfg.label || "Birthday in";
 const celebrateLabel = cfg.celebrateLabel || "It's my Birthday! View Art 🎂";
@@ -12,16 +12,16 @@ const celebrateLabel = cfg.celebrateLabel || "It's my Birthday! View Art 🎂";
         id="bday-countdown-root"
         data-bday-config={JSON.stringify(cfg)}
         data-bday-years={JSON.stringify(years)}
-        class="fixed right-3 bottom-22 z-40 hidden sm:right-5 sm:bottom-6 select-none"
+        class="fixed bottom-20 left-3 z-40 hidden max-w-[calc(100vw-5.5rem)] select-none md:right-5 md:bottom-6 md:left-auto md:max-w-none"
 >
-    <div class="bday-countdown-bubble relative flex items-center gap-2.5 rounded-full border-2 border-white/95 bg-white/90 px-3.5 py-2 shadow-xl shadow-rose-500/20 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5">
+    <div class="bday-countdown-bubble relative flex items-center gap-2 rounded-full border-2 border-white/95 bg-white/90 px-3 py-2 shadow-xl shadow-rose-500/20 backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 sm:gap-2.5 sm:px-3.5">
         <!-- Countdown State (30 days before -> Birthday) -->
-        <div id="bday-counting-view" class="hidden items-center gap-2">
-        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-300 via-rose-400 to-[#6A30D2] text-sm shadow-xs">
-          🎂
-        </span>
-            <div class="leading-tight">
-                <p class="text-[10px] font-bold tracking-wider text-rose-500 uppercase">
+        <div id="bday-counting-view" class="hidden min-w-0 items-center gap-2">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-300 via-rose-400 to-[#6A30D2] text-sm shadow-xs">
+                🎂
+            </span>
+            <div class="min-w-0 leading-tight">
+                <p class="truncate text-[10px] font-bold tracking-wider text-rose-500 uppercase">
                     {label}
                 </p>
                 <p
@@ -37,10 +37,10 @@ const celebrateLabel = cfg.celebrateLabel || "It's my Birthday! View Art 🎂";
         <button
                 type="button"
                 id="bday-jump-btn"
-                class="bday-jump-btn hidden cursor-pointer items-center gap-1.5 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-[#6A30D2] px-3.5 py-1.5 text-xs font-extrabold text-white shadow-md shadow-rose-500/30 transition hover:scale-105 hover:brightness-110 active:scale-95"
+                class="bday-jump-btn hidden min-w-0 cursor-pointer items-center gap-1.5 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-[#6A30D2] px-3 py-1.5 text-xs font-extrabold text-white shadow-md shadow-rose-500/30 transition hover:scale-105 hover:brightness-110 active:scale-95 sm:px-3.5"
         >
-            <span class="animate-bounce">🎉</span>
-            <span>{celebrateLabel}</span>
+            <span class="shrink-0 animate-bounce">🎉</span>
+            <span class="truncate">{celebrateLabel}</span>
         </button>
 
         <!-- Small Close Button -->
@@ -58,7 +58,7 @@ const celebrateLabel = cfg.celebrateLabel || "It's my Birthday! View Art 🎂";
     )}
 
 <script>
-    import { getBirthdayCycleState, type BirthdayConfig } from "../utils/birthdayCycle";
+    import {getBirthdayCycleState, type BirthdayConfig} from "../utils/birthdayCycle";
 
     const root = document.getElementById("bday-countdown-root");
     if (root) {
@@ -123,7 +123,7 @@ const celebrateLabel = cfg.celebrateLabel || "It's my Birthday! View Art 🎂";
             const bdayTab = document.getElementById("active-bday-tab-btn");
             if (bdayTab && !bdayTab.classList.contains("hidden")) {
                 bdayTab.click();
-                document.getElementById("welcome-news")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                document.getElementById("welcome-news")?.scrollIntoView({behavior: "smooth", block: "start"});
             } else {
                 // Fallback if current year has no art uploaded yet: open Archive if available
                 document.getElementById("open-bday-archive-btn")?.click();

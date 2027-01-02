@@ -9,7 +9,7 @@ const tracks = musicData.tracks || [];
         id="music-cloud-dock"
         data-tracks={JSON.stringify(tracks)}
         aria-label="Website music player"
-        class="pointer-events-none fixed right-0 bottom-0 left-0 z-40 flex justify-center px-3 select-none"
+        class="pointer-events-none fixed right-0 bottom-20 left-0 z-[45] flex justify-center px-3 select-none md:bottom-0"
 >
     <!-- Off-screen 200x200 YouTube Player (meets YouTube's minimum embed size) -->
     <div class="pointer-events-none fixed -left-[9999px] bottom-0 h-[200px] w-[200px] opacity-0">
@@ -23,7 +23,22 @@ const tracks = musicData.tracks || [];
             class="pointer-events-none fixed inset-0 z-30 overflow-hidden"
     ></div>
 
-    <!-- Minimized Cloud Pill (manual hide) -->
+    <!-- MOBILE ONLY: Floating Mini-Disc Button sitting above the right edge of the bottom pill dock -->
+    <button
+            type="button"
+            id="music-mobile-fab"
+            aria-label="Open music player"
+            title="Open music player"
+            class="music-mobile-fab pointer-events-auto fixed right-4 bottom-20 z-40 flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border-2 border-white bg-gradient-to-br from-rose-400 via-pink-500 to-[#6A30D2] text-white shadow-lg shadow-[#6A30D2]/30 transition hover:scale-105 active:scale-95 md:hidden"
+    >
+        <span id="music-fab-disc" class="text-lg leading-none">♪</span>
+        <span
+                id="music-fab-dot"
+                class="absolute -top-0.5 -right-0.5 hidden h-3 w-3 rounded-full border-2 border-white bg-emerald-400 animate-pulse"
+        ></span>
+    </button>
+
+    <!-- DESKTOP ONLY: Minimized Cloud Pill (manual hide) -->
     <button
             type="button"
             id="music-expand-btn"
@@ -35,11 +50,11 @@ const tracks = musicData.tracks || [];
         <span id="music-mini-eq" class="hidden text-rose-500 animate-pulse">♪</span>
     </button>
 
-    <!-- Auto-Tucking Cloud Footer Player -->
+    <!-- Auto-Tucking Cloud Footer Player (Desktop) / Expandable Card Above Dock (Mobile) -->
     <div
             id="music-cloud-body"
             tabindex="0"
-            class="music-cloud-shell pointer-events-auto relative mt-6 w-full max-w-xl rounded-t-[40px] rounded-b-[20px] border-2 border-b-0 border-white/90 bg-white/75 px-5 pt-3 pb-3.5 shadow-xl shadow-[#6A30D2]/15 backdrop-blur-md transition-all duration-300 ease-out focus:outline-none"
+            class="music-cloud-shell pointer-events-auto relative mt-6 hidden w-full max-w-xl rounded-t-[40px] rounded-b-[20px] border-2 border-b-0 border-white/90 bg-white/75 px-5 pt-3 pb-3.5 shadow-xl shadow-[#6A30D2]/15 backdrop-blur-md transition-all duration-300 ease-out focus:outline-none md:block"
     >
         <!-- Decorative Cloud Puffs along the top edge -->
         <span aria-hidden="true" class="cloud-puff -top-5 left-10 h-11 w-14"></span>
@@ -103,7 +118,8 @@ const tracks = musicData.tracks || [];
                                 aria-label="Toggle shuffle"
                                 class="music-ctrl-btn flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#5C3D75] transition-all duration-200 hover:bg-rose-100/80 hover:text-rose-600 active:scale-95"
                         >
-                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                                 <polyline points="16 3 21 3 21 8"></polyline>
                                 <line x1="4" y1="20" x2="21" y2="3"></line>
                                 <polyline points="21 16 21 21 16 21"></polyline>
@@ -134,7 +150,8 @@ const tracks = musicData.tracks || [];
                                 aria-label="Play or pause"
                                 class="music-play-btn flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-gradient-to-br from-rose-400 via-rose-500 to-[#6A30D2] text-white shadow-md shadow-rose-500/30 transition-all duration-200 hover:scale-105 hover:shadow-lg hover:shadow-rose-500/40 active:scale-95"
                         >
-                            <svg id="icon-play" class="h-4 w-4 translate-x-[1px]" viewBox="0 0 24 24" fill="currentColor">
+                            <svg id="icon-play" class="h-4 w-4 translate-x-[1px]" viewBox="0 0 24 24"
+                                 fill="currentColor">
                                 <path d="M6.5 4.8a1.2 1.2 0 0 1 1.85-1l11.4 7.2a1.2 1.2 0 0 1 0 2l-11.4 7.2a1.2 1.2 0 0 1-1.85-1V4.8z"></path>
                             </svg>
                             <svg id="icon-pause" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
@@ -180,11 +197,13 @@ const tracks = musicData.tracks || [];
                                 aria-label="Toggle mute"
                                 class="music-ctrl-btn flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-[#5C3D75] transition hover:bg-purple-100/80 hover:text-[#6A30D2]"
                         >
-                            <svg id="icon-vol-on" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg id="icon-vol-on" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                                 <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
                             </svg>
-                            <svg id="icon-vol-off" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg id="icon-vol-off" class="hidden h-4 w-4" viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
                                 <line x1="23" y1="9" x2="17" y2="15"></line>
                                 <line x1="17" y1="9" x2="23" y2="15"></line>
@@ -208,7 +227,8 @@ const tracks = musicData.tracks || [];
                                 aria-label="Minimize music player"
                                 class="music-ctrl-btn flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-[#5C3D75] transition hover:bg-purple-100/80 hover:text-[#6A30D2]"
                         >
-                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                 stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                                 <polyline points="6 9 12 15 18 9"></polyline>
                             </svg>
                         </button>
@@ -221,21 +241,52 @@ const tracks = musicData.tracks || [];
     )}
 
 <style>
-    /* Resting (tucked down): cleanly shows the top row (full title + time) */
-    .music-cloud-shell {
-        transform: translateY(calc(100% - 58px));
-        opacity: 0.88;
+    /* Desktop resting (tucked down) */
+    @media (min-width: 768px) {
+        .music-cloud-shell {
+            transform: translateY(calc(100% - 58px));
+            opacity: 0.88;
+        }
+
+        .music-cloud-shell:hover,
+        .music-cloud-shell:focus-within,
+        .music-cloud-shell.is-expanded {
+            transform: translateY(-10px);
+            opacity: 1;
+            border-radius: 40px;
+            border-bottom-width: 2px;
+            background: rgba(255, 255, 255, 0.96);
+        }
+
+        .music-extra {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 220ms ease;
+        }
+
+        .music-cloud-shell:hover .music-extra,
+        .music-cloud-shell:focus-within .music-extra,
+        .music-cloud-shell.is-expanded .music-extra {
+            opacity: 1;
+            pointer-events: auto;
+        }
     }
 
-    /* Expanded on hover, focus, or mobile tap */
-    .music-cloud-shell:hover,
-    .music-cloud-shell:focus-within,
-    .music-cloud-shell.is-expanded {
-        transform: translateY(-10px);
-        opacity: 1;
-        border-radius: 40px;
-        border-bottom-width: 2px;
-        background: rgba(255, 255, 255, 0.96);
+    /* Mobile expanded card (floats cleanly above the bottom pill dock) */
+    @media (max-width: 767px) {
+        .music-cloud-shell.is-mobile-open {
+            display: block !important;
+            transform: translateY(0);
+            opacity: 1;
+            border-radius: 28px;
+            border-bottom-width: 2px;
+            background: rgba(255, 255, 255, 0.96);
+        }
+
+        .music-cloud-shell.is-mobile-open .music-extra {
+            opacity: 1;
+            pointer-events: auto;
+        }
     }
 
     .cloud-puff {
@@ -246,19 +297,6 @@ const tracks = musicData.tracks || [];
         pointer-events: none;
         z-index: 0;
         transition: background-color 300ms ease, border-color 300ms ease;
-    }
-
-    .music-extra {
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 220ms ease;
-    }
-
-    .music-cloud-shell:hover .music-extra,
-    .music-cloud-shell:focus-within .music-extra,
-    .music-cloud-shell.is-expanded .music-extra {
-        opacity: 1;
-        pointer-events: auto;
     }
 
     .music-disc-spin {
@@ -297,9 +335,16 @@ const tracks = musicData.tracks || [];
         }
         100% {
             opacity: 0;
-            transform: translate3d(var(--drift, 24px), var(--rise, -260px), 0)
-            rotate(var(--rot, 16deg)) scale(var(--scale, 1));
+            transform: translate3d(var(--drift, 24px), var(--rise, -260px), 0) rotate(var(--rot, 16deg)) scale(var(--scale, 1));
         }
+    }
+
+    /* Sketch Mode styling for Mobile Mini-Disc FAB */
+    :global(html[data-theme="handdrawn"]) .music-mobile-fab {
+        background: #fffaf5 !important;
+        color: #2a143b !important;
+        border: 2.5px solid #2a143b !important;
+        box-shadow: 3px 3px 0px #2a143b !important;
     }
 </style>
 
@@ -308,431 +353,468 @@ const tracks = musicData.tracks || [];
         title: string;
         artist?: string;
         youtubeUrl: string;
-    }
-
-    declare global {
-        interface Window {
-            YT?: any;
-            onYouTubeIframeAPIReady?: () => void;
-        }
-    }
-
-    const dock = document.getElementById("music-cloud-dock");
-    if (dock) {
-        const tracks: Track[] = JSON.parse(dock.getAttribute("data-tracks") || "[]");
-
-        const notesLayer = document.getElementById("music-notes-layer");
-        const cloudBody = document.getElementById("music-cloud-body");
-        const expandBtn = document.getElementById("music-expand-btn");
-        const collapseBtn = document.getElementById("music-collapse-btn");
-        const miniLabel = document.getElementById("music-mini-label");
-        const miniEq = document.getElementById("music-mini-eq");
-
-        const discEl = document.getElementById("music-disc");
-        const titleEl = document.getElementById("music-title");
-        const artistEl = document.getElementById("music-artist");
-        const playBtn = document.getElementById("music-play-btn");
-        const iconPlay = document.getElementById("icon-play");
-        const iconPause = document.getElementById("icon-pause");
-        const stopBtn = document.getElementById("music-stop-btn");
-        const prevBtn = document.getElementById("music-prev-btn");
-        const nextBtn = document.getElementById("music-next-btn");
-        const shuffleBtn = document.getElementById("music-shuffle-btn");
-        const muteBtn = document.getElementById("music-mute-btn");
-        const iconVolOn = document.getElementById("icon-vol-on");
-        const iconVolOff = document.getElementById("icon-vol-off");
-        const volSlider = document.getElementById("music-volume") as HTMLInputElement | null;
-        const progressWrap = document.getElementById("music-progress-wrap");
-        const progressFill = document.getElementById("music-progress-fill");
-        const timeCurEl = document.getElementById("music-time-cur");
-        const timeDurEl = document.getElementById("music-time-dur");
-
-        const DEFAULT_BG_VOLUME = 18;
-        const NOTE_GLYPHS = ["♪", "♫", "♩", "♬"];
-        const DREAMY_NOTE_COLORS = ["#F43F5E", "#EC4899", "#A855F7", "#6A30D2", "#FB7185"];
-
-        let player: any = null;
-        let playerReady = false;
-        let currentIdx = tracks.length > 0 ? Math.floor(Math.random() * tracks.length) : 0;
-        let isPlaying = false;
-        let isShuffle = false;
-        let isMuted = false;
-        let userStopped = false;
-        let noteInterval: number | null = null;
-        let fadeTimer: number | null = null;
-        let currentVol = 0;
-        let isFadingOut = false;
-
-        function extractVideoId(input: string): string {
-            const trimmed = (input || "").trim();
-            if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
-            const match = trimmed.match(
-                /(?:youtu\.be\/|(?:music\.)?youtube\.com\/(?:watch\?.*v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/
-            );
-            return match ? match[1] : "";
         }
 
-        function formatTime(sec: number) {
-            if (!isFinite(sec) || sec < 0) return "0:00";
-            const m = Math.floor(sec / 60);
-            const s = Math.floor(sec % 60);
-            return `${m}:${s < 10 ? "0" : ""}${s}`;
-        }
-
-        function getTargetVolume() {
-            return Number(volSlider?.value ?? DEFAULT_BG_VOLUME);
-        }
-
-        function updateTrackUI() {
-            const t = tracks[currentIdx];
-            if (!t) return;
-            if (titleEl) titleEl.textContent = t.title;
-            if (artistEl) artistEl.textContent = t.artist || "YouTube Music";
-            if (miniLabel) miniLabel.textContent = t.title;
-        }
-
-        function spawnMusicNote() {
-            if (!notesLayer || document.hidden) return;
-            const note = document.createElement("span");
-            note.className = "floating-music-note";
-            note.textContent = NOTE_GLYPHS[Math.floor(Math.random() * NOTE_GLYPHS.length)];
-
-            const leftPct = (4 + Math.random() * 92).toFixed(1);
-            const driftPx = (Math.random() * 70 - 35).toFixed(0);
-            const risePx = -(200 + Math.random() * 220).toFixed(0);
-            const rotDeg = (Math.random() * 44 - 22).toFixed(0);
-            const durSec = (4 + Math.random() * 3.5).toFixed(2);
-            const scale = (0.75 + Math.random() * 0.85).toFixed(2);
-
-            note.style.left = `${leftPct}%`;
-            note.style.fontSize = "20px";
-            note.style.color = DREAMY_NOTE_COLORS[Math.floor(Math.random() * DREAMY_NOTE_COLORS.length)];
-            note.style.setProperty("--drift", `${driftPx}px`);
-            note.style.setProperty("--rise", `${risePx}px`);
-            note.style.setProperty("--rot", `${rotDeg}deg`);
-            note.style.setProperty("--dur", `${durSec}s`);
-            note.style.setProperty("--scale", scale);
-
-            notesLayer.appendChild(note);
-            window.setTimeout(() => note.remove(), Number(durSec) * 1000 + 150);
-        }
-
-        function setPlayingUI(playing: boolean) {
-            isPlaying = playing;
-            iconPlay?.classList.toggle("hidden", playing);
-            iconPause?.classList.toggle("hidden", !playing);
-            discEl?.classList.toggle("music-disc-spin", playing);
-            miniEq?.classList.toggle("hidden", !playing);
-
-            if (playing) {
-                if (!noteInterval) {
-                    spawnMusicNote();
-                    noteInterval = window.setInterval(spawnMusicNote, 950);
+        declare global {
+            interface Window {
+                YT?: any;
+                onYouTubeIframeAPIReady?: () => void;
                 }
-            } else if (noteInterval) {
-                clearInterval(noteInterval);
-                noteInterval = null;
-            }
-        }
-
-        function setMuteUI(muted: boolean) {
-            isMuted = muted;
-            iconVolOn?.classList.toggle("hidden", muted);
-            iconVolOff?.classList.toggle("hidden", !muted);
-        }
-
-        function cancelFade() {
-            if (fadeTimer !== null) {
-                clearInterval(fadeTimer);
-                fadeTimer = null;
-            }
-            isFadingOut = false;
-        }
-
-        function fadeVolumeTo(target: number, durationMs: number, onComplete?: () => void) {
-            cancelFade();
-            if (!playerReady || !player) {
-                onComplete?.();
-                return;
             }
 
-            if (target > 0 && !isMuted) {
-                player.unMute();
-            }
+        const dock = document.getElementById("music-cloud-dock");
+        if (dock) {
+            const tracks: Track[] = JSON.parse(dock.getAttribute("data-tracks") || "[]");
 
-            const startVol = isMuted ? 0 : currentVol;
-            const endVol = isMuted ? 0 : target;
+            const notesLayer = document.getElementById("music-notes-layer");
+            const cloudBody = document.getElementById("music-cloud-body");
+            const mobileFab = document.getElementById("music-mobile-fab");
+            const fabDisc = document.getElementById("music-fab-disc");
+            const fabDot = document.getElementById("music-fab-dot");
+            const expandBtn = document.getElementById("music-expand-btn");
+            const collapseBtn = document.getElementById("music-collapse-btn");
+            const miniLabel = document.getElementById("music-mini-label");
+            const miniEq = document.getElementById("music-mini-eq");
 
-            if (durationMs <= 0 || startVol === endVol) {
-                currentVol = endVol;
-                player.setVolume(Math.round(endVol));
-                onComplete?.();
-                return;
-            }
+            const discEl = document.getElementById("music-disc");
+            const titleEl = document.getElementById("music-title");
+            const artistEl = document.getElementById("music-artist");
+            const playBtn = document.getElementById("music-play-btn");
+            const iconPlay = document.getElementById("icon-play");
+            const iconPause = document.getElementById("icon-pause");
+            const stopBtn = document.getElementById("music-stop-btn");
+            const prevBtn = document.getElementById("music-prev-btn");
+            const nextBtn = document.getElementById("music-next-btn");
+            const shuffleBtn = document.getElementById("music-shuffle-btn");
+            const muteBtn = document.getElementById("music-mute-btn");
+            const iconVolOn = document.getElementById("icon-vol-on");
+            const iconVolOff = document.getElementById("icon-vol-off");
+            const volSlider = document.getElementById("music-volume") as HTMLInputElement | null;
+            const progressWrap = document.getElementById("music-progress-wrap");
+            const progressFill = document.getElementById("music-progress-fill");
+            const timeCurEl = document.getElementById("music-time-cur");
+            const timeDurEl = document.getElementById("music-time-dur");
 
-            const intervalMs = 40;
-            const totalSteps = Math.max(1, Math.round(durationMs / intervalMs));
-            let stepCount = 0;
+            const DEFAULT_BG_VOLUME = 18;
+            const NOTE_GLYPHS = ["♪", "♫", "♩", "♬"];
+            const DREAMY_NOTE_COLORS = ["#F43F5E", "#EC4899", "#A855F7", "#6A30D2", "#FB7185"];
 
-            fadeTimer = window.setInterval(() => {
-                stepCount++;
-                const t = Math.min(1, stepCount / totalSteps);
-                const eased = 1 - Math.pow(1 - t, 2);
-                currentVol = startVol + (endVol - startVol) * eased;
-                player.setVolume(Math.round(currentVol));
+            let player: any = null;
+            let playerReady = false;
+            let currentIdx = tracks.length > 0 ? Math.floor(Math.random() * tracks.length) : 0;
+            let isPlaying = false;
+            let isShuffle = false;
+            let isMuted = false;
+            let userStopped = false;
+            let noteInterval: number | null = null;
+            let fadeTimer: number | null = null;
+            let currentVol = 0;
+            let isFadingOut = false;
 
-                if (stepCount >= totalSteps) {
-                    cancelFade();
+            const isMobile = () => window.innerWidth < 768;
+
+            function setMobilePlayerOpen(open: boolean) {
+                cloudBody?.classList.toggle("is-mobile-open", open);
+                cloudBody?.classList.toggle("is-expanded", open);
+                if (mobileFab) {
+                    mobileFab.classList.toggle("hidden", open);
+                    mobileFab.classList.toggle("flex", !open);
+                    }
+                }
+
+            function extractVideoId(input: string): string {
+                const trimmed = (input || "").trim();
+                if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+                const match = trimmed.match(
+                    /(?:youtu\.be\/|(?:music\.)?youtube\.com\/(?:watch\?.*v=|embed\/|shorts\/))([a-zA-Z0-9_-]{11})/
+                    );
+                return match ? match[1] : "";
+                }
+
+            function formatTime(sec: number) {
+                if (!isFinite(sec) || sec < 0) return "0:00";
+                const m = Math.floor(sec / 60);
+                const s = Math.floor(sec % 60);
+                return `${m}:${s < 10 ? "0" : ""}${s}`;
+                }
+
+            function getTargetVolume() {
+                return Number(volSlider?.value ?? DEFAULT_BG_VOLUME);
+                }
+
+            function updateTrackUI() {
+                const t = tracks[currentIdx];
+                if (!t) return;
+                if (titleEl) titleEl.textContent = t.title;
+                if (artistEl) artistEl.textContent = t.artist || "YouTube Music";
+                if (miniLabel) miniLabel.textContent = t.title;
+                }
+
+            function spawnMusicNote() {
+                if (!notesLayer || document.hidden) return;
+                const note = document.createElement("span");
+                note.className = "floating-music-note";
+                note.textContent = NOTE_GLYPHS[Math.floor(Math.random() * NOTE_GLYPHS.length)];
+
+                const leftPct = (4 + Math.random() * 92).toFixed(1);
+                const driftPx = (Math.random() * 70 - 35).toFixed(0);
+                const risePx = -(200 + Math.random() * 220).toFixed(0);
+                const rotDeg = (Math.random() * 44 - 22).toFixed(0);
+                const durSec = (4 + Math.random() * 3.5).toFixed(2);
+                const scale = (0.75 + Math.random() * 0.85).toFixed(2);
+
+                note.style.left = `${leftPct}%`;
+                note.style.fontSize = "20px";
+                note.style.color = DREAMY_NOTE_COLORS[Math.floor(Math.random() * DREAMY_NOTE_COLORS.length)];
+                note.style.setProperty("--drift", `${driftPx}px`);
+                note.style.setProperty("--rise", `${risePx}px`);
+                note.style.setProperty("--rot", `${rotDeg}deg`);
+                note.style.setProperty("--dur", `${durSec}s`);
+                note.style.setProperty("--scale", scale);
+
+                notesLayer.appendChild(note);
+                window.setTimeout(() => note.remove(), Number(durSec) * 1000 + 150);
+                }
+
+            function setPlayingUI(playing: boolean) {
+                isPlaying = playing;
+                iconPlay?.classList.toggle("hidden", playing);
+                iconPause?.classList.toggle("hidden", !playing);
+                discEl?.classList.toggle("music-disc-spin", playing);
+                fabDisc?.classList.toggle("music-disc-spin", playing);
+                fabDot?.classList.toggle("hidden", !playing);
+                miniEq?.classList.toggle("hidden", !playing);
+
+                if (playing) {
+                    if (!noteInterval) {
+                        spawnMusicNote();
+                        noteInterval = window.setInterval(spawnMusicNote, 950);
+                        }
+                    } else if (noteInterval) {
+                    clearInterval(noteInterval);
+                    noteInterval = null;
+                    }
+                }
+
+            function setMuteUI(muted: boolean) {
+                isMuted = muted;
+                iconVolOn?.classList.toggle("hidden", muted);
+                iconVolOff?.classList.toggle("hidden", !muted);
+                }
+
+            function cancelFade() {
+                if (fadeTimer !== null) {
+                    clearInterval(fadeTimer);
+                    fadeTimer = null;
+                    }
+                isFadingOut = false;
+                }
+
+            function fadeVolumeTo(target: number, durationMs: number, onComplete?: () => void) {
+                cancelFade();
+                if (!playerReady || !player) {
+                    onComplete?.();
+                    return;
+                    }
+
+                if (target > 0 && !isMuted) {
+                    player.unMute();
+                    }
+
+                const startVol = isMuted ? 0 : currentVol;
+                const endVol = isMuted ? 0 : target;
+
+                if (durationMs <= 0 || startVol === endVol) {
                     currentVol = endVol;
                     player.setVolume(Math.round(endVol));
                     onComplete?.();
+                    return;
+                    }
+
+                const intervalMs = 40;
+                const totalSteps = Math.max(1, Math.round(durationMs / intervalMs));
+                let stepCount = 0;
+
+                fadeTimer = window.setInterval(() => {
+                    stepCount++;
+                    const t = Math.min(1, stepCount / totalSteps);
+                    const eased = 1 - Math.pow(1 - t, 2);
+                    currentVol = startVol + (endVol - startVol) * eased;
+                    player.setVolume(Math.round(currentVol));
+
+                    if (stepCount >= totalSteps) {
+                        cancelFade();
+                        currentVol = endVol;
+                        player.setVolume(Math.round(endVol));
+                        onComplete?.();
+                        }
+                    }, intervalMs);
                 }
-            }, intervalMs);
-        }
 
-        function startBackgroundPlay() {
-            if (!playerReady || !player || isPlaying || userStopped) return;
-            cancelFade();
-            currentVol = 0;
-            if (!isMuted) player.unMute();
-            player.setVolume(0);
-            player.playVideo();
-        }
-
-        function loadTrack(idx: number, autoPlay = true) {
-            currentIdx = (idx + tracks.length) % tracks.length;
-            updateTrackUI();
-            if (progressFill) progressFill.style.width = "0%";
-            if (timeCurEl) timeCurEl.textContent = "0:00";
-
-            const vid = extractVideoId(tracks[currentIdx].youtubeUrl);
-            if (!playerReady || !player || !vid) return;
-
-            if (autoPlay) {
-                userStopped = false;
-                cancelFade();
-                currentVol = 0;
-                if (!isMuted) player.unMute();
-                player.setVolume(0);
-                player.loadVideoById(vid);
-            } else {
-                player.cueVideoById(vid);
-            }
-        }
-
-        function playNext() {
-            if (tracks.length <= 1) {
-                loadTrack(0, true);
-                return;
-            }
-            if (isShuffle) {
-                let next = Math.floor(Math.random() * tracks.length);
-                if (next === currentIdx) next = (next + 1) % tracks.length;
-                loadTrack(next, true);
-            } else {
-                loadTrack(currentIdx + 1, true);
-            }
-        }
-
-        function playPrev() {
-            if (playerReady && player && player.getCurrentTime?.() > 3) {
-                player.seekTo(0, true);
-                return;
-            }
-            loadTrack(currentIdx - 1, true);
-        }
-
-        function initYouTubePlayer() {
-            const firstId = extractVideoId(tracks[currentIdx]?.youtubeUrl || "");
-            player = new window.YT.Player("yt-music-player", {
-                height: "200",
-                width: "200",
-                videoId: firstId,
-                playerVars: {
-                    autoplay: 1,
-                    controls: 0,
-                    playsinline: 1,
-                    rel: 0,
-                    origin: window.location.origin,
-                },
-                events: {
-                    onReady: () => {
-                        playerReady = true;
-                        currentVol = 0;
-                        player.setVolume(0);
-                        startBackgroundPlay();
-                    },
-                    onStateChange: (e: any) => {
-                        const YTState = window.YT?.PlayerState;
-                        if (!YTState) return;
-                        if (e.data === YTState.PLAYING && !isFadingOut) {
-                            setPlayingUI(true);
-                            fadeVolumeTo(getTargetVolume(), 900);
-                        } else if (e.data === YTState.PAUSED) {
-                            setPlayingUI(false);
-                        } else if (e.data === YTState.ENDED) {
-                            playNext();
-                        }
-                    },
-                    onError: (e: any) => {
-                        console.warn("[MusicCloud] YouTube error code:", e.data, tracks[currentIdx]);
-                        setPlayingUI(false);
-                        if (artistEl) {
-                            artistEl.textContent =
-                                e.data === 101 || e.data === 150
-                                    ? "Embed blocked by owner — try another link"
-                                    : `Playback error (${e.data})`;
-                        }
-                    },
-                },
-            });
-        }
-
-        const unlockAutoplay = () => {
-            if (!isPlaying && !userStopped) {
-                startBackgroundPlay();
-            }
-        };
-        document.addEventListener("pointerdown", unlockAutoplay, { once: true });
-        document.addEventListener("keydown", unlockAutoplay, { once: true });
-
-        if (window.YT && window.YT.Player) {
-            initYouTubePlayer();
-        } else {
-            const prevReady = window.onYouTubeIframeAPIReady;
-            window.onYouTubeIframeAPIReady = () => {
-                prevReady?.();
-                initYouTubePlayer();
-            };
-            if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
-                const tag = document.createElement("script");
-                tag.src = "https://www.youtube.com/iframe_api";
-                document.head.appendChild(tag);
-            }
-        }
-
-        // Update progress bar every 500ms
-        window.setInterval(() => {
-            if (!playerReady || !player || !isPlaying) return;
-            const cur = player.getCurrentTime?.() || 0;
-            const dur = player.getDuration?.() || 0;
-            if (timeCurEl) timeCurEl.textContent = formatTime(cur);
-            if (timeDurEl) timeDurEl.textContent = formatTime(dur);
-            if (progressFill && dur > 0) {
-                progressFill.style.width = `${Math.min(100, (cur / dur) * 100)}%`;
-            }
-        }, 500);
-
-        // Controls
-        playBtn?.addEventListener("click", () => {
-            if (!playerReady || !player) return;
-            if (isPlaying && !isFadingOut) {
-                userStopped = true;
-                isFadingOut = true;
-                setPlayingUI(false);
-                fadeVolumeTo(0, 400, () => {
-                    isFadingOut = false;
-                    player.pauseVideo();
-                });
-            } else {
-                userStopped = false;
+            function startBackgroundPlay() {
+                if (!playerReady || !player || isPlaying || userStopped) return;
                 cancelFade();
                 currentVol = 0;
                 if (!isMuted) player.unMute();
                 player.setVolume(0);
                 player.playVideo();
-            }
-        });
+                }
 
-        stopBtn?.addEventListener("click", () => {
-            if (!playerReady || !player) return;
-            userStopped = true;
-            isFadingOut = true;
-            setPlayingUI(false);
-            fadeVolumeTo(0, 350, () => {
-                isFadingOut = false;
-                player.pauseVideo();
-                player.seekTo(0, true);
+            function loadTrack(idx: number, autoPlay = true) {
+                currentIdx = (idx + tracks.length) % tracks.length;
+                updateTrackUI();
                 if (progressFill) progressFill.style.width = "0%";
                 if (timeCurEl) timeCurEl.textContent = "0:00";
-            });
-        });
 
-        nextBtn?.addEventListener("click", playNext);
-        prevBtn?.addEventListener("click", playPrev);
+                const vid = extractVideoId(tracks[currentIdx].youtubeUrl);
+                if (!playerReady || !player || !vid) return;
 
-        shuffleBtn?.addEventListener("click", () => {
-            isShuffle = !isShuffle;
-            shuffleBtn.classList.toggle("bg-rose-100", isShuffle);
-            shuffleBtn.classList.toggle("text-rose-600", isShuffle);
-            shuffleBtn.classList.toggle("ring-1", isShuffle);
-            shuffleBtn.classList.toggle("ring-rose-300", isShuffle);
-            shuffleBtn.classList.toggle("is-active", isShuffle);
-        });
-
-        muteBtn?.addEventListener("click", () => {
-            if (!playerReady || !player) return;
-            cancelFade();
-            if (isMuted) {
-                const target = getTargetVolume();
-                currentVol = target;
-                player.unMute();
-                player.setVolume(target);
-                setMuteUI(false);
-            } else {
-                currentVol = 0;
-                player.mute();
-                setMuteUI(true);
-            }
-        });
-
-        volSlider?.addEventListener("input", () => {
-            const v = Number(volSlider.value);
-            cancelFade();
-            currentVol = v;
-            if (playerReady && player) {
-                player.setVolume(v);
-                if (v > 0 && isMuted) {
-                    player.unMute();
-                    setMuteUI(false);
+                if (autoPlay) {
+                    userStopped = false;
+                    cancelFade();
+                    currentVol = 0;
+                    if (!isMuted) player.unMute();
+                    player.setVolume(0);
+                    player.loadVideoById(vid);
+                    } else {
+                    player.cueVideoById(vid);
+                    }
                 }
+
+            function playNext() {
+                if (tracks.length <= 1) {
+                    loadTrack(0, true);
+                    return;
+                    }
+                if (isShuffle) {
+                    let next = Math.floor(Math.random() * tracks.length);
+                    if (next === currentIdx) next = (next + 1) % tracks.length;
+                    loadTrack(next, true);
+                    } else {
+                    loadTrack(currentIdx + 1, true);
+                    }
+                }
+
+            function playPrev() {
+                if (playerReady && player && player.getCurrentTime?.() > 3) {
+                    player.seekTo(0, true);
+                    return;
+                    }
+                loadTrack(currentIdx - 1, true);
+                }
+
+            function initYouTubePlayer() {
+                const firstId = extractVideoId(tracks[currentIdx]?.youtubeUrl || "");
+                player = new window.YT.Player("yt-music-player", {
+                    height: "200",
+                    width: "200",
+                    videoId: firstId,
+                    playerVars: {
+                        autoplay: 1,
+                        controls: 0,
+                        playsinline: 1,
+                        rel: 0,
+                        origin: window.location.origin,
+                        },
+                    events: {
+                        onReady: () => {
+                            playerReady = true;
+                            currentVol = 0;
+                            player.setVolume(0);
+                            startBackgroundPlay();
+                            },
+                        onStateChange: (e: any) => {
+                            const YTState = window.YT?.PlayerState;
+                            if (!YTState) return;
+                            if (e.data === YTState.PLAYING && !isFadingOut) {
+                                setPlayingUI(true);
+                                fadeVolumeTo(getTargetVolume(), 900);
+                                } else if (e.data === YTState.PAUSED) {
+                                setPlayingUI(false);
+                                } else if (e.data === YTState.ENDED) {
+                                playNext();
+                                }
+                            },
+                        onError: (e: any) => {
+                            console.warn("[MusicCloud] YouTube error code:", e.data, tracks[currentIdx]);
+                            setPlayingUI(false);
+                            if (artistEl) {
+                                artistEl.textContent =
+                                    e.data === 101 || e.data === 150
+                                        ? "Embed blocked by owner — try another link"
+                                        : `Playback error (${e.data})`;
+                                }
+                            },
+                        },
+                    });
+                }
+
+            const unlockAutoplay = () => {
+                if (!isPlaying && !userStopped) {
+                    startBackgroundPlay();
+                    }
+                };
+            document.addEventListener("pointerdown", unlockAutoplay, { once: true });
+            document.addEventListener("keydown", unlockAutoplay, { once: true });
+
+            if (window.YT && window.YT.Player) {
+                initYouTubePlayer();
+                } else {
+                const prevReady = window.onYouTubeIframeAPIReady;
+                window.onYouTubeIframeAPIReady = () => {
+                    prevReady?.();
+                    initYouTubePlayer();
+                    };
+                if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+                    const tag = document.createElement("script");
+                    tag.src = "https://www.youtube.com/iframe_api";
+                    document.head.appendChild(tag);
+                    }
+                }
+
+            // Update progress bar every 500ms
+            window.setInterval(() => {
+                if (!playerReady || !player || !isPlaying) return;
+                const cur = player.getCurrentTime?.() || 0;
+                const dur = player.getDuration?.() || 0;
+                if (timeCurEl) timeCurEl.textContent = formatTime(cur);
+                if (timeDurEl) timeDurEl.textContent = formatTime(dur);
+                if (progressFill && dur > 0) {
+                    progressFill.style.width = `${Math.min(100, (cur / dur) * 100)}%`;
+                    }
+                }, 500);
+
+            // Controls
+            playBtn?.addEventListener("click", () => {
+                if (!playerReady || !player) return;
+                if (isPlaying && !isFadingOut) {
+                    userStopped = true;
+                    isFadingOut = true;
+                    setPlayingUI(false);
+                    fadeVolumeTo(0, 400, () => {
+                        isFadingOut = false;
+                        player.pauseVideo();
+                        });
+                    } else {
+                    userStopped = false;
+                    cancelFade();
+                    currentVol = 0;
+                    if (!isMuted) player.unMute();
+                    player.setVolume(0);
+                    player.playVideo();
+                    }
+                });
+
+            stopBtn?.addEventListener("click", () => {
+                if (!playerReady || !player) return;
+                userStopped = true;
+                isFadingOut = true;
+                setPlayingUI(false);
+                fadeVolumeTo(0, 350, () => {
+                    isFadingOut = false;
+                    player.pauseVideo();
+                    player.seekTo(0, true);
+                    if (progressFill) progressFill.style.width = "0%";
+                    if (timeCurEl) timeCurEl.textContent = "0:00";
+                    });
+                });
+
+            nextBtn?.addEventListener("click", playNext);
+            prevBtn?.addEventListener("click", playPrev);
+
+            shuffleBtn?.addEventListener("click", () => {
+                isShuffle = !isShuffle;
+                shuffleBtn.classList.toggle("bg-rose-100", isShuffle);
+                shuffleBtn.classList.toggle("text-rose-600", isShuffle);
+                shuffleBtn.classList.toggle("ring-1", isShuffle);
+                shuffleBtn.classList.toggle("ring-rose-300", isShuffle);
+                shuffleBtn.classList.toggle("is-active", isShuffle);
+                });
+
+            muteBtn?.addEventListener("click", () => {
+                if (!playerReady || !player) return;
+                cancelFade();
+                if (isMuted) {
+                    const target = getTargetVolume();
+                    currentVol = target;
+                    player.unMute();
+                    player.setVolume(target);
+                    setMuteUI(false);
+                    } else {
+                    currentVol = 0;
+                    player.mute();
+                    setMuteUI(true);
+                    }
+                });
+
+            volSlider?.addEventListener("input", () => {
+                const v = Number(volSlider.value);
+                cancelFade();
+                currentVol = v;
+                if (playerReady && player) {
+                    player.setVolume(v);
+                    if (v > 0 && isMuted) {
+                        player.unMute();
+                        setMuteUI(false);
+                        }
+                    }
+                });
+
+            progressWrap?.addEventListener("click", (e) => {
+                if (!playerReady || !player) return;
+                const dur = player.getDuration?.() || 0;
+                if (dur <= 0) return;
+                const rect = progressWrap.getBoundingClientRect();
+                const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+                player.seekTo(dur * ratio, true);
+                if (progressFill) progressFill.style.width = `${ratio * 100}%`;
+                });
+
+            // Mobile FAB opens the card; Collapse tucks it back to FAB on mobile or pill on desktop
+            mobileFab?.addEventListener("click", (e) => {
+                e.stopPropagation();
+                setMobilePlayerOpen(true);
+                });
+
+            collapseBtn?.addEventListener("click", (e) => {
+                e.stopPropagation();
+                if (isMobile()) {
+                    setMobilePlayerOpen(false);
+                    } else {
+                    cloudBody?.classList.add("md:hidden");
+                    expandBtn?.classList.remove("hidden");
+                    expandBtn?.classList.add("inline-flex");
+                    }
+                });
+
+            expandBtn?.addEventListener("click", () => {
+                cloudBody?.classList.remove("md:hidden");
+                expandBtn?.classList.add("hidden");
+                expandBtn?.classList.remove("inline-flex");
+                });
+
+            // Tap-to-expand on desktop touch / tap outside to close on mobile
+            cloudBody?.addEventListener("click", () => {
+                if (!isMobile() && !cloudBody.classList.contains("is-expanded")) {
+                    cloudBody.classList.add("is-expanded");
+                    }
+                });
+
+            document.addEventListener("click", (e) => {
+                const target = e.target as Node;
+                if (isMobile()) {
+                    if (
+                        cloudBody?.classList.contains("is-mobile-open") &&
+                            !cloudBody.contains(target) &&
+                            !mobileFab?.contains(target)
+                        ) {
+                        setMobilePlayerOpen(false);
+                        }
+                    } else if (cloudBody && !cloudBody.contains(target)) {
+                    cloudBody.classList.remove("is-expanded");
+                    }
+                });
+
+            updateTrackUI();
             }
-        });
-
-        progressWrap?.addEventListener("click", (e) => {
-            if (!playerReady || !player) return;
-            const dur = player.getDuration?.() || 0;
-            if (dur <= 0) return;
-            const rect = progressWrap.getBoundingClientRect();
-            const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-            player.seekTo(dur * ratio, true);
-            if (progressFill) progressFill.style.width = `${ratio * 100}%`;
-        });
-
-        collapseBtn?.addEventListener("click", () => {
-            cloudBody?.classList.add("hidden");
-            expandBtn?.classList.remove("hidden");
-            expandBtn?.classList.add("inline-flex");
-        });
-
-        expandBtn?.addEventListener("click", () => {
-            cloudBody?.classList.remove("hidden");
-            expandBtn?.classList.add("hidden");
-            expandBtn?.classList.remove("inline-flex");
-        });
-
-        // Tap-to-expand on touch devices
-        cloudBody?.addEventListener("click", () => {
-            if (!cloudBody.classList.contains("is-expanded")) {
-                cloudBody.classList.add("is-expanded");
-            }
-        });
-        document.addEventListener("click", (e) => {
-            if (cloudBody && !cloudBody.contains(e.target as Node)) {
-                cloudBody.classList.remove("is-expanded");
-            }
-        });
-
-        updateTrackUI();
-    }
 </script>

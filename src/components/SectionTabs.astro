@@ -1,20 +1,17 @@
 ---
 const tabs = [
-    { id: "about", label: "♡ About Me" },
-    { id: "samples", label: "Art Samples" },
-    { id: "commissions", label: "Commissions" },
-    { id: "order", label: "Contact & Order" },
+    {id: "about", label: "♡ About Me"},
+    {id: "samples", label: "Art Samples"},
+    {id: "commissions", label: "Commissions"},
+    {id: "order", label: "Contact & Order"},
 ];
 ---
 
 <section id="section-tabs" class="scroll-mt-20 border-t border-[#6A30D2]/15 pt-10 pb-16">
     <!-- Clickable Tab Bar -->
     <div class="sticky top-[68px] z-20 mb-8 flex justify-center">
-        <div
-                role="tablist"
-                aria-label="Portfolio sections"
-                class="inline-flex flex-wrap justify-center gap-1.5 rounded-full border border-white/85 bg-white/80 p-1.5 shadow-lg shadow-[#6A30D2]/10 backdrop-blur-md"
-        >
+        <div id="section-tabs-anchor" class="scroll-mt-24"></div>
+        <div role="tablist" class="hidden">
             {tabs.map((tab, idx) => (
                     <button
                             type="button"
@@ -35,19 +32,19 @@ const tabs = [
 
     <!-- Tab Panels -->
     <div data-tab-panel="about" class="tab-panel">
-        <slot name="about" />
+        <slot name="about"/>
     </div>
 
     <div data-tab-panel="samples" class="tab-panel hidden">
-        <slot name="samples" />
+        <slot name="samples"/>
     </div>
 
     <div data-tab-panel="commissions" class="tab-panel hidden">
-        <slot name="commissions" />
+        <slot name="commissions"/>
     </div>
 
     <div data-tab-panel="order" class="tab-panel hidden">
-        <slot name="order" />
+        <slot name="order"/>
     </div>
 </section>
 
@@ -74,7 +71,7 @@ const tabs = [
         });
 
         if (scrollToTop) {
-            tabContainer?.scrollIntoView({ behavior: "smooth", block: "start" });
+            tabContainer?.scrollIntoView({behavior: "smooth", block: "start"});
         }
     }
 
